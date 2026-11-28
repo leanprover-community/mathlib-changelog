@@ -13,7 +13,7 @@ import { LeanVersion } from "../data/types";
 /**
  * Writes the commit and item data as small JSON chunks under public/data, for
  * the Cloudflare Worker to read from its static assets (see
- * data/changelogStore.ts). Not needed for Vercel or `next dev`.
+ * data/changelogStore.ts). Not needed for `next dev`.
  */
 
 const PUBLIC_DIR = path.join(cwd(), "public");
@@ -46,8 +46,8 @@ const buildDataChunks = () => {
   });
   for (const version of VERSIONS) {
     // Use database.ts's own sha lookup, so the chunks resolve shas exactly as
-    // the Vercel deploy does (including which commit wins when two commits
-    // share a short sha).
+    // `next dev` does (including which commit wins when two commits share a
+    // short sha).
     const commitChunks = new Map<string, Record<string, unknown>>();
     const commitsBySha = Object.entries(getCommitsLookupTable(version));
     for (const [sha, commit] of commitsBySha) {
