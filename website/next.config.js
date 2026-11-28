@@ -3,6 +3,13 @@ const nextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
+      // Must stay first, so www requests redirect before any other rule.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.mathlib-changelog.org" }],
+        destination: "https://mathlib-changelog.org/:path*",
+        permanent: true,
+      },
       {
         source: "/",
         destination: "/v4",
