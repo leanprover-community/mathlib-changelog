@@ -1,3 +1,240 @@
+2026-11-28 17:04:51 02a839b
+
+feat(MeasureTheory): `comap` of s-finite and σ-finite measures (#46104)
+* Add `MeasureTheory.nullMeasurableSet_sum` (tagged `@[simp]`).
+* Add `Measure.comap_sum`.
+* Add `Measure.FiniteSpanningSetsIn.comap` and `SigmaFinite.comap`.
+* Add instances `SFinite (μ.comap f)` and `SigmaFinite (μ.comap ((↑) : Subtype p → α))`.
+`Mathlib.MeasureTheory.Measure.Comap` now imports `Mathlib.MeasureTheory.Measure.Sum`.
+Upstreamed from the [SardMoreira](https://github.com/urkud/SardMoreira/) project.
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+ESTIMATED CHANGES
+Modified Mathlib/MeasureTheory/Measure/Comap.lean
++ theorem MeasureTheory.Measure.comap_sum'
++ theorem MeasureTheory.Measure.comap_sum
+Modified Mathlib/MeasureTheory/Measure/Sum.lean
++ theorem MeasureTheory.NullMeasurableSet.of_measureSum
++ theorem MeasureTheory.nullMeasurableSet_sum
+Modified Mathlib/MeasureTheory/Measure/Typeclasses/SFinite.lean
+
+
+
+
+2026-11-28 16:02:23 14d32ec
+
+feat: missing evaluation and coercion definitions (#45295)
+We now consistently use the "wrong" coercion (via `FooHom.ofClass`). This has the advantage that we can put `norm_cast` attributes on the lemmas and write them as coercions. The names reflect the "right" coercion (`FooHom.toBarHom`) so that there are no deprecations when the coercions get fixed.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Added Mathlib/Algebra/Algebra/FunLike.lean
++ def FunLike.coeAlgHom
++ theorem FunLike.coeAlgHom_apply
++ theorem FunLike.coe_algebraMap
++ theorem FunLike.coe_coeAlgHom
++ def FunLike.evalAlgHom
++ theorem FunLike.toLinearMap_coeAlgHom
++ theorem FunLike.toLinearMap_evalAlgHom
++ theorem FunLike.toRingHom_coeAlgHom
++ theorem FunLike.toRingHom_evalAlgHom
++ theorem algebraMap_apply
+Modified Mathlib/Algebra/Group/FunLike.lean
+- theorem FunLike.coe_coeMonoidHom'
++ def FunLike.evalMonoidHom
++ def FunLike.evalMulHom
++ theorem FunLike.evalMulHom_apply
++ theorem FunLike.toMulHom_coeMonoidHom
++ theorem FunLike.toMulHom_evalMonoidHom
+Modified Mathlib/Algebra/Module/FunLike.lean
++ def FunLike.coeLinearMap
++ theorem FunLike.coeLinearMap_apply
++ theorem FunLike.coe_coeLinearMap
++ def FunLike.evalLinearMap
++ theorem FunLike.toAddHom_coeLinearMap
++ theorem FunLike.toAddHom_evalLinearMap
++ theorem FunLike.toAddMonoidHom_coeLinearMap
++ theorem FunLike.toAddMonoidHom_evalLinearMap
+Modified Mathlib/Algebra/Ring/FunLike.lean
++ def FunLike.coeRingHom
++ theorem FunLike.coeRingHom_apply
++ theorem FunLike.coe_coeRingHom
++ def FunLike.evalRingHom
++ theorem FunLike.toAddHom_coeRingHom
++ theorem FunLike.toAddHom_evalRingHom
++ theorem FunLike.toAddMonoidHom_coeRingHom
++ theorem FunLike.toAddMonoidHom_evalRingHom
++ theorem FunLike.toMonoidHom_coeRingHom
++ theorem FunLike.toMonoidHom_evalRingHom
++ theorem FunLike.toMulHom_coeRingHom
++ theorem FunLike.toMulHom_evalRingHom
+Modified Mathlib/Analysis/Matrix/HermitianFunctionalCalculus.lean
+
+Modified Mathlib/Topology/ContinuousMap/Algebra.lean
+- theorem algebraMap_apply
+Modified Mathlib/Topology/ContinuousMap/Bounded/Normed.lean
+- theorem BoundedContinuousFunction.algebraMap_apply
+
+
+
+2026-11-28 15:11:59 6567a4c
+
+chore: generalize some order typeclass hypotheses (#46677)
+This generalizes some typeclass assumptions in theorem in basic order files, where the proof does not need to be changed.
+This can be done for over 1k theorems (changing LinearOrder to PartialOrder etc), so this PR  is a small pilot.
+
+ESTIMATED CHANGES
+Modified Mathlib/Order/Max.lean
+
+Modified Mathlib/Order/Monotone/Basic.lean
+
+Modified Mathlib/Order/SetIsMax.lean
+
+
+
+
+2026-11-28 14:07:29 c3e54ab
+
+feat(Algebra): characterise associatedness in `WithZero` (#45422)
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/GroupWithZero/WithZero.lean
++ theorem WithZero.coe_associated_coe_iff
++ theorem WithZero.coe_rightDvd_coe_iff
++/- def WithZero.unitsWithZeroEquiv
++ def WithZero.unitsWithZeroEquivUnits
+
+
+
+2026-11-28 13:44:30 f07a235
+
+feat(FieldTheory/Finite): add Rabin's polynomial irreducibility test (#45947)
+This PR adds Rabin's irreducibility test: a polynomial `f` of degree `n > 0` over a finite field of cardinality `q` is irreducible if and only if `f` divides `X ^ q ^ n - X` and `f` is coprime to `X ^ q ^ (n / p) - X` for every prime `p` dividing `n`.
+
+ESTIMATED CHANGES
+Modified Mathlib/FieldTheory/Finite/Extension.lean
++ theorem Polynomial.irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime'
++/- theorem Polynomial.irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime
+
+
+
+2026-11-28 13:35:36 b282edd
+
+doc(NumberTheory/ModularForms/Bounds): fix duplicate word typos in module docstring (#46648)
+Fix doubled word typos in the module docstring of `Mathlib/NumberTheory/ModularForms/Bounds.lean`:
+- `for a a modular form` -> `for a modular form`
+- `for a a cusp form` -> `for a cusp form`
+
+ESTIMATED CHANGES
+Modified Mathlib/NumberTheory/ModularForms/Bounds.lean
+
+
+
+
+2026-11-28 13:22:55 e66bb56
+
+chore: clean up a proof involving `AlgEquiv` (#46668)
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Algebra/Spectrum/Quasispectrum.lean
+
+
+
+
+2026-11-28 13:14:48 dcf401b
+
+feat: `ContinuousFunctionalCalculus` instance for `Unitization 𝕜 A` (#46041)
+Given a non-unital `𝕜`-algebra (`𝕜 := ℝ` or `𝕜 := ℂ`) with a non-unital continuous functional calculus instance, this adds a continuous functional calculus instance for `Unitization 𝕜 A`. For technical reasons, we can't do this as an *instance* for `RCLike 𝕜`, but must do `ℝ` and `ℂ` individually.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Instances.lean
++ theorem Unitization.coe_quasispectrumHomeomorphSpectrum_apply
++ theorem Unitization.coe_symm_quasispectrumHomeomorphSpectrum_apply
++ theorem Unitization.compactSpace_spectrum
++ theorem Unitization.continuousFunctionalCalculus
++ def Unitization.quasispectrumHomeomorphSpectrum
++ theorem Unitization.quasispectrumHomeomorphSpectrum_zero
++ theorem Unitization.toProd_cfcHom
++ def cfcₙAux
+
+
+
+2026-11-28 11:27:37 457a69a
+
+refactor: remove the class coercion to `OrderMonoidHom` (#46585)
+Fix `MonoidWithZeroHom.copy` and `OrderMonoidWithZeroHom.copy` which did not have the right type.
+Unsimp `OrderMonoidWithZeroHom.toOrderMonoidHom_eq_coe`, `OrderRingHom.toOrderAddMonoidHom_eq_coe` and `RingOrderHom.toOrderAddMonoidHom_eq_coe` as we don't want `.ofClass` to be the simp normal form anymore.
+Part of #31365
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/GroupWithZero/Hom.lean
+
+Modified Mathlib/Algebra/Order/Hom/Monoid.lean
++ def OrderMonoidHom.ofClass
+- def OrderMonoidHomClass.toOrderMonoidHom
+Modified Mathlib/Algebra/Order/Hom/MonoidWithZero.lean
++/- theorem OrderMonoidWithZeroHom.coe_toOrderMonoidHom
+- theorem OrderMonoidWithZeroHom.toOrderMonoidHom_eq_coe
++ theorem OrderMonoidWithZeroHom.toOrderMonoidHom_eq_ofClass
+Modified Mathlib/Algebra/Order/Hom/Ring.lean
++/- theorem OrderRingHom.coe_coe_orderAddMonoidHom
++/- theorem OrderRingHom.coe_orderAddMonoidHom_apply
+- theorem OrderRingHom.coe_orderAddMonoidHom_id
++ theorem OrderRingHom.coe_toOrderAddMonoidHom
+- theorem OrderRingHom.toOrderAddMonoidHom_eq_coe
++ theorem OrderRingHom.toOrderAddMonoidHom_eq_ofClass
++ theorem OrderRingHom.toOrderAddMonoidHom_id
+
+
+
+2026-11-28 10:16:45 2e28b0f
+
+feat(RingTheory/AdjointRoot): add iff lemma for when `AdjointRoot f` si reduced (#46322)
+This PR add a small characterization lemma for `AdjointRoot f`: `IsReduced (AdjointRoot f) ↔ IsRadical f`, and its analogue for `IsAdjointRoot`. 
+It also  clean up `LinearAlgebra/SemiSimple` where this fact was deduced in line multiple times and remove a non neccesary import.
+
+ESTIMATED CHANGES
+Modified Mathlib/LinearAlgebra/Semisimple.lean
+
+Modified Mathlib/RingTheory/AdjoinRoot.lean
++ theorem AdjoinRoot.isReduced_iff_isRadical
+Modified Mathlib/RingTheory/IsAdjoinRoot.lean
++ theorem IsAdjoinRoot.isReduced_iff_isRadical
+
+
+
+2026-11-28 10:00:09 74e9aa6
+
+feat(ContinuousLinearMap): add `toSpanSingleton_neg` (#46674)
+... and `toSpanSingleton_sub`. From the Riemann Mapping Theorem project.
+
+ESTIMATED CHANGES
+Modified Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean
++ theorem ContinuousLinearMap.toSpanSingleton_neg
++ theorem ContinuousLinearMap.toSpanSingleton_sub
+
+
+
+2026-11-28 07:05:47 f9388e8
+
+feat(Topology/Instances/Matrix): add Matrix.hasSum_iff, Matrix.summable_iff and Matrix.tsum_apply (#46524)
+This PR adds two lemmas to `Mathlib/Topology/Instances/Matrix.lean`:
+- `Matrix.hasSum_iff`: a series of matrices has sum `a` if and only if, for every `i j`, the series of its `(i, j)`entries has sum `a i j`.
+- `Matrix.summable_iff`: the same statement for `Summable`.
+Both hold for an arbitrary summation filter `L`, like the neighbouring lemmas (`HasSum.matrix_transpose` etc.).
+Each proof applies `Pi.hasSum` (resp. `Pi.summable`) twice, once for the rows and once for the columns.
+Motivated by a review comment from @eric-wieser on leanprover-community/physlib#2190, which pointed out, that `Matrix.hasSum_iff` was missing.
+AI disclosure: Claude wrote both lemmas and their proofs and built them. I reviewed the result, understand the proofs and can explain them myself. I wrote the description on my own.
+
+ESTIMATED CHANGES
+Modified Mathlib/Topology/Instances/Matrix.lean
++ theorem Matrix.hasSum_iff
++ theorem Matrix.summable_iff
++ theorem Matrix.tsum_apply
+
+
+
 2026-11-28 02:58:29 4e3e35e
 
 chore: clean up after #43233 (#45649)
