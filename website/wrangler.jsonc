@@ -6,9 +6,10 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-23",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  // Serve the site on its domain. On deploy from `main`, Wrangler points these
-  // hostnames at the Worker, replacing their existing DNS records (which
-  // pointed at Vercel). www redirects to the apex in next.config.js.
+  // Serve the site on its domain; www redirects to the apex in next.config.js.
+  // Cloudflare manages these hostnames' DNS records for the Worker. Attaching
+  // a hostname fails while it has other A/AAAA/CNAME records, so delete those
+  // first.
   "routes": [
     { "pattern": "mathlib-changelog.org", "custom_domain": true },
     { "pattern": "www.mathlib-changelog.org", "custom_domain": true }

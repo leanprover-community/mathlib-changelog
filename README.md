@@ -2,7 +2,7 @@
 
 [![cron](https://img.shields.io/github/actions/workflow/status/leanprover-community/mathlib-changelog/crawl.yaml?label=cron&branch=main)](https://github.com/leanprover-community/mathlib-changelog)
 [![ci](https://img.shields.io/github/actions/workflow/status/leanprover-community/mathlib-changelog/ci.yaml?branch=main)](https://github.com/leanprover-community/mathlib-changelog)
-[![website](https://img.shields.io/github/deployments/leanprover-community/mathlib-changelog/production?label=website&logo=vercel)](https://mathlib-changelog.org)
+[![website](https://img.shields.io/github/check-runs/leanprover-community/mathlib-changelog/main?nameFilter=Workers%20Builds%3A%20mathlib-changelog&label=website&logo=cloudflare)](https://mathlib-changelog.org)
 
 ### Explore the changelog at [mathlib-changelog.org](https://mathlib-changelog.org/)
 

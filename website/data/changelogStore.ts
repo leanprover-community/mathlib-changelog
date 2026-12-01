@@ -19,8 +19,8 @@ import { CommitData, ItemType, LeanVersion } from "./types";
  * by scripts/buildDataChunks.ts from the Worker's static assets. The Worker
  * config sets CHANGELOG_DATA_SOURCE=assets to select this.
  *
- * Everywhere else (Vercel, `next dev`, `next start`) lookups read the full
- * changelog JSON through database.ts, as before.
+ * Everywhere else (`next dev`, `next start`) lookups read the full changelog
+ * JSON through database.ts.
  */
 const readsFromAssetChunks = (): boolean =>
   process.env.CHANGELOG_DATA_SOURCE === "assets";

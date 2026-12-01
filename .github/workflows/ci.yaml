@@ -36,9 +36,7 @@ jobs:
         working-directory: ./website
       - run: yarn lint
         working-directory: ./website
-      - run: yarn build
-        working-directory: ./website
-      # Build for Cloudflare Workers too (OpenNext), so changes that break
-      # either deploy target fail here.
+      # The same build Cloudflare deploys. OpenNext runs `yarn build` (and so
+      # the search index and sitemap) as part of it.
       - run: yarn cf:build
         working-directory: ./website
