@@ -1,3 +1,1476 @@
+2026-12-02 03:25:53 6e8bb2c
+
+feat(Analysis/Matrix/Norm): norm inequalities (#45196)
+This shows that
+```math
+\begin{aligned}
+  \|A\|_{\max} &\le \|A\|_\infty \le |n| \|A\|_{\max}, &
+  \|A\|_\infty &\le \sqrt{|n|} \|A\|_F, \\
+  \|A\|_{\max} &\le \|A\|_F \le \sqrt{|m||n|} \|A\|_{\max}, &
+  \|A\|_F &\le \sqrt{|m|} \|A\|_\infty.
+\end{aligned}
+```
+And some more results for the $$\ell_2$$ norm.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/CStarAlgebra/Matrix.lean
++ theorem Matrix.frobenius_nnNorm_le_sqrt_card_left_mul_l2_opNNNorm
++ theorem Matrix.frobenius_nnNorm_le_sqrt_card_right_mul_l2_opNNNorm
++ theorem Matrix.frobenius_nnNorm_le_sqrt_min_card_mul_l2_opNNNorm
++ theorem Matrix.frobenius_norm_le_sqrt_card_left_mul_l2_opNorm
++ theorem Matrix.frobenius_norm_le_sqrt_card_right_mul_l2_opNorm
++ theorem Matrix.frobenius_norm_le_sqrt_min_card_mul_l2_opNorm
++ theorem Matrix.l2_opNNNorm_le_frobenius_nnNorm
++ theorem Matrix.l2_opNNNorm_le_sqrt_card_mul_linfty_opNNNorm
++ theorem Matrix.l2_opNNNorm_le_sqrt_card_mul_nnNorm
++ theorem Matrix.l2_opNorm_le_frobenius_norm
++ theorem Matrix.l2_opNorm_le_sqrt_card_mul_linfty_opNorm
++ theorem Matrix.l2_opNorm_le_sqrt_card_mul_norm
++ theorem Matrix.linfty_opNNNorm_le_sqrt_card_mul_l2_opNNNorm
++ theorem Matrix.linfty_opNorm_le_sqrt_card_mul_l2_opNorm
++ theorem Matrix.nnNorm_apply_le_l2_opNNNorm
++ theorem Matrix.nnNorm_le_l2_opNNNorm
++ theorem Matrix.norm_apply_le_l2_opNorm
++ theorem Matrix.norm_le_l2_opNorm
+Modified Mathlib/Analysis/Matrix/Normed.lean
++ theorem Matrix.frobenius_nnNorm_le_iff
++ theorem Matrix.frobenius_nnNorm_le_sqrt_card_mul_linfty_opNNNorm
++ theorem Matrix.frobenius_nnNorm_le_sqrt_card_mul_nnNorm
++ theorem Matrix.frobenius_norm_le_sqrt_card_mul_linfty_opNorm
++ theorem Matrix.frobenius_norm_le_sqrt_card_mul_norm
++ theorem Matrix.le_frobenius_nnNorm_iff
++ theorem Matrix.linfty_opNNNorm_le_card_nsmul_nnNorm
++ theorem Matrix.linfty_opNNNorm_le_sqrt_card_mul_frobenius_nnNorm
++ theorem Matrix.linfty_opNorm_le_card_nsmul_norm
++ theorem Matrix.linfty_opNorm_le_sqrt_card_mul_frobenius_norm
++ theorem Matrix.nnNorm_le_frobenius_nnNorm
++ theorem Matrix.nnNorm_le_linfty_opNNNorm
++ theorem Matrix.norm_le_frobenius_norm
++ theorem Matrix.norm_le_linfty_opNorm
+
+
+
+2026-12-01 21:55:12 7b706cc
+
+chore(Algebra): weakening `AlgEquiv` definitions to use nonunital (#46299)
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Algebra/Equiv.lean
++/- def ULift.algEquiv
++/- theorem ULift.down_algEquiv_symm_apply
+Modified Mathlib/Algebra/Algebra/Opposite.lean
++/- theorem AlgEquiv.toAlgHom_op
++/- theorem AlgEquiv.toAlgHom_unop
++/- theorem AlgEquiv.toLinearEquiv_toOpposite
++/- def AlgEquiv.toOpposite
+Modified Mathlib/Algebra/Algebra/Pi.lean
++/- def AlgEquiv.piCongrRight
+Modified Mathlib/Algebra/Algebra/Prod.lean
+
+
+
+
+2026-12-01 21:15:26 a8bc52b
+
+chore: rename leftover `supr`/`infi` names to `iSup`/`iInf` (#46812)
+This renames the remaining declarations that still use the Lean 3 names `supr`/`infi` (e.g. `bsupr`, `csupr`, `cinfi`) to `iSup`/`iInf` (e.g. `biSup`, `ciSup`, `ciInf`).
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Algebra/NonUnitalSubalgebra.lean
+
+Modified Mathlib/Algebra/DirectSum/Basic.lean
+
+Modified Mathlib/Analysis/Normed/Unbundled/SpectralNorm.lean
+
+Modified Mathlib/Basic/ENNReal/Basic.lean
++ theorem ENNReal.ciInf_ne_top
++ theorem ENNReal.ciSup_ne_top
+- theorem ENNReal.cinfi_ne_top
+- theorem ENNReal.csupr_ne_top
+Modified Mathlib/Basic/NNReal/Basic.lean
+
+Modified Mathlib/Basic/NNReal/Defs.lean
+
+Modified Mathlib/Data/DFinsupp/Submonoid.lean
++ theorem AddSubmonoid.biSup_eq_mrange_dfinsuppSumAddHom
+- theorem AddSubmonoid.bsupr_eq_mrange_dfinsuppSumAddHom
++ theorem AddSubmonoid.mem_biSup_iff_exists_dfinsupp
+- theorem AddSubmonoid.mem_bsupr_iff_exists_dfinsupp
+Modified Mathlib/FieldTheory/IntermediateField/Adjoin/Basic.lean
++ theorem IntermediateField.exists_finset_of_mem_iSup''
++ theorem IntermediateField.exists_finset_of_mem_iSup'
+- theorem IntermediateField.exists_finset_of_mem_supr''
+- theorem IntermediateField.exists_finset_of_mem_supr'
+Modified Mathlib/FieldTheory/Normal/Basic.lean
+
+Modified Mathlib/GroupTheory/GroupAction/Quotient.lean
+
+Modified Mathlib/GroupTheory/NoncommPiCoprod.lean
+
+Modified Mathlib/GroupTheory/Subgroup/Centralizer.lean
++ theorem Subgroup.center_eq_iInf'
+- theorem Subgroup.center_eq_infi'
+Modified Mathlib/LinearAlgebra/AffineSpace/AffineSubspace/Basic.lean
++ theorem AffineSubspace.comap_iInf
+- theorem AffineSubspace.comap_supr
+Modified Mathlib/MeasureTheory/Function/AEMeasurableSequence.lean
+
+Modified Mathlib/MeasureTheory/Measure/Decomposition/Lebesgue.lean
+
+Modified Mathlib/Probability/Independence/Kernel/Indep.lean
+
+Modified Mathlib/RingTheory/Finiteness/Basic.lean
+
+Modified Mathlib/Topology/Category/TopCat/Opens.lean
++ theorem TopologicalSpace.Opens.leISup_apply_mk
+- theorem TopologicalSpace.Opens.leSupr_apply_mk
+Modified Mathlib/Topology/MetricSpace/HausdorffDimension.lean
++ theorem biSup_limsup_dimH
+- theorem bsupr_limsup_dimH
+Modified Mathlib/Topology/Sheaves/LocalPredicate.lean
+
+Modified Mathlib/Topology/Sheaves/SheafCondition/EqualizerProducts.lean
++/- theorem TopCat.Presheaf.SheafConditionEqualizerProducts.res_π
+Modified Mathlib/Topology/Sheaves/SheafCondition/OpensLeCover.lean
+
+Modified Mathlib/Topology/Sheaves/SheafCondition/Sites.lean
+
+Modified Mathlib/Topology/Sheaves/SheafCondition/UniqueGluing.lean
+
+Modified Mathlib/Topology/Sion.lean
+
+Modified Mathlib/Topology/UniformSpace/Basic.lean
+
+Modified scripts/nolints_prime_decls.txt
+
+
+
+
+2026-12-01 20:23:28 b87ed34
+
+doc: demote repeated H1 headers to H2 (#31386)
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Normed/Module/Completion.lean
+
+Modified Mathlib/LinearAlgebra/AffineSpace/AffineSubspace/Range.lean
+
+
+
+
+2026-12-01 19:27:03 28d9297
+
+chore: avoid lazy continuation lines in markdown (#42578)
+This PR fixes Markdown lazy continuation lines in documentation. The bulk of the changes are:
+1. Continuation lines of a list item are indented to the item's content column.
+2. A blank line is inserted where a paragraph following a list was being absorbed into the final list item.
+This is done because lazy continuation can make it hard to understand the intent of the text when reading the raw source. It is also a source of flawed rendering, as in case 2 above.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Category/ModuleCat/Presheaf/ColimitFunctor.lean
+
+Modified Mathlib/Algebra/Group/Subgroup/Basic.lean
+
+Modified Mathlib/Algebra/Homology/SpectralSequence/ComplexShape.lean
+
+Modified Mathlib/Algebra/Lie/LieTheorem.lean
+
+Modified Mathlib/Algebra/Lie/Prod.lean
+
+Modified Mathlib/Algebra/LieRinehartAlgebra/Subalgebra.lean
+
+Modified Mathlib/Algebra/Notation/Bracket.lean
+
+Modified Mathlib/AlgebraicGeometry/EllipticCurve/LFunction.lean
+
+Modified Mathlib/AlgebraicGeometry/Gluing.lean
+
+Modified Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Scheme.lean
+
+Modified Mathlib/AlgebraicTopology/Reedy/Basic.lean
+
+Modified Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/PushoutProduct.lean
+
+Modified Mathlib/AlgebraicTopology/SimplicialSet/TopAdj.lean
+
+Modified Mathlib/Analysis/Calculus/UniformLimitsDeriv.lean
+
+Modified Mathlib/Analysis/Distribution/ContDiffMapSupportedIn.lean
+
+Modified Mathlib/Analysis/Normed/Field/Approximation.lean
+
+Modified Mathlib/Analysis/Normed/Field/Dense.lean
+
+Modified Mathlib/Analysis/Normed/Field/Krasner.lean
+
+Modified Mathlib/Analysis/Normed/Module/Bases.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Extremal.lean
+
+Modified Mathlib/CategoryTheory/Abelian/Preradical/Colon.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/Pullback/ChosenPullback.lean
+
+Modified Mathlib/CategoryTheory/Sites/Point/OfIsCofiltered.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Connectivity/Finite.lean
+
+Modified Mathlib/Dynamics/SymbolicDynamics/Basic.lean
+
+Modified Mathlib/GroupTheory/FinitelyPresentedGroup.lean
+
+Modified Mathlib/GroupTheory/Generators.lean
+
+Modified Mathlib/GroupTheory/GroupAction/Blocks.lean
+
+Modified Mathlib/GroupTheory/Perm/Fin.lean
+
+Modified Mathlib/Lean/Meta/RefinedDiscrTree/Basic.lean
+
+Modified Mathlib/LinearAlgebra/InvariantBasisNumber.lean
+
+Modified Mathlib/LinearAlgebra/LinearPMap.lean
+
+Modified Mathlib/LinearAlgebra/Matrix/Rank.lean
+
+Modified Mathlib/LinearAlgebra/SymplecticGroup.lean
+
+Modified Mathlib/Logic/Equiv/Array.lean
+
+Modified Mathlib/Logic/Equiv/Fin/Rotate.lean
+
+Modified Mathlib/NumberTheory/WellApproximable.lean
+
+Modified Mathlib/Probability/Process/Adapted.lean
+
+Modified Mathlib/Tactic/Algebra/Basic.lean
+
+Modified Mathlib/Tactic/Polynomial/Basic.lean
+
+Modified Mathlib/Topology/Category/LightProfinite/Injective.lean
+
+Modified Mathlib/Topology/Gluing.lean
+
+Modified Mathlib/Topology/MetricSpace/PiNat.lean
+
+Modified Mathlib/Topology/Sheaves/Presheaf.lean
+
+Modified Mathlib/Topology/Sion.lean
+
+
+
+
+2026-12-01 19:02:16 f519ab2
+
+chore(doc): migrate more files to Verso doc-strings - #46479 (#46831)
+Another batch of migrations split out of #46476: all these files need no further changes; the generated documentation is identical.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Category/FGModuleCat/Limits.lean
+
+Modified Mathlib/Algebra/Homology/Functor.lean
+
+Modified Mathlib/Algebra/Order/AddTorsor.lean
+
+Modified Mathlib/Algebra/Star/Free.lean
+
+Modified Mathlib/CategoryTheory/Category/Cat/Limit.lean
+
+Modified Mathlib/CategoryTheory/Monoidal/CoherenceLemmas.lean
+
+Modified Mathlib/CategoryTheory/Noetherian.lean
+
+Modified Mathlib/Data/Finset/SMulAntidiagonal.lean
+
+Modified Mathlib/Data/Nat/Bitwise.lean
+
+Modified Mathlib/Data/Set/SMulAntidiagonal.lean
+
+Modified Mathlib/LinearAlgebra/RootSystem/WeylGroup.lean
+
+Modified Mathlib/Tactic/PNatToNat.lean
+
+
+
+
+2026-12-01 18:14:23 1ad78a6
+
+chore(RingTheory/FormalGroup/Basic): automated extraction from #42578 (#46839)
+This PR was automatically created from PR #42578 by @harahu via a [review comment](https://github.com/leanprover-community/mathlib4/pull/42578#discussion_r4757910202) by @grunweg.
+
+ESTIMATED CHANGES
+Modified Mathlib/RingTheory/FormalGroup/Basic.lean
+
+
+
+
+2026-12-01 18:14:18 3f7731f
+
+chore(AffineSpace/FiniteDimensional): generalize typeclasses (#43770)
+A number of theorems/instances are stated at the top of the file for `DivisionRing`, but the assumption could be weakened to `Ring` with some theorems further requiring
+`Nontrivial`/`StrongRankCondition`/`OrzechProperty`. Weakening to `Ring` also requires renaming some `FiniteDimensional` assumptions to `Module.Finite`.
+This PR weakens moves around some theorems/instances to fit their new sections assumptions and renames some theorems/instances to match their new conclusions. No theorems are added/removed.
+
+ESTIMATED CHANGES
+Modified Mathlib/LinearAlgebra/AffineSpace/FiniteDimensional.lean
+- theorem finiteDimensional_direction_affineSpan_of_finite
+- theorem finiteDimensional_iff_finite
+- theorem finiteDimensional_iff_setFinite
+- theorem finiteDimensional_vectorSpan_of_finite
++ theorem finite_direction_affineSpan_of_finite
++ theorem finite_vectorSpan_iff_finite
++ theorem finite_vectorSpan_iff_setFinite
++ theorem finite_vectorSpan_of_finite
+
+
+
+2026-12-01 18:14:13 b0d7b36
+
+chore(Tactic): tidy markdown headers (#43122)
+This PR ensures files in `Mathlib/Tactic` have one and only one H1 header.
+In the cases where the file did not already have an obvious H1 header candidate, a new header was authored by Claude Opus 5.
+
+ESTIMATED CHANGES
+Modified Mathlib/Tactic/ApplyCongr.lean
+
+Modified Mathlib/Tactic/Bound.lean
+
+Modified Mathlib/Tactic/CategoryTheory/CheckCompositions.lean
+
+Modified Mathlib/Tactic/DSimpPercent.lean
+
+Modified Mathlib/Tactic/DeclarationNames.lean
+
+Modified Mathlib/Tactic/DepRewrite.lean
+
+Modified Mathlib/Tactic/FunProp/Attr.lean
+
+Modified Mathlib/Tactic/FunProp/Decl.lean
+
+Modified Mathlib/Tactic/FunProp/Elab.lean
+
+Modified Mathlib/Tactic/FunProp/FunctionData.lean
+
+Modified Mathlib/Tactic/FunProp/Mor.lean
+
+Modified Mathlib/Tactic/FunProp/Theorems.lean
+
+Modified Mathlib/Tactic/FunProp/ToBatteries.lean
+
+Modified Mathlib/Tactic/GuardGoalNums.lean
+
+Modified Mathlib/Tactic/GuardHypNums.lean
+
+Modified Mathlib/Tactic/Inhabit.lean
+
+Modified Mathlib/Tactic/Linarith.lean
+
+Modified Mathlib/Tactic/Linter/Style.lean
+
+Modified Mathlib/Tactic/Linter/TextBased.lean
+
+Modified Mathlib/Tactic/Linter/UpstreamableDecl.lean
+
+Modified Mathlib/Tactic/NormNum/Core.lean
+
+Modified Mathlib/Tactic/NormNum/OfScientific.lean
+
+Modified Mathlib/Tactic/NormNum/Pow.lean
+
+Modified Mathlib/Tactic/NormNum/Result.lean
+
+Modified Mathlib/Tactic/Positivity/Basic.lean
+
+Modified Mathlib/Tactic/Positivity/Core.lean
+
+Modified Mathlib/Tactic/Ring/NamePolyVars.lean
+
+Modified Mathlib/Tactic/Ring/NamePowerVars.lean
+
+Modified Mathlib/Tactic/SplitIfs.lean
+
+Modified Mathlib/Tactic/Tauto.lean
+
+Modified Mathlib/Tactic/ToAdditive.lean
+
+Modified Mathlib/Tactic/ToDual.lean
+
+Modified Mathlib/Tactic/Widget/CommDiag.lean
+
+
+
+
+2026-12-01 17:13:03 f60d2ff
+
+perf: remove `finsetNonempty` in favour of plain `simp` (#45701)
+When making #45676 I noticed that everything in the `finsetNonempty` `aesop` rule set is also a global `simp` lemma or should be one. So, this PR adds `simp` to the few missing places, and deprecates the `finsetNonempty` rule set.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Group/Pointwise/Finset/Basic.lean
+
+Modified Mathlib/Algebra/Group/Pointwise/Finset/Scalar.lean
+
+Modified Mathlib/Algebra/Order/Monoid/Canonical/Basic.lean
+
+Modified Mathlib/CategoryTheory/MorphismProperty/OfObjectProperty.lean
+
+Modified Mathlib/Combinatorics/Compactness.lean
+
+Modified Mathlib/Computability/StateTransition.lean
+
+Modified Mathlib/Data/Finset/Attr.lean
+
+Modified Mathlib/Data/Finset/Basic.lean
+
+Modified Mathlib/Data/Finset/BooleanAlgebra.lean
+
+Modified Mathlib/Data/Finset/Empty.lean
+
+Modified Mathlib/Data/Finset/Image.lean
+
+Modified Mathlib/Data/Finset/Insert.lean
+
+Modified Mathlib/Data/Finset/Lattice/Lemmas.lean
+
+Modified Mathlib/Data/Finset/NAry.lean
+
+Modified Mathlib/Data/Finset/Option.lean
+
+Modified Mathlib/Data/Finset/Pi.lean
+
+Modified Mathlib/Data/Finset/Powerset.lean
+
+Modified Mathlib/Data/Finset/Prod.lean
+
+Modified Mathlib/Data/Finset/Range.lean
+
+Modified Mathlib/Data/Finset/Sigma.lean
+
+Modified Mathlib/Data/Finset/Sups.lean
+
+Modified Mathlib/Data/Finset/Sym.lean
+
+Modified Mathlib/Data/Fintype/Pi.lean
+
+Modified Mathlib/Data/Fintype/Sets.lean
+
+Modified Mathlib/Data/Matrix/Auto.lean
+
+Modified Mathlib/Order/CompleteLattice/MulticoequalizerDiagram.lean
+
+Modified Mathlib/Order/Filter/Pointwise.lean
+
+Modified Mathlib/Order/Interval/Finset/Basic.lean
+- theorem Finset.Ioi_nonempty
+Modified Mathlib/RingTheory/Congruence/Star.lean
+
+Modified Mathlib/Tactic/Algebra/Lemmas.lean
+
+Modified Mathlib/Tactic/FinCases.lean
+
+Modified Mathlib/Tactic/IntervalCases.lean
+
+Modified Mathlib/Tactic/Matrix/Parsing.lean
+
+Modified Mathlib/Tactic/Simproc/Divisors.lean
+
+
+
+
+2026-12-01 17:12:59 d27469e
+
+chore(Geometry/Manifold/VectorBundle): rename iff lemmas about differentiability to mention iff (#45625)
+All these lemmas characterise differentiability using a trivialization, hence could mention `iff` as part of their name.
+They should, since there exist conceivable statements of the same name without the `iff`
+(e.g., about some section being differentiable).
+This also increases naming consistency: a number of similar lemmas in that file already use the `iff` naming.
+Zulip discussion supporting this: [#mathlib4 > Naming convention @ 💬](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Naming.20convention/near/636496147)
+Continuation of #45588.
+
+ESTIMATED CHANGES
+Modified Mathlib/Geometry/Manifold/VectorBundle/ContinuousAlternatingMap.lean
+
+Modified Mathlib/Geometry/Manifold/VectorBundle/Hom.lean
+
+Modified Mathlib/Geometry/Manifold/VectorBundle/MDifferentiable.lean
+- theorem mdifferentiableAt_section
++ theorem mdifferentiableAt_section_iff
+- theorem mdifferentiableAt_totalSpace
++ theorem mdifferentiableAt_totalSpace_iff
+- theorem mdifferentiableWithinAt_section
++ theorem mdifferentiableWithinAt_section_iff
+- theorem mdifferentiableWithinAt_totalSpace
++ theorem mdifferentiableWithinAt_totalSpace_iff
+Modified Mathlib/Geometry/Manifold/VectorBundle/Riemannian.lean
+
+
+
+
+2026-12-01 17:12:55 69ca261
+
+feat: revamp `mk_all` internals (#45108)
+This PR revamps `mk_all` to
+1. correctly find the source directory and paths from the (already available) `lean_lib`s and rely on more robust Lake API more broadly
+2. use a `Config` internally that accounts for the mathlib-specific exceptions, so that in the future downstream projects could read this from json instead
+3. checks that we are not overwriting a file that includes more than just imports, and demands `--clobber` to do so
+4. (misc.) allow multiple libraries/roots to be specified with `--lib Foo,Bar,Baz`
+This also generally refactors the code somewhat to make it more principled and (hopefully) maintainable.
+We also change the behavior of API in `Mathlib.Util.GetAllModules` as appropriate in order to rely on more robust paths.
+
+ESTIMATED CHANGES
+Modified Mathlib/Util/GetAllModules.lean
++/- def getAllFiles
++/- def getAllModulesSorted
+Modified lakefile.lean
+
+Modified scripts/README.md
+
+Modified scripts/mk_all.lean
++ def Mathlib.Scripts.MkAll.Aggregator.dir
++ def Mathlib.Scripts.MkAll.Aggregator.fileName
++ def Mathlib.Scripts.MkAll.Aggregator.lt
++ def Mathlib.Scripts.MkAll.Aggregator.needsModule
++ def Mathlib.Scripts.MkAll.Aggregator.ofModuleName
++ def Mathlib.Scripts.MkAll.Aggregator.write
++ structure Mathlib.Scripts.MkAll.Aggregator
++ def Mathlib.Scripts.MkAll.Config.getAggregators
++ def Mathlib.Scripts.MkAll.Config.mkAllLibs
++ structure Mathlib.Scripts.MkAll.Config
++ def Mathlib.Scripts.MkAll.Lake.LeanLib.toAggregators
++ def Mathlib.Scripts.MkAll.getWorkspace
++ def Mathlib.Scripts.MkAll.main
++ def Mathlib.Scripts.MkAll.mathlibConfig
++ def Mathlib.Scripts.MkAll.mkAll
++ def Mathlib.Scripts.MkAll.mkAllCLI
++ def Mathlib.Scripts.MkAll.mkOnlyAggregators
+- def getLeanLibs
+- def main
+- def mkAll
+- def mkAllCLI
+
+
+
+2026-12-01 17:12:50 3d3edd2
+
+chore(Combinatorics): tidy markdown headers (#42670)
+Ensure files in `Mathlib/Combinatorics` have one and only one H1 header, thus enforcing the style guide.
+Newly created headers in this PR were authored by Claude Opus 5.
+
+ESTIMATED CHANGES
+Modified Mathlib/Combinatorics/Enumerative/Catalan/Tree.lean
+
+Modified Mathlib/Combinatorics/Quiver/ConnectedComponent.lean
+
+Modified Mathlib/Combinatorics/Quiver/Subquiver.lean
+
+Modified Mathlib/Combinatorics/Quiver/Symmetric.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Cayley.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Connectivity/Connected.lean
+
+
+
+
+2026-12-01 17:12:46 d9c634f
+
+feat(Probability/HasCondDistrib): characterize independence using conditional distributions (#42165)
+The main result is `ProbabilityTheory.indepFun_iff_hasCondDistrib_const`: independence is equivalent to the constant marginal kernel being a conditional distribution.
+
+ESTIMATED CHANGES
+Modified Mathlib/Probability/HasCondDistrib.lean
++ theorem ProbabilityTheory.hasCondDistrib_condDistrib
++ theorem ProbabilityTheory.hasCondDistrib_iff_condDistrib_ae_eq
++ theorem ProbabilityTheory.indepFun_iff_condDistrib_ae_eq_const
++ theorem ProbabilityTheory.indepFun_iff_condDistrib_ae_eq_const_of_hasLaw
++ theorem ProbabilityTheory.indepFun_iff_hasCondDistrib_const
++ theorem ProbabilityTheory.indepFun_iff_hasCondDistrib_const_of_hasLaw
+
+
+
+2026-12-01 16:46:07 96d4c75
+
+feat(Order/Partition): converting a `Finpartition` into a `Partition` (#42182)
+
+ESTIMATED CHANGES
+Modified Mathlib/Order/Partition/Basic.lean
+
+Modified Mathlib/Order/Partition/Finpartition.lean
++ theorem Finpartition.coe_toPartition
++ theorem Finpartition.mem_parts_top
++ theorem Finpartition.mem_toPartition
++ theorem Finpartition.strictMono_toPartition
++ def Finpartition.toPartition
++ theorem Finpartition.toPartition_inf
++ theorem Finpartition.toPartition_injective
++ theorem Finpartition.toPartition_le_toPartition
++ theorem Finpartition.toPartition_top
+Modified Mathlib/Order/SupIndep.lean
++ theorem Finset.sSupIndep_coe_iff
+
+
+
+2026-12-01 16:38:49 de1ead9
+
+chore(Testing): tidy markdown headers (#43123)
+This PR ensures files in `Mathlib/Testing` have one and only one H1 header.
+In the cases where the file did not already have an obvious H1 header candidate, a new header was authored by Claude Opus 5.
+
+ESTIMATED CHANGES
+Modified Mathlib/Testing/Plausible/Functions.lean
+
+Modified Mathlib/Testing/Plausible/Sampleable.lean
+
+Modified Mathlib/Testing/Plausible/Testable.lean
+
+
+
+
+2026-12-01 16:29:51 f0e749f
+
+feat(CategoryTheory/Inserter): accessibility of inserters IV, the main lemma (#45980)
+In this PR, we reap what we sowed in #45978 and #45979, where we provided the necessary lemmas to provide a `Functor.WellOrderInductionData` on a structure describing chains of elements in an accessible category fitting in some constrained diagrams. This PR proves the "main lemma" for accessibility of inserters:
+given functors `F G : K ⥤ L` from a κ-accessible category `K` to a category `L` such that `F` and `G` are κ-accessible, and `F` preseves κ-presentable objects, and given a diagram
+```
+     F(u)     F(v)
+F(S) --> F(T) ---> F(E)
+ |  σ               | Φ
+ v                  v
+G(T) ------------> G(E)
+        G(v)
+```
+where `S` and `T` are κ-presentable objects and `u : S → T` and `v : T ⟶ E` are morphisms, assuming that `K` and `L` admits colimits indexed by an ordinal `Λ` of cardinality `< κ` and that `F` and `G` preserves these colimits, one can find a factorization
+```
+F(S) --> F(T) ---> F(U) --> F(E)
+ |  σ        F(v')  | ψ       | Φ
+ v                  v         v
+G(T) ------------> G(U) --> F(E)
+         G(v')
+```
+where `U` is κ-presentable.
+This lemma appears as [L. Positselski, Notes On Limits of Accessible Categories, Lemma 4.5](https://cahierstgdc.com/wp-content/uploads/2024/10/Positetski-LXV-4.pdf), and is the main ingredient used in _loc. cit._ to prove that categories of inserters are accessible when colimits of short enough infinite chains exist.
+
+ESTIMATED CHANGES
+Modified Mathlib/CategoryTheory/Inserter/Accessible.lean
++/- def CategoryTheory.Inserter.Accessible.PartialChainUpTo.Seg.ψ
++ theorem CategoryTheory.Inserter.Accessible.PartialChainUpTo.mkSuccBot_bot_eq
++ theorem CategoryTheory.Inserter.Accessible.PartialChainUpTo.mkSuccBot_map_homOfLE_eq
++ theorem CategoryTheory.Inserter.Accessible.PartialChainUpTo.mkSuccBot_succ_bot_eq
++ theorem CategoryTheory.Inserter.Accessible.PartialChainUpTo.mkSuccBot_ψ
++ theorem CategoryTheory.Inserter.Accessible.exists_seg_of_pentagon
++ theorem CategoryTheory.Inserter.Accessible.exists_Δ_of_pentagon
+
+
+
+2026-12-01 16:29:46 e1ebfcd
+
+chore(Order): tidy markdown headers (#42766)
+This PR:
+- Ensures all files in `Mathlib/Order` have an H1 header.
+- Aligns some H2 headers with the examples in the documentation style guide.
+
+ESTIMATED CHANGES
+Modified Mathlib/Order/Comparable.lean
+
+Modified Mathlib/Order/Completion.lean
+
+Modified Mathlib/Order/Quotient.lean
+
+
+
+
+2026-12-01 14:58:42 90d586a
+
+feat(Tactic/Inclusion): adds cosine extension for interval arithmetics (#46628)
+This PR adds the cosine extension for the interval arithmetic tactic.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/Tactic.lean
+
+Added Mathlib/Tactic/Inclusion/Extension/IntervalDyadicReal/Cos.lean
++ def Inclusion.IntervalDyadicReal.cos
++ def Inclusion.IntervalDyadicReal.cosDoubling
++ theorem Inclusion.IntervalDyadicReal.cosDoubling_mem
++ def Inclusion.IntervalDyadicReal.cosTaylor
++ theorem Inclusion.IntervalDyadicReal.cosTaylor_mem
++ theorem Inclusion.IntervalDyadicReal.cos_mem
+Added MathlibTest/Tactic/Inclusion/Cos.lean
+
+
+
+
+2026-12-01 14:28:30 53925dd
+
+chore: delete deprecated modules to May 2026 (#46825)
+Including, somewhat ironically, `Mathlib.Tactic.Linter.DeprecatedModule`!
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Deleted Mathlib/Algebra/Exact.lean
+
+Deleted Mathlib/AlgebraicGeometry/RationalMap.lean
+
+Deleted Mathlib/CategoryTheory/Sites/CoversTop.lean
+
+Deleted Mathlib/Data/Nat/Cast/Synonym.lean
+
+Deleted Mathlib/Data/Rat/NatSqrt/Real.lean
+
+Deleted Mathlib/Data/Real/Archimedean.lean
+
+Deleted Mathlib/Data/Real/Hom.lean
+
+Deleted Mathlib/Data/Real/Sqrt.lean
+
+Deleted Mathlib/Data/Real/StarOrdered.lean
+
+Deleted Mathlib/Geometry/Manifold/VectorBundle/SmoothSection.lean
+
+Deleted Mathlib/LinearAlgebra/ConvexSpace.lean
+
+Deleted Mathlib/LinearAlgebra/ConvexSpace/AffineSpace.lean
+
+Deleted Mathlib/NumberTheory/ModularForms/DimensionFormulas/LevelOne.lean
+
+Deleted Mathlib/NumberTheory/ModularForms/LevelOne.lean
+
+Deleted Mathlib/Probability/ProbabilityMassFunction/Binomial.lean
+- def PMF.binomial
+- theorem PMF.binomial_apply
+- theorem PMF.binomial_apply_last
+- theorem PMF.binomial_apply_of_le
+- theorem PMF.binomial_apply_self
+- theorem PMF.binomial_apply_zero
+- theorem PMF.binomial_one_eq_bernoulli
+Deleted Mathlib/SetTheory/Cardinal/Cofinality.lean
+
+Modified Mathlib/Tactic.lean
+
+Deleted Mathlib/Tactic/Linter/DeprecatedModule.lean
+
+Deleted Mathlib/Tactic/StacksAttribute.lean
+
+Deleted Mathlib/Tactic/TypeCheck.lean
+
+Deleted Mathlib/Topology/Algebra/Module/LinearMap.lean
+
+Deleted Mathlib/Topology/Algebra/Module/LinearMapPiProd.lean
+
+
+
+
+2026-12-01 14:28:25 fe3e677
+
+feat(Analysis/Asymptotics/Basic): `gcongr` lemmas for `=O` and `=o` (#46597)
+Add lemmas so that `gcongr` and `grw` can rewrite with `=O[l]` and `=o[l]` hypotheses. For example, let `l` be a filter and assume that `h : g =O[l] k`, `grw [← h]` turns the goal `f =O[l] k` into `f =O[l] g`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Asymptotics/Basic.lean
++ theorem Asymptotics.isBigO_imp_isBigO
++ theorem Asymptotics.isBigO_imp_isLittleO_left
++ theorem Asymptotics.isBigO_imp_isLittleO_right
++ theorem Asymptotics.isLittleO_imp_isLittleO
+
+
+
+2026-12-01 14:28:19 6f0f375
+
+feat(Analysis/InnerproductSpace/l2space): add (HilbertBasis|LinearIndependent).finrank_eq_natCard (#46452)
+In finite dimensions, the cardinality of a Hilbert basis is the dimension of the vector space.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/InnerProductSpace/l2Space.lean
+
+Modified Mathlib/Topology/Algebra/Module/FiniteDimension.lean
++ theorem LinearIndependent.finrank_eq_natCard_of_dense
+
+
+
+2026-12-01 14:08:24 a44602f
+
+feat(Analysis/Matrix): add Frobenius-norm bound for trace pairing (#46537)
+For matrices `A`, `B` we add a proof that `‖(A * B).trace‖ ≤ ‖A‖ * ‖B‖`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Matrix/Normed.lean
++ theorem Matrix.nnNorm_trace_mul_le_frobenius_nnNorm
++ theorem Matrix.norm_trace_mul_le_frobenius_norm
+
+
+
+2026-12-01 14:08:18 edd9f52
+
+feat(Topology): scalar restriction of a continuous bilinear map (#46214)
+Generalize a definition from normed spaces to topological vector spaces. We also generalize it to have two different rings involved.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Calculus/FDeriv/Symmetric.lean
+
+Modified Mathlib/Analysis/Distribution/ContDiffMapSupportedIn.lean
+
+Modified Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean
+
+Modified Mathlib/Analysis/Distribution/SchwartzSpace/Deriv.lean
+
+Modified Mathlib/Analysis/Distribution/TemperateGrowth.lean
+
+Modified Mathlib/Analysis/Distribution/TestFunction.lean
+
+Modified Mathlib/Analysis/Normed/Operator/Bilinear.lean
+- def ContinuousLinearMap.bilinearRestrictScalars
++/- theorem ContinuousLinearMap.bilinearRestrictScalars_apply_apply
+- theorem ContinuousLinearMap.bilinearRestrictScalars_eq_restrictScalarsL_comp_restrictScalars
+- theorem ContinuousLinearMap.bilinearRestrictScalars_eq_restrictScalars_restrictScalarsL_comp
++/- theorem ContinuousLinearMap.norm_bilinearRestrictScalars
+Modified Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean
++ def ContinuousLinearMap.bilinearRestrictScalars
++ theorem ContinuousLinearMap.bilinearRestrictScalars_apply
++ theorem ContinuousLinearMap.bilinearRestrictScalars_eq_restrictScalarsL_comp_restrictScalars
++ theorem ContinuousLinearMap.bilinearRestrictScalars_eq_restrictScalars_restrictScalarsL_comp
+
+
+
+2026-12-01 14:08:13 62ad0b2
+
+chore(Analysis/Normed/*): clean up `AlgebraNorm.restriction` and `IsPowMul.restriction` (#46172)
+This PR cleans up `AlgebraNorm.restriction` (by generalizing to injective algebra homomorphisms) and `IsPowMul.restriction` (by deprecating in favor of a general `IsPowMul.comp` lemma).
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Normed/Ring/Basic.lean
+
+Modified Mathlib/Analysis/Normed/Unbundled/AlgebraNorm.lean
++/- def AlgebraNorm.restriction
++/- theorem MulRingNorm.isPowMul
+Modified Mathlib/Analysis/Normed/Unbundled/IsPowMulFaithful.lean
+
+Modified Mathlib/Analysis/Normed/Unbundled/IsPowMulUnique.lean
+
+Modified Mathlib/Analysis/Normed/Unbundled/SpectralNorm.lean
+
+Modified Mathlib/Basic/Real/Basic.lean
++ theorem IsPowMul.ofHom
+
+
+
+2026-12-01 13:42:33 5d21013
+
+chore(Tactic/Inclusion/Extension/IntervalDyadicReal/Dyadic): automated extraction from #46628 (#46823)
+This PR was automatically created from PR #46628 by @raoxiaojia via a [review comment](https://github.com/leanprover-community/mathlib4/pull/46628#discussion_r4754812057) by @ocfnash.
+
+ESTIMATED CHANGES
+Modified Mathlib/Tactic/Inclusion/Extension/IntervalDyadicReal/Dyadic.lean
++ theorem Inclusion.IntervalDyadicReal.Dyadic.toReal_shiftLeft_nat
++ theorem Inclusion.IntervalDyadicReal.Dyadic.toReal_shiftRight_nat
+
+
+
+2026-12-01 13:42:29 1743d7d
+
+chore(Analysis/SpecialFunctions/Trigonometric/Series): automated extraction from #46628 (#46821)
+This PR was automatically created from PR #46628 by @raoxiaojia via a [review comment](https://github.com/leanprover-community/mathlib4/pull/46628#discussion_r4754755771) by @ocfnash.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/SpecialFunctions/Trigonometric/Series.lean
++ theorem Real.abs_cos_sub_sum_range_le
++ theorem Real.abs_sin_sub_sum_range_le
+
+
+
+2026-12-01 13:42:25 3cd9b6f
+
+chore(Topology): use `IsApply` for `ContinuousMonoidHom` (#45310)
+
+ESTIMATED CHANGES
+Modified Mathlib/Topology/Algebra/ContinuousMonoidHom.lean
+- theorem ContinuousMonoidHom.mul_apply
+- theorem ContinuousMonoidHom.pow_apply
+
+
+
+2026-12-01 13:05:59 b51c813
+
+refactor: remove the coercion from `BoundedLatticeHomClass` (#46745)
+Part of #31365
+
+ESTIMATED CHANGES
+Modified Mathlib/Order/BooleanSubalgebra.lean
++/- theorem BooleanSubalgebra.mem_map_equiv
+Modified Mathlib/Order/Category/BddDistLat.lean
+
+Modified Mathlib/Order/Category/BddLat.lean
+
+Modified Mathlib/Order/Category/BoolAlg.lean
+
+Modified Mathlib/Order/Category/FinBddDistLat.lean
+
+Modified Mathlib/Order/Category/FinBoolAlg.lean
+
+Modified Mathlib/Order/Category/HeytAlg.lean
+
+Modified Mathlib/Order/Heyting/Hom.lean
++ theorem BiheytingHom.coe_toBoundedLatticeHom
++ def BiheytingHom.toBoundedLatticeHom
++ theorem CoheytingHom.coe_toBoundedLatticeHom
++ def CoheytingHom.toBoundedLatticeHom
++ theorem HeytingHom.coe_toBoundedLatticeHom
++ def HeytingHom.toBoundedLatticeHom
+Modified Mathlib/Order/Hom/BoundedLattice.lean
++ def BoundedLatticeHom.ofClass
++ theorem OrderIso.coe_toBoundedLatticeHom
++ def OrderIso.toBoundedLatticeHom
+Modified Mathlib/Order/Hom/CompleteLattice.lean
++/- def CompleteLatticeHom.toBoundedLatticeHom
+
+
+
+2026-12-01 12:16:10 5b36985
+
+chore(Data/Sym/Sym2): rename recursor arguments (#46203)
+Name the motive `motive` and name the minor premises according to their contents. `mk` refers to `Sym2.mk` and `sound` refers to `Sym2.sound`. Also change `{α : Sort _}` to `{α : Type*}` where `Type _` was being inferred.
+
+ESTIMATED CHANGES
+Modified Mathlib/Combinatorics/Graph/Simple.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Connectivity/Connected.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Copy.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Hamiltonian.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Subgraph.lean
+
+Modified Mathlib/Data/Sym/Sym2.lean
+
+
+
+
+2026-12-01 12:16:06 5c8ad56
+
+feat: Lindemann-Weierstrass Theorem (#28013)
+This PR continues the work from #6718.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Added Mathlib/NumberTheory/Transcendental/Lindemann/AlgebraicPart.lean
++ theorem IsAlgebraic.exists_ne_zero_map_algebraMap_eq_zero
++ def LindemannWeierstrass.classSumBasis
++ theorem LindemannWeierstrass.classSumBasis_repr_apply_mk
++ theorem LindemannWeierstrass.classSumBasis_repr_apply_zero
++ def LindemannWeierstrass.classSumReprAux
++ theorem LindemannWeierstrass.classSumReprAux_apply_mk
++ theorem LindemannWeierstrass.coe_classSumBasis
++ theorem LindemannWeierstrass.coeff_classSumBasis
++ theorem LindemannWeierstrass.coeff_coe_mul_classSumBasis_zero
++ theorem LindemannWeierstrass.exists_ne_zero_lift_eq_zero
++ theorem LindemannWeierstrass.exists_sum_conjRootClass_eq_add_sum_map_aroots
++ theorem LindemannWeierstrass.exists_sum_conjRootClass_eq_zero
++ theorem LindemannWeierstrass.lift_eq_sum_classSumBasis_repr
++ theorem LindemannWeierstrass.mem_fixedPoints_iff_forall_isConjRoot
+Added Mathlib/NumberTheory/Transcendental/Lindemann/Basic.lean
++ theorem Complex.algebraicIndependent_exp
++ theorem Complex.linearIndependent_exp
++ theorem Complex.transcendental_e
++ theorem Complex.transcendental_exp
++ theorem Complex.transcendental_log
++ theorem Real.transcendental_pi
+Modified docs/100.yaml
+
+Modified docs/1000.yaml
+
+
+
+
+2026-12-01 12:03:48 639da17
+
+chore(Algebra/Polynomial/FieldDivision): automated extraction from #44926 (#46815)
+This PR was automatically created from PR #44926 by @kedlaya via a [review comment](https://github.com/leanprover-community/mathlib4/pull/44926#discussion_r4752363370) by @jcommelin.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Polynomial/FieldDivision.lean
++ theorem Polynomial.dvd_natDegree_of_monic_of_irreducible
++ theorem Polynomial.irreducible_of_natDegree_eq_one
++ theorem Polynomial.prime_of_natDegree_eq_one
+
+
+
+2026-12-01 11:54:54 83e370b
+
+feat(Geometry/Euclidean): mapping Simplex.volume with an affine map (#46092)
+This gives a second `Simplex.map` lemma on `Simplex.volume`, where the map is not necessarily isometric but the source simplex is required to have max dimension.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/InnerProductSpace/NormDet.lean
++ theorem AffineMap.euclideanHausdorffMeasure_image
++ theorem AffineMap.hausdorffMeasure_image
+Modified Mathlib/Geometry/Euclidean/Volume/Basic.lean
++ theorem Affine.Simplex.volume_map_of_finrank_eq
+
+
+
+2026-12-01 11:36:17 1ab452d
+
+chore(Algebra/Polynomial/Splits): automated extraction from #44926 (#46814)
+This PR was automatically created from PR #44926 by @kedlaya via a [review comment](https://github.com/leanprover-community/mathlib4/pull/44926#discussion_r4752360647) by @jcommelin.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Polynomial/Splits.lean
++ theorem Polynomial.splits_taylor_iff
+
+
+
+2026-12-01 11:36:12 c72ab79
+
+chore(RepresentationTheory/Intertwining): rename `(fst|snd)_prod` to `(fst|snd)_comp_prod` (#46788)
+This PR updates a couple of lemma names to keep things consistent with the changes made in #46683.
+
+ESTIMATED CHANGES
+Modified Mathlib/RepresentationTheory/Intertwining.lean
+- theorem Representation.IntertwiningMap.fst_prod
+- theorem Representation.IntertwiningMap.snd_prod
+
+
+
+2026-12-01 11:36:08 12e1368
+
+chore(Algebra/Polynomial/Identities): move powAddExpansion and powSubPowFactor out of Polynomial (#43423)
+This resolves a TODO and generalises these identities. `powAddExpansion`, `binomExpansion` and `evalSubFactor` are now existential statements and take `snake_case` names, and `powSubPowFactor` is deprecated in favour of `geom_sum₂_mul`.
+Moves:
+- `Polynomial.powAddExpansion` -> `add_pow_expansion`
+- `Polynomial.binomExpansion` -> `Polynomial.binom_expansion`
+- `Polynomial.evalSubFactor` -> `Polynomial.eval_sub_factor`
+Deprecations:
+- `Polynomial.powSubPowFactor`
+This is prerequisite for #42304
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Polynomial/Identities.lean
+- def Polynomial.binomExpansion
++ theorem Polynomial.binom_expansion
+- def Polynomial.evalSubFactor
++ theorem Polynomial.eval_sub_factor
+- def Polynomial.powAddExpansion
+- def Polynomial.powSubPowFactor
+Modified Mathlib/Algebra/Ring/GeomSum.lean
++ def powSubPowFactor
+Modified Mathlib/Algebra/Ring/Identities.lean
++ theorem add_pow_expansion
+Modified Mathlib/Dynamics/Newton.lean
+
+Modified Mathlib/NumberTheory/Padics/Hensel.lean
+
+Modified Mathlib/RingTheory/Polynomial/Nilpotent.lean
+
+
+
+
+2026-12-01 11:06:08 b456952
+
+feat(FieldTheory/IntermediateField): `AlgHom.fieldEqualizer` (#46305)
+We define `AlgHom.fieldEqualizer`, the `IntermediateField` analogue to `AlgHom.equalizer`, and prove some basic properties. Suggested by @tb65536 in https://github.com/leanprover-community/mathlib4/pull/36239#discussion_r4565924077.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean
+
+Modified Mathlib/FieldTheory/IntermediateField/Adjoin/Defs.lean
++ theorem AlgHom.adjoin_le_fieldEqualizer
++ theorem AlgHom.eqOn_fieldAdjoin_iff
++ theorem AlgHom.ext_of_fieldAdjoin_eq_top
++ theorem AlgHom.fieldEqualizer_eq_top
++ theorem AlgHom.fieldEqualizer_self
+Modified Mathlib/FieldTheory/IntermediateField/Basic.lean
++ theorem AlgHom.coe_fieldEqualizer
++ def AlgHom.fieldEqualizer
++ theorem AlgHom.le_fieldEqualizer
++ theorem AlgHom.mem_fieldEqualizer
+
+
+
+2026-12-01 11:06:03 5e5df55
+
+refactor(NumberTheory/RamificationInertia): deprecate the field-level decomposition and inertia predicates (#41591)
+The field-level classes `IsDecompositionField` and `IsInertiaField` and their API are deprecated in favor of the ring-level predicates `Ideal.IsDecompositionRing` and `Ideal.IsInertiaRing`.
+
+ESTIMATED CHANGES
+Modified Mathlib/NumberTheory/RamificationInertia/HilbertTheory.lean
++/- theorem IsDecompositionField.inertiaDegIn_eq
++/- theorem IsDecompositionField.inertiaDeg_eq
++/- theorem IsDecompositionField.primesOver_eq_singleton
++/- theorem IsDecompositionField.ramificationIdxIn_eq
++/- theorem IsDecompositionField.ramificationIdx_eq
++/- theorem IsDecompositionField.rank_left
++/- theorem IsDecompositionField.rank_right
++/- theorem IsInertiaField.rank_decompositionField
++/- theorem IsInertiaField.rank_left
++/- theorem IsInertiaField.rank_right
+
+
+
+2026-12-01 11:05:57 4ec6393
+
+feat(AlgebraicGeometry/Birational): add birational maps (#40871)
+We add birational maps between irreducible schemes (dominant rational maps with an inverse). We provide a group structure on birational automorphisms and the subgroup of birational maps that are defined over a base. We also prove that partial isomorphisms give rise to birational maps (leaving the converse as future work).
+- [x] depends on: #39122 
+- [x] depends on: #39445
+- [x] depends on: #42402
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/AlgebraicGeometry/Birational/Birational.lean
+
+Added Mathlib/AlgebraicGeometry/Birational/BirationalMap.lean
++ theorem AlgebraicGeometry.Scheme.BirationalMap.ext
++ def AlgebraicGeometry.Scheme.BirationalMap.refl
++ theorem AlgebraicGeometry.Scheme.BirationalMap.refl_trans
++ theorem AlgebraicGeometry.Scheme.BirationalMap.self_trans_symm
++ def AlgebraicGeometry.Scheme.BirationalMap.symm
++ theorem AlgebraicGeometry.Scheme.BirationalMap.symm_trans_self
++ theorem AlgebraicGeometry.Scheme.BirationalMap.trans_assoc
++ theorem AlgebraicGeometry.Scheme.BirationalMap.trans_refl
++ theorem AlgebraicGeometry.Scheme.BirationalMap.trans_symm
++ structure AlgebraicGeometry.Scheme.BirationalMap
++ theorem AlgebraicGeometry.Scheme.PartialIso.isOver_toBirationalMap
++ def AlgebraicGeometry.Scheme.PartialIso.toBirationalMap
++ def AlgebraicGeometry.Scheme.birationalAutOver
+Modified Mathlib/AlgebraicGeometry/Birational/Composition.lean
++ theorem AlgebraicGeometry.Scheme.PartialIso.symm_toPartialMap_comp
++ theorem AlgebraicGeometry.Scheme.PartialIso.toPartialMap_comp_symm
+Modified Mathlib/AlgebraicGeometry/Birational/RationalMap.lean
++ theorem AlgebraicGeometry.Scheme.PartialMap.equiv_id_iff
++ theorem AlgebraicGeometry.Scheme.PartialMap.id_domain
++ theorem AlgebraicGeometry.Scheme.PartialMap.id_hom
+Modified Mathlib/AlgebraicGeometry/Restrict.lean
++ theorem AlgebraicGeometry.Scheme.Opens.morphismRestrict_ι
++ theorem AlgebraicGeometry.opensRestrict_apply_coe
++ theorem AlgebraicGeometry.opensRestrict_symm_apply
+
+
+
+2026-12-01 10:07:47 5dc1db3
+
+feat: additional API for `List.TFAE` (#46221)
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Order/Star/Projection.lean
+
+Modified Mathlib/Data/List/Cycle.lean
++ theorem List.cycle_chain_iff_tfae
++ theorem List.cycle_chain_imp_iff_tfae
+Modified Mathlib/Data/List/Pairwise.lean
++ theorem List.TFAE.append
++ theorem List.TFAE.concat
++ theorem List.TFAE.cons
++ theorem List.tfae_pair
+Modified Mathlib/Data/List/Rotate.lean
++ theorem List.IsRotated.tfae_iff
++ theorem List.tfae_rotate'
++ theorem List.tfae_rotate
+Modified Mathlib/Data/List/TFAE.lean
++ theorem List.TFAE.iff
++ theorem List.TFAE.mp
++ theorem List.TFAE.mpr
+
+
+
+2026-12-01 10:07:42 b5247b0
+
+refactor(Tactic/Positivity): add a cache (#45072)
+This PR adds caching to `positivity`, following the implementation in `FunProp`.
+It is the first step towards #45305 . This does not speed up mathlib but is crucial for the `positivity_lemma` attribute.
+`PositivityM` is now `StateRefT State MetaM`, so the positivity extensions don't need to change. The cache distinguishes results with and without `PartialOrder`. Qq's `assertInstancesCommute` only works in `MetaM`, so we lift it in `Core.lean` until leanprover-community/quote4#181 is in Mathlib.
+The positivity tests are moved into `MathlibTest/Tactic/Positivity/`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Tactic/LinearCombination.lean
+
+Modified Mathlib/Tactic/Positivity/Core.lean
++ def Mathlib.Meta.Positivity.CachedResult.toStrictness
++ inductive Mathlib.Meta.Positivity.CachedResult
++/- def Mathlib.Meta.Positivity.Meta.Positivity.bestResult
++/- def Mathlib.Meta.Positivity.Meta.Positivity.proveNonneg
++ structure Mathlib.Meta.Positivity.State
++ def Mathlib.Meta.Positivity.Strictness.toCached
++/- def Mathlib.Meta.Positivity.catchNone
++/- def Mathlib.Meta.Positivity.core
++ def Mathlib.Meta.Positivity.coreUncached
++/- def Mathlib.Meta.Positivity.orElse
++/- def Mathlib.Meta.Positivity.throwNone
+Renamed MathlibTest/Tactic/Positivity.lean to MathlibTest/Tactic/Positivity/Basic.lean
+
+Added MathlibTest/Tactic/Positivity/Cache.lean
+
+
+
+
+2026-12-01 10:07:34 ef92414
+
+feat(NumberTheory/ModularForms/JacobiTheta): the derivative of jacobiTheta₂ in τ (#42118)
+Adds `summable_and_hasDerivAt_jacobiTheta₂_apply`, the companion to the existing `hasDerivAt_jacobiTheta₂_fst`: for `0 < im τ`,
+
+ESTIMATED CHANGES
+Modified Mathlib/NumberTheory/ModularForms/JacobiTheta/TwoVariable.lean
++ theorem summable_and_hasDerivAt_jacobiTheta₂_apply
+
+
+
+2026-12-01 10:07:30 c7d4b20
+
+feat: add symmetric multilinear maps (#41426)
+Define `SymmetricMap R M N ι`, the type of symmetric `R`-multilinear maps
+from `ι → M` to `N` (i.e. multilinear maps invariant under permutation of
+their arguments).
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Added Mathlib/LinearAlgebra/TensorProduct/SymmetricMap.lean
++ def LinearMap.compSymmetricMap
++ def LinearMap.compSymmetricMapAddHom
++ theorem LinearMap.compSymmetricMapAddHom_coe
++ theorem LinearMap.compSymmetricMap_apply
++ theorem LinearMap.compSymmetricMap_coe
++ def LinearMap.compSymmetricMapₗ
++ theorem SymmetricMap.add_coe
++ theorem SymmetricMap.coeFn_smul
++ theorem SymmetricMap.coe_coe
++ theorem SymmetricMap.coe_inj
++ theorem SymmetricMap.coe_injective
++ theorem SymmetricMap.coe_mk
++ theorem SymmetricMap.coe_zero
++ def SymmetricMap.compLinearMap
++ def SymmetricMap.compLinearMapAddHom
++ theorem SymmetricMap.compLinearMapAddHom_apply
++ theorem SymmetricMap.compLinearMapAddHom_coe
++ theorem SymmetricMap.compLinearMap_add
++ theorem SymmetricMap.compLinearMap_apply
++ theorem SymmetricMap.compLinearMap_coe
++ def SymmetricMap.compLinearMapₗ
++ theorem SymmetricMap.compLinearMapₗ_apply
++ theorem SymmetricMap.compLinearMapₗ_coe
++ theorem SymmetricMap.comp_domDomCongr
++ def SymmetricMap.domDomCongr
++ def SymmetricMap.domDomCongrLinearEquiv
++ theorem SymmetricMap.domDomCongrLinearEquiv_apply
++ theorem SymmetricMap.domDomCongr_apply
++ theorem SymmetricMap.domDomCongr_refl
++ theorem SymmetricMap.domDomCongr_trans
++ theorem SymmetricMap.ext
++ theorem SymmetricMap.map_coord_zero
++ theorem SymmetricMap.map_perm
++ theorem SymmetricMap.map_update_zero
++ theorem SymmetricMap.map_zero
++ def SymmetricMap.mk'
++ theorem SymmetricMap.mk_zero
++ def SymmetricMap.ofIsEmpty
++ def SymmetricMap.ofSubsingleton
++ def SymmetricMap.restrictScalars
++ theorem SymmetricMap.smul_coe
++ def SymmetricMap.toMultilinearMapLM
++ theorem SymmetricMap.toMultilinearMap_add
++ theorem SymmetricMap.toMultilinearMap_injective
++ theorem SymmetricMap.toMultilinearMap_smul
++ theorem SymmetricMap.zero_coe
++ theorem map_smul_univ
++ def mkPiAlgebra
++ theorem mkPiAlgebra_apply
+
+
+
+2026-12-01 09:59:29 13152f6
+
+feat(LinearAlgebra/ExteriorPower): hodgeStar isometry (#46148)
+Prove that, for any bijective bilinear form `B`, the Hodge star preserves the induced bilinear form
+on exterior powers up to a scalar:
+```
+Δ * B.exteriorPower l (hodgeStar B hB vol hkl x) (hodgeStar B hB vol hkl y) = B.exteriorPower k x y
+```
+where `Δ := B.exteriorPower (finrank R M) (vol.symm 1) (vol.symm 1)`. This removes the corresponding
+item from the `TODO` in `Mathlib/LinearAlgebra/ExteriorPower/HodgeStar.lean`.
+The proof was assisted by Claude Sonnet 5.5 Max in a multi-prompt session with manual adjustments and human review.
+
+ESTIMATED CHANGES
+Modified Mathlib/LinearAlgebra/ExteriorPower/BilinForm.lean
+
+Modified Mathlib/LinearAlgebra/ExteriorPower/HodgeStar.lean
+
+Modified Mathlib/LinearAlgebra/ExteriorPower/WedgePairing.lean
++ theorem exteriorPower.wedgePairing_basis_exteriorPower
+
+
+
+2026-12-01 08:21:38 1ebec2b
+
+chore(LinearAlgebra/Matrix/FixedDetMatrices): remove all the `set_option` in the file due to defeq abuse (#46176)
+This PR adds a `_.mk` for `FixedDetMatrix` and small API lemmas to avoid defeq abuse later in the file removing all the remaining `set_options`. 
+I have modified a couple of proofs also to save heartbeats.
+
+ESTIMATED CHANGES
+Modified Mathlib/LinearAlgebra/Matrix/FixedDetMatrices.lean
++ theorem FixedDetMatrices.coe_mk
++ theorem FixedDetMatrices.mk_coe
++ theorem FixedDetMatrices.mk_inj
++ def FixedDetMatrix.mk
+
+
+
+2026-12-01 08:03:39 017fb41
+
+feat(Algebra/TotalMonoidAlgebra): add ring structures and canonical equivalences (#41472)
+This PR is part of the broader plan on [reworking Finsupp, MonoidAlgebra, HahnSeries. PowerSeries](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Reworking.20Finsupp.2C.20MonoidAlgebra.2C.20HahnSeries.2E.20PowerSeries/with/608547586). We extend the algebraic hierarchy for `TotalMonoidAlgebra` with commutative semiring and ring structures. We also add some canonical maps and equivalences such as `R⟦M × N⟧ ≃+* R⟦N⟧⟦M⟧`
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/TotalMonoidAlgebra/Defs.lean
++ def TotalAddMonoidAlgebra.of'
++ theorem TotalAddMonoidAlgebra.of'_apply
++ theorem TotalAddMonoidAlgebra.of'_commute
++ theorem TotalAddMonoidAlgebra.of'_eq_of
++ def TotalAddMonoidAlgebra.of
++ def TotalAddMonoidAlgebra.ofMagma
++ theorem TotalAddMonoidAlgebra.of_apply
++ theorem TotalAddMonoidAlgebra.of_injective
++ def TotalAddMonoidAlgebra.singleHom
++ theorem TotalMonoidAlgebra.coeff_mul_single_mul
++ theorem TotalMonoidAlgebra.coeff_neg
++ theorem TotalMonoidAlgebra.coeff_neg_apply
++ theorem TotalMonoidAlgebra.coeff_single_mul_mul
++ theorem TotalMonoidAlgebra.coeff_sub
++ theorem TotalMonoidAlgebra.coeff_uniqueRingEquiv_symm
++ def TotalMonoidAlgebra.curryAddEquiv
++ theorem TotalMonoidAlgebra.curryAddEquiv_single
++ theorem TotalMonoidAlgebra.curryAddEquiv_symm_single
++ def TotalMonoidAlgebra.curryRingEquiv
++ theorem TotalMonoidAlgebra.curryRingEquiv_single
++ theorem TotalMonoidAlgebra.curryRingEquiv_symm_single
++ theorem TotalMonoidAlgebra.finsuppProd_single
++ theorem TotalMonoidAlgebra.intCast_def
++ theorem TotalMonoidAlgebra.ofCoeff_neg
++ theorem TotalMonoidAlgebra.ofCoeff_sub
++ theorem TotalMonoidAlgebra.prod_single
++ theorem TotalMonoidAlgebra.single_neg
++ theorem TotalMonoidAlgebra.single_one_comm
++ theorem TotalMonoidAlgebra.single_sub
++ def TotalMonoidAlgebra.uniqueRingEquiv
++ theorem TotalMonoidAlgebra.uniqueRingEquiv_apply
++ theorem TotalMonoidAlgebra.uniqueRingEquiv_symm_apply
+
+
+
+2026-12-01 07:03:34 5a27f5e
+
+chore(CategoryTheory/Limits/Shapes/Pullback): use `to_dual` more (#46437)
+This PR continues using `to_dual` for `HasPullback`/`HasPushout`.
+- I deprecated `pullbackSymmetry_hom_of_mono_eq` in favour of a new stronger `pullbackSymmetry_of_mono_eq`.
+
+ESTIMATED CHANGES
+Modified Mathlib/CategoryTheory/Limits/Shapes/Pullback/Iso.lean
+- theorem CategoryTheory.Limits.hasPushout_of_left_iso
+- theorem CategoryTheory.Limits.hasPushout_of_right_iso
+- def CategoryTheory.Limits.pushoutCoconeOfLeftIso
+- def CategoryTheory.Limits.pushoutCoconeOfLeftIsoIsLimit
+- theorem CategoryTheory.Limits.pushoutCoconeOfLeftIso_inl
+- theorem CategoryTheory.Limits.pushoutCoconeOfLeftIso_inr
+- theorem CategoryTheory.Limits.pushoutCoconeOfLeftIso_x
+- theorem CategoryTheory.Limits.pushoutCoconeOfLeftIso_ι_app_left
+- theorem CategoryTheory.Limits.pushoutCoconeOfLeftIso_ι_app_none
+- theorem CategoryTheory.Limits.pushoutCoconeOfLeftIso_ι_app_right
+- def CategoryTheory.Limits.pushoutCoconeOfRightIso
+- def CategoryTheory.Limits.pushoutCoconeOfRightIsoIsLimit
+- theorem CategoryTheory.Limits.pushoutCoconeOfRightIso_inl
+- theorem CategoryTheory.Limits.pushoutCoconeOfRightIso_inr
+- theorem CategoryTheory.Limits.pushoutCoconeOfRightIso_x
+- theorem CategoryTheory.Limits.pushoutCoconeOfRightIso_ι_app_left
+- theorem CategoryTheory.Limits.pushoutCoconeOfRightIso_ι_app_none
+- theorem CategoryTheory.Limits.pushoutCoconeOfRightIso_ι_app_right
+- theorem CategoryTheory.Limits.pushout_inl_inv_inr_of_right_isIso
+- theorem CategoryTheory.Limits.pushout_inr_inv_inl_of_right_isIso
+Modified Mathlib/CategoryTheory/Limits/Shapes/Pullback/Mono.lean
+- theorem CategoryTheory.Limits.PushoutCocone.epi_inl_of_is_pushout_of_epi
+- theorem CategoryTheory.Limits.PushoutCocone.epi_inr_of_is_pushout_of_epi
+- theorem CategoryTheory.Limits.PushoutCocone.epi_of_isColimitMkIdId
+- theorem CategoryTheory.Limits.PushoutCocone.inl_eq_inr_of_epi_eq
+- def CategoryTheory.Limits.PushoutCocone.isColimitMkIdId
+- def CategoryTheory.Limits.PushoutCocone.isColimitOfEpiComp
+- def CategoryTheory.Limits.PushoutCocone.isColimitOfFactors
+- theorem CategoryTheory.Limits.PushoutCocone.isIso_inl_of_epi_of_isColimit
+- theorem CategoryTheory.Limits.PushoutCocone.isIso_inr_of_epi_of_isColimit
+- theorem CategoryTheory.Limits.inl_eq_inr_of_epi_eq
++ theorem CategoryTheory.Limits.pullbackSymmetry_of_mono_eq
+
+
+
+2026-12-01 06:27:36 d989bc7
+
+chore: fix misspelling `supsets` in `Set.sUnion_mono_supsets` (#44328)
+Fixes the misspelling `supsets` in `Set.sUnion_mono_supsets`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Data/Set/Lattice/Bounded.lean
++ theorem Set.sUnion_mono_supersets
+- theorem Set.sUnion_mono_supsets
+
+
+
+2026-12-01 05:51:35 4f80e20
+
+feat: make `ContinuousMapZero` extend `ZeroHom` (#46804)
+This doesn't really achieve much beyond acting as documentation that this is the intersection of two existing structures.
+
+ESTIMATED CHANGES
+Modified Mathlib/Topology/ContinuousMap/ContinuousMapZero.lean
++ theorem ContinuousMapZero.range_toZeroHom
++ theorem ContinuousMapZero.toContinuousMap_comp
++ theorem ContinuousMapZero.toZeroHom_comp
++ theorem ContinuousMapZero.toZeroHom_injective
+
+
+
+2026-12-01 05:06:07 a8014a0
+
+doc: fix `continous` typos in docstrings (#46805)
+Fix two remaining `continous` typos (and an adjacent `fom` typo) in docstrings in `Mathlib/Analysis/Distribution/ContDiffMapSupportedIn.lean` and `Mathlib/Topology/Convenient/ContinuousMapGeneratedBy.lean`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Distribution/ContDiffMapSupportedIn.lean
+
+Modified Mathlib/Topology/Convenient/ContinuousMapGeneratedBy.lean
+
+
+
+
+2026-12-01 04:19:57 fbb3d20
+
+chore(Analysis/CStarAlgebra/Module): scope the CStarModule instances on C⋆-algebras and inner product spaces (#46759)
+Make `WithCStarModule.instCStarModuleComplex` (a complex inner product space as a `CStarModule ℂ E`) and `WithCStarModule.instCStarModule` (a C⋆-algebra as a `CStarModule A A`) scoped in `WithCStarModule`, and update their docstrings.
+This prevents `@[simp]` lemmas about C⋆-modules from firing by default on `ℂ`-inner products over `ℂ` or any inner product space `E`.
+:man: Generated with [Jireh Loreaux](https://github.com/j-loreaux)
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/CStarAlgebra/Module/Constructions.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/StandardSubspace.lean
+
+
+
+
+2026-12-01 03:42:48 bf779d4
+
+chore: update Mathlib dependencies 2026-12-01 (#46749)
+This PR updates the Mathlib dependencies.
+It is not merged automatically: a maintainer should look at what the new
+dependency revisions bring in before sending it to bors.
+
+ESTIMATED CHANGES
+Modified .github/actions/get-mathlib-ci/action.yml
+
+Modified lake-manifest.json
+
+
+
+
 2026-12-01 03:26:48 70dced3
 
 chore(Analysis/CStarAlgebra/Module/Defs): drop the `op` from `CStarModule.inner_op_smul_left` and `inner_op_smul_right` (#46760)
