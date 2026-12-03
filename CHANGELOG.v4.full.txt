@@ -1,3 +1,1841 @@
+2026-12-03 02:26:48 065b579
+
+chore(deps): bump the actions-version-updates group across 1 directory with 8 updates (#46827)
+Bumps the actions-version-updates group with 8 updates in the /.github/workflows directory:
+| Package | From | To |
+| --- | --- | --- |
+| [reviewdog/action-actionlint](https://github.com/reviewdog/action-actionlint) | `1.81.0` | `1.84.1` |
+| [leanprover/lean-action](https://github.com/leanprover/lean-action) | `1.5.0` | `1.7.1` |
+| [actions/upload-artifact](https://github.com/actions/upload-artifact) | `7.0.1` | `7.0.2` |
+| [actions/create-github-app-token](https://github.com/actions/create-github-app-token) | `3.3.0` | `3.4.0` |
+| [tspascoal/get-user-teams-membership](https://github.com/tspascoal/get-user-teams-membership) | `4.0.2` | `4.0.3` |
+| [docker/login-action](https://github.com/docker/login-action) | `4.7.0` | `4.8.0` |
+| [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) | `8.1.1` | `8.1.3` |
+| [softprops/action-gh-release](https://github.com/softprops/action-gh-release) | `3.0.3` | `3.0.4` |
+
+ESTIMATED CHANGES
+Modified .github/workflows/actionlint.yml
+
+Modified .github/workflows/add_label_from_diff.yaml
+
+Modified .github/workflows/build_template.yml
+
+Modified .github/workflows/cache_test.yml
+
+Modified .github/workflows/check_pr_titles.yaml
+
+Modified .github/workflows/daily.yml
+
+Modified .github/workflows/docker_build.yml
+
+Modified .github/workflows/duplicate_decls_report.yml
+
+Modified .github/workflows/export_crossrefs.yml
+
+Modified .github/workflows/latest_import.yml
+
+Modified .github/workflows/maintainer_merge_wf_run.yml
+
+Modified .github/workflows/nolints.yml
+
+Modified .github/workflows/pr_check_downstream.yml
+
+Modified .github/workflows/release.yml
+
+Modified .github/workflows/remove_deprecated_decls.yml
+
+Modified .github/workflows/rm_set_option.yml
+
+Modified .github/workflows/shake.yaml
+
+Modified .github/workflows/splice_bot_wf_run.yaml
+
+Modified .github/workflows/update_dependencies.yml
+
+Modified .github/workflows/weekly-lints.yml
+
+
+
+
+2026-12-03 02:20:20 0635c6e
+
+chore: update Mathlib dependencies 2026-12-03 (#46851)
+This PR updates the Mathlib dependencies.
+It is not merged automatically: a maintainer should look at what the new
+dependency revisions bring in before sending it to bors.
+
+ESTIMATED CHANGES
+
+
+
+2026-12-03 01:47:31 a3b8d9e
+
+chore: avoid EuclideanSpace.equiv in theorem statements (#46895)
+The simp-normal form is `WithLp.ofLp` and `WithLp.toLp`.
+The comment here was very outdated.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/CStarAlgebra/Matrix.lean
++/- theorem Matrix.l2_opNNNorm_mulVec
++/- theorem Matrix.l2_opNorm_mulVec
+Modified Mathlib/LinearAlgebra/Matrix/Permutation.lean
+
+
+
+
+2026-12-03 01:13:04 0c200c9
+
+chore: bump toolchain to v4.37.0-rc2 (#46897)
+
+ESTIMATED CHANGES
+Modified lake-manifest.json
+
+Modified lean-toolchain
+
+
+
+
+2026-12-02 23:07:21 24cdd2a
+
+feat(Analysis/Calculus): iterated derivatives of constant additions (#45702)
+Mirroring the naming etc of the `fderiv` versions. Note that these don't assume that `f` is differentiable, so they cannot be deduced from `iteratedFDeriv_add`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Calculus/ContDiff/Operations.lean
++ theorem iteratedFDerivWithin_add_const_apply
++ theorem iteratedFDerivWithin_sub_const_apply
++ theorem iteratedFDeriv_add_const
++ theorem iteratedFDeriv_add_const_apply
++ theorem iteratedFDeriv_sub_const
++ theorem iteratedFDeriv_sub_const_apply
+
+
+
+2026-12-02 22:38:29 a2a7a75
+
+refactor(Geometry/Convex/): generalize `parallelepiped` to linearly ordered fields (#45590)
+Mathlib's `parallelepiped` is currently only defined for families of vectors in a real vector space. Generalize the definition to arbitrary linearly ordered fields, along with most of its API. Moreover, several proofs are significantly shortened and some new API lemmas are added for convenience.
+New API lemmas: 
+* `parallelepiped_of_isEmpty`: the parallelepiped of an empty family is `{0}`
+* `zero_mem_parallelepiped`
+* `parallelepiped_unique`: a parallelepiped spanned by a single vector is a segment
+* `parallelepiped_sumElim`: the parallelepiped of a family in `E × F` built from families in
+  `E` and `F` is the product of the parallelepipeds
+* `LinearIndependent.sum_smul_mem_parallelepiped_iff`: a criterion for linear combination to be in the parallelepiped
+* `parallelepiped_basisFun`: the parallelepiped of the standard basis is a cube
+* `parallelepiped_subset_hull`: the parallelepiped is contained in the convex hull.
+Generative AI was used to find shorter proofs of the API lemmas.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/Algebra/Module/ZLattice/Basic.lean
+
+Added Mathlib/Geometry/Convex/Parallelepiped.lean
++ theorem LinearIndependent.sum_smul_mem_parallelepiped_iff
++ theorem convex_parallelepiped
++ theorem image_parallelepiped
++ theorem mem_parallelepiped_iff
++ def parallelepiped
++ theorem parallelepiped_basisFun
++ theorem parallelepiped_basis_eq
++ theorem parallelepiped_comp_equiv
++ theorem parallelepiped_eq_convexHull
++ theorem parallelepiped_eq_sum_segment
++ theorem parallelepiped_of_isEmpty
++ theorem parallelepiped_single
++ theorem parallelepiped_subset_hull
++ theorem parallelepiped_sumElim
++ theorem parallelepiped_unique
++ theorem zero_mem_parallelepiped
+Modified Mathlib/Geometry/Euclidean/Volume/Measure.lean
+
+Modified Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean
+
+Modified Mathlib/MeasureTheory/Measure/Haar/OfBasis.lean
++/- theorem Module.Basis.addHaar_self
+- theorem convex_parallelepiped
+- theorem image_parallelepiped
+- theorem mem_parallelepiped_iff
+- def parallelepiped
+- theorem parallelepiped_basis_eq
+- theorem parallelepiped_comp_equiv
+- theorem parallelepiped_eq_convexHull
+- theorem parallelepiped_eq_sum_segment
+- theorem parallelepiped_single
+Modified Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean
+
+Modified Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean
+
+
+
+
+2026-12-02 21:36:37 a712c5d
+
+chore(FieldTheory/RatFunc/Basic): automated extraction from #46456 (#46890)
+This PR was automatically created from PR #46456 by @tomaz1502 via a [review comment](https://github.com/leanprover-community/mathlib4/pull/46456#discussion_r4776278331) by @ocfnash.
+
+ESTIMATED CHANGES
+Modified Mathlib/FieldTheory/RatFunc/Basic.lean
++ theorem RatFunc.denom_inv_algebraMap_dvd
++ theorem RatFunc.denom_inv_algebraMap_eq_normalize
++ theorem RatFunc.denom_inv_algebraMap_eq_self
+
+
+
+2026-12-02 21:18:18 4744c68
+
+feat: the typeclass `LinearMap.IsCompatibleDual` (#46594)
+Given a bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, we say that these (that is, `B`, `E` and `F`) form a *compatible dual system* (`LinearMap.IsCompatibleDual`) if `B.flip` is a linear equivalence between `F` and the strong dual of `E` (`StrongDual 𝕜 E`). In other words, `B.flip` is injective, for every `y : F`, `B.flip y : E →ₗ[𝕜] 𝕜` is continuous, and moreover every element of `StrongDual 𝕜 E` can be realized as `B.flip y` for some choice of `y`.
+Compatible dual systems are the subject of the Mackey–Arens theorem, which will be established in a later PR. Additionally, this is the most natural way to phrase the bipolar theorem: if `E` is a locally convex topological vector space, and `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜` forms a compatible dual system, then `B.flip.polar (B.polar s)` is the closed absolutely convex hull of `s`. Both of these will be established in subsequent PRs.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Added Mathlib/Topology/Algebra/Module/IsCompatibleDual.lean
++ theorem LinearMap.IsCompatibleDual.apply_equiv_symm_apply
++ theorem LinearMap.IsCompatibleDual.continuous_eval
++ theorem LinearMap.IsCompatibleDual.equiv_apply_apply
++ theorem LinearMap.IsCompatibleDual.equiv_eq
++ theorem LinearMap.IsCompatibleDual.equiv_flip_topDualPairing
++ theorem LinearMap.IsCompatibleDual.of_linearEquiv
++ theorem LinearMap.isCompatibleDual_iff_exists_linearEquiv
+
+
+
+2026-12-02 19:06:25 c244b87
+
+chore(CategoryTheory/Limits): remove about 200 `set_option` (#46141)
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Category/ModuleCat/FilteredColimits.lean
+
+Modified Mathlib/Algebra/Category/Ring/FilteredColimits.lean
+
+Modified Mathlib/CategoryTheory/Comma/Over/Basic.lean
++/- def CategoryTheory.Over.mapFunctor
+Modified Mathlib/CategoryTheory/Comma/StructuredArrow/Basic.lean
+
+Modified Mathlib/CategoryTheory/Discrete/Basic.lean
+
+Modified Mathlib/CategoryTheory/Limits/Bicones.lean
+
+Modified Mathlib/CategoryTheory/Limits/ConeCategory.lean
+
+Modified Mathlib/CategoryTheory/Limits/Cones.lean
+
+Modified Mathlib/CategoryTheory/Limits/Connected.lean
+
+Modified Mathlib/CategoryTheory/Limits/ConstructLimitMap.lean
+
+Modified Mathlib/CategoryTheory/Limits/Constructions/FiniteProductsOfBinaryProducts.lean
+
+Modified Mathlib/CategoryTheory/Limits/Constructions/Over/Connected.lean
+
+Modified Mathlib/CategoryTheory/Limits/Creates.lean
+
+Modified Mathlib/CategoryTheory/Limits/ExactFunctor.lean
+
+Modified Mathlib/CategoryTheory/Limits/FilteredColimitCommutesProduct.lean
+
+Modified Mathlib/CategoryTheory/Limits/Final.lean
+
+Modified Mathlib/CategoryTheory/Limits/FormalCoproducts/Basic.lean
++/- def CategoryTheory.Limits.FormalCoproduct.Hom.fromIncl
++/- def CategoryTheory.Limits.FormalCoproduct.eval
++/- def CategoryTheory.Limits.FormalCoproduct.evalOp
++/- def CategoryTheory.Limits.FormalCoproduct.incl
++/- def CategoryTheory.Limits.FormalCoproduct.isoOfComponents
+Modified Mathlib/CategoryTheory/Limits/Fubini.lean
+
+Modified Mathlib/CategoryTheory/Limits/HasLimits.lean
+
+Modified Mathlib/CategoryTheory/Limits/IndYoneda.lean
+
+Modified Mathlib/CategoryTheory/Limits/Lattice.lean
+
+Modified Mathlib/CategoryTheory/Limits/MonoCoprod.lean
+- def CategoryTheory.Limits.MonoCoprod.binaryCofanSum
+Modified Mathlib/CategoryTheory/Limits/MorphismProperty.lean
+
+Modified Mathlib/CategoryTheory/Limits/Over.lean
++/- def CategoryTheory.Over.liftCocone
++/- def CategoryTheory.Under.liftCone
+Modified Mathlib/CategoryTheory/Limits/Preserves/Bifunctor.lean
+
+Modified Mathlib/CategoryTheory/Limits/Set.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/Products.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Defs.lean
+
+Modified Mathlib/CategoryTheory/Limits/Types/ColimitType.lean
+
+Modified Mathlib/CategoryTheory/Limits/Types/Coproducts.lean
+
+Modified Mathlib/CategoryTheory/Limits/Types/Filtered.lean
+
+Modified Mathlib/CategoryTheory/Limits/Types/Limits.lean
+
+Modified Mathlib/CategoryTheory/Limits/Types/Multicoequalizer.lean
+
+Modified Mathlib/CategoryTheory/Limits/Types/PreservesLimit.lean
+
+Modified Mathlib/CategoryTheory/Limits/Types/Products.lean
+
+Modified Mathlib/CategoryTheory/Limits/Types/Pullbacks.lean
+
+Modified Mathlib/CategoryTheory/Limits/Types/Pushouts.lean
+
+Modified Mathlib/CategoryTheory/Limits/Types/Yoneda.lean
+
+Modified Mathlib/CategoryTheory/Limits/VanKampen.lean
+
+Modified Mathlib/CategoryTheory/Limits/Yoneda.lean
+
+Modified Mathlib/CategoryTheory/Localization/FiniteProducts.lean
+
+Modified Mathlib/CategoryTheory/MorphismProperty/Comma.lean
+
+Modified Mathlib/CategoryTheory/Pi/Basic.lean
+
+Modified Mathlib/CategoryTheory/Products/Basic.lean
+
+Modified Mathlib/CategoryTheory/Types/Set.lean
+
+Modified Mathlib/Logic/Equiv/Prod.lean
+
+
+
+
+2026-12-02 18:56:24 7ac3ecc
+
+feat(Topology/GDelta): a completely metrizable subspace of a T6 space is Gδ (#42912)
+Adds TopologicalSpace.IsCompletelyMetrizableSpace.isGδ: a completely metrizable subspace of a T6 space is Gδ
+This is one direction of a foundational fact in descriptive set theory --- the Polish subspaces of a Polish space are exactly the Gδ subsets. 
+The proof here is modeled on the exposition in Anush Tserunyan's descriptive set theory notes https://www.math.mcgill.ca/atserunyan/Teaching_notes/dst_lectures.pdf, with one adjustment; to make the formalization easier and avoid having multiple distance metrics instantiated at the same time, instead of directly defining open `U_n` with `s = ⋂ n, U` define them such that `s = closure s ∩ ⋂ n, U n` and then appeal to the fact closed sets are Gδ in a perfectly normal space.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Added Mathlib/Topology/GDelta/CompletelyMetrizable.lean
++ theorem TopologicalSpace.IsCompletelyMetrizableSpace.isGδ
+
+
+
+2026-12-02 18:27:49 35c5ed1
+
+refactor: remove the coercion from `BoundedOrderHomClass` (#46618)
+Part of #31365
+
+ESTIMATED CHANGES
+Modified Mathlib/Order/Category/BddOrd.lean
+
+Modified Mathlib/Order/Hom/Bounded.lean
++ def BoundedOrderHom.ofClass
+- def BoundedOrderHom.toTopHom
+- def BoundedOrderHomClass.toBoundedOrderHom
++ theorem OrderIso.coe_toBoundedOrderHom
++ def OrderIso.toBoundedOrderHom
+
+
+
+2026-12-02 18:14:18 6ef528c
+
+chore(Algebra/Group/Translate): generate `translate_sum_right` with `to_additive` (#46849)
+Tag `translate_prod_right` with `@[to_additive]` and remove the hand-written `translate_sum_right`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Group/Translate.lean
+- theorem translate_sum_right
+
+
+
+2026-12-02 16:33:53 4631dfb
+
+feat(Geometry/Manifold): manifold structure induced by a local homeomorphism (#46414)
+Introduce the `ContMDiffTransitions` condition and show that it is a sufficient hypothesis for the push forward of a charted space structure under a local homeomorphism to yield a manifold structure.
+Also show that a `C^n` group action satisfies this condition.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Added Mathlib/Geometry/Manifold/ContMDiffTransitions.lean
++ def ContMDiffTransitions
++ theorem IsLocalHomeomorph.contMDiffOn_localInverseAt_symm_trans
++ theorem IsLocalHomeomorph.isManifold
++ theorem IsLocalHomeomorph.isManifold_of_rightInverse
+Modified Mathlib/Geometry/Manifold/Instances/Quotient.lean
++ theorem MulAction.contMDiffTransitions_quotientMk
+
+
+
+2026-12-02 15:22:33 d6ce0c8
+
+feat(Order/Hom/Basic): add order isomorphism between subtypes (#46078)
+Like `Equiv.subtypeEquivRight` and `Subtype.orderEmbedding`.
+It is used in #46081 to make life easier, or otherwise it can also be done by `rw!` or `convert`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Order/Hom/Basic.lean
++ def Subtype.orderIso
++ theorem Subtype.symm_orderIso
+
+
+
+2026-12-02 14:51:12 4f828cb
+
+refactor: remove the coercion from `SupHomClass` (#46797)
+Part of #31365
+
+ESTIMATED CHANGES
+Modified Mathlib/Order/Hom/BoundedLattice.lean
++ theorem BoundedLatticeHom.mk_comp_supHom
++ theorem BoundedLatticeHom.toSupHom_comp
+Modified Mathlib/Order/Hom/Lattice.lean
++ theorem LatticeHom.mk_comp_supHom
++ theorem LatticeHom.toSupHom_comp
++ def SupHom.ofClass
+Modified Mathlib/Order/Hom/WithTopBot.lean
+
+
+
+
+2026-12-02 14:01:24 cdf04c1
+
+chore(scripts): use the module system in scripts (#45175)
+Convert eight `scripts/*.lean` files to the module system and remove `allowNonModules` from the `mk_all` and `check_title_labels` executables.
+
+ESTIMATED CHANGES
+Modified Mathlib/Util/GetAllModules.lean
+
+Modified lakefile.lean
+
+Modified scripts/autolabel.lean
+
+Modified scripts/check-title-labels.lean
+- def main
+Modified scripts/create_deprecated_modules.lean
+
+Modified scripts/extract-unique-nonascii.lean
+- def main
+Modified scripts/find_command_range.lean
+- def main
+Modified scripts/mk_all.lean
+- def Mathlib.Scripts.MkAll.main
+Modified scripts/nightly-testing-checklist.lean
+- def main
+
+
+
+2026-12-02 12:56:33 732c803
+
+chore: fix markdown list indentation (#35281)
+This PR fixes remaining Markdown list indentation issues in docstrings, following up on #42578. The changes fall into the following categories:
+- Indent under-indented continuation lines (0- or 1-space, plus one nested `+` sub-bullet) of unordered list items to the item's content column.
+- Indent two ordered lists (`Continuous.lean` and `ZariskisMainTheorem.lean`) where 2-space indentation breaks CommonMark rendering of nested code blocks, sub-lists, or multi-paragraph items.
+- Fix two list-marker typos (a missing `-` bullet in `Convolution.lean` and an extra space after `*` in `Nilpotent.lean`).
+Under-indented continuation lines rely on Markdown lazy continuation, which makes list structure harder to read in source and breaks rendering when a list item contains multiple paragraphs, sub-lists, or code blocks.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Homology/DerivedCategory/Ext/Map.lean
+
+Modified Mathlib/Algebra/LieRinehartAlgebra/StrictIdeal.lean
+
+Modified Mathlib/Algebra/Order/Ring/Ordering/Defs.lean
+
+Modified Mathlib/CategoryTheory/Functor/KanExtension/DenseAtYoneda.lean
+
+Modified Mathlib/CategoryTheory/Triangulated/SpectralObject.lean
+
+Modified Mathlib/Geometry/Euclidean/Volume/Basic.lean
+
+Modified Mathlib/GroupTheory/Nilpotent.lean
+
+Modified Mathlib/GroupTheory/Presentation.lean
+
+Modified Mathlib/NumberTheory/LSeries/WeakPNT.lean
+
+Modified Mathlib/NumberTheory/LSeries/WienerIkehara.lean
+
+Modified Mathlib/RingTheory/HopfAlgebra/Convolution.lean
+
+Modified Mathlib/RingTheory/MvPowerSeries/Restricted.lean
+
+Modified Mathlib/RingTheory/ZariskisMainTheorem.lean
+
+Modified Mathlib/Tactic/Inclusion/Core/ToSet.lean
+
+Modified Mathlib/Tactic/Inclusion/Extension/IntervalDyadicReal/Exp.lean
+
+Modified Mathlib/Topology/Algebra/ValuativeRel/Completion.lean
+
+Modified Mathlib/Topology/Continuous.lean
+
+
+
+
+2026-12-02 12:43:06 bf61fbb
+
+feat(Analysis/Matrix): a matrix `A` over complex is positive semidefinite iff `0 ≤ star x ⬝ᵥ A *ᵥ x` (#46500)
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Matrix/Hermitian.lean
++ theorem Matrix.ext_iff_dotProduct_mulVec_of_complex
++ theorem Matrix.ext_iff_finsuppSum_star_mul_mul_of_complex
++ theorem Matrix.isHermitian_iff_im_dotProduct_mulVec_eq_zero_of_complex
++ theorem Matrix.isHermitian_iff_of_complex
+Modified Mathlib/Analysis/Matrix/PosDef.lean
++ theorem Matrix.posDef_iff_dotProduct_mulVec_of_complex
++ theorem Matrix.posDef_iff_of_complex
++ theorem Matrix.posSemidef_iff_dotProduct_mulVec_of_complex
++ theorem Matrix.posSemidef_iff_of_complex
+
+
+
+2026-12-02 10:36:49 6b934b0
+
+chore: rename three lemmas involving the name some_eq_coe (#45861)
+Reference the actual coercion being used.
+The ENNReal renames deserve a careful look.
+Found using the linter in #45229: among the cases of misnamed coercion lemmas using WithTop.some, these are some more interesting cases.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Order/Monoid/Unbundled/WithTop.lean
+
+Modified Mathlib/Analysis/BoxIntegral/Partition/Additive.lean
+
+Modified Mathlib/Analysis/BoxIntegral/Partition/Basic.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Pow/NNReal.lean
+
+Modified Mathlib/Basic/ENNReal/Basic.lean
++ theorem ENNReal.optionSome_eq_ofNNReal
+- theorem ENNReal.some_eq_coe'
+- theorem ENNReal.some_eq_coe
++ theorem ENNReal.withTopSome_eq_ofNNReal
+Modified Mathlib/Data/List/MinMax.lean
+
+Modified Mathlib/Order/WithBot.lean
++ theorem WithBot.optionSome_eq_some
+- theorem WithBot.some_eq_coe
+Modified Mathlib/Tactic/Echelon/Reflection.lean
+
+Modified Mathlib/Tactic/Inclusion/Extension/Interval/Basic.lean
+
+Modified Mathlib/Tactic/Inclusion/Extension/IntervalDyadicReal/Cos.lean
+
+Modified Mathlib/Topology/Algebra/Ring/Real.lean
+
+Modified scripts/nolints_prime_decls.txt
+
+
+
+
+2026-12-02 10:07:30 d57c5c8
+
+refactor: remove the coercion from `LatticeHomClass` (#46790)
+Part of #31365
+
+ESTIMATED CHANGES
+Modified Mathlib/Order/Category/DistLat.lean
+
+Modified Mathlib/Order/Category/Frm.lean
+
+Modified Mathlib/Order/Category/Lat.lean
+
+Modified Mathlib/Order/Category/LinOrd.lean
+
+Modified Mathlib/Order/Heyting/Hom.lean
+
+Modified Mathlib/Order/Hom/BoundedLattice.lean
++ theorem BoundedLatticeHom.mk_comp_latticeHom
++ theorem BoundedLatticeHom.toLatticeHom_comp
+Modified Mathlib/Order/Hom/CompleteLattice.lean
++/- def FrameHom.toLatticeHom
+Modified Mathlib/Order/Hom/Lattice.lean
++ def LatticeHom.ofClass
++ theorem OrderHom.coe_toLatticeHom
++ def OrderHom.toLatticeHom
++/- def OrderHomClass.toLatticeHom
++ theorem OrderIso.coe_toLatticeHom
++ def OrderIso.toLatticeHom
+Modified Mathlib/Order/Sublattice.lean
++/- theorem Sublattice.mem_map_equiv
+
+
+
+2026-12-02 09:55:51 b698bef
+
+chore(LinearAlgebra/AffineSpace/Dimension): automated extraction from #42582 (#46844)
+This PR was automatically created from PR #42582 by @harahu via a [review comment](https://github.com/leanprover-community/mathlib4/pull/42582#discussion_r4760451733) by @grunweg.
+
+ESTIMATED CHANGES
+Modified Mathlib/LinearAlgebra/AffineSpace/Dimension.lean
+
+
+
+
+2026-12-02 09:17:08 30d07b1
+
+chore(CategoryTheory/Limits/Shapes/Opposites): use `to_dual` (#46847)
+This PR uses `to_dual` throught the `Limits/Shapes/Opposites` folder.
+- The `Cone.ext` appearing in the definition of `productIsProduct` is a bit annoying for `to_dual`. This could be fixed in `to_dual_for`, but I found that an easy fix is to remove the `Cone.ext` from the definition of `productIsProduct` entirely.
+- Removed `simps!` from `Limits.Fork.op` as all similar definitions didn't have it.
+- Some `noncomputable` that were for performance have been removed as they aren't slow anymore.
+
+ESTIMATED CHANGES
+Modified Mathlib/CategoryTheory/EffectiveEpi/Coproduct.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/Equalizers.lean
+- theorem CategoryTheory.Limits.Cofork.π_comp_hom
+Modified Mathlib/CategoryTheory/Limits/Shapes/Opposites/Equalizers.lean
+- def CategoryTheory.Limits.Fork.isLimitEquivIsColimitOp
+- def CategoryTheory.Limits.Fork.isLimitEquivIsColimitUnop
+- def CategoryTheory.Limits.Fork.isLimitOfιEquivIsColimitOp
+- def CategoryTheory.Limits.Fork.isLimitOfιEquivIsColimitUnop
+- def CategoryTheory.Limits.Fork.ofιOpIsoOfπ
+- def CategoryTheory.Limits.Fork.ofιUnopIsoOfπ
+- def CategoryTheory.Limits.Fork.op
+- def CategoryTheory.Limits.Fork.opUnopIso
+- theorem CategoryTheory.Limits.Fork.op_unop_ι
+- theorem CategoryTheory.Limits.Fork.op_ι_app_one
+- theorem CategoryTheory.Limits.Fork.op_ι_app_zero
+- theorem CategoryTheory.Limits.Fork.op_π
+- def CategoryTheory.Limits.Fork.unop
+- def CategoryTheory.Limits.Fork.unopOpIso
+- theorem CategoryTheory.Limits.Fork.unop_op_ι
+- theorem CategoryTheory.Limits.Fork.unop_ι_app_one
+- theorem CategoryTheory.Limits.Fork.unop_ι_app_zero
+- theorem CategoryTheory.Limits.Fork.unop_π
+- theorem CategoryTheory.Limits.opParallelPairIso_inv_app_one
+- theorem CategoryTheory.Limits.opParallelPairIso_inv_app_zero
+- theorem CategoryTheory.Limits.parallelPairOpIso_inv_app_one
+- theorem CategoryTheory.Limits.parallelPairOpIso_inv_app_zero
+Modified Mathlib/CategoryTheory/Limits/Shapes/Opposites/Filtered.lean
+- theorem CategoryTheory.Limits.has_filtered_colimits_of_has_cofiltered_limits_op
+Modified Mathlib/CategoryTheory/Limits/Shapes/Opposites/Kernels.lean
+- def CategoryTheory.Limits.KernelFork.IsLimit.ofιOp
+- def CategoryTheory.Limits.KernelFork.IsLimit.ofιUnop
+Modified Mathlib/CategoryTheory/Limits/Shapes/Opposites/Products.lean
+- def CategoryTheory.Limits.Fan.op
+- theorem CategoryTheory.Limits.hasCoproducts_of_opposite
+- theorem CategoryTheory.Limits.hasFiniteProducts_of_opposite
+- theorem CategoryTheory.Limits.hasProductsOfShape_of_opposite
++/- def CategoryTheory.Limits.opCoproductIsoProduct
+- def CategoryTheory.Limits.opProductIsoCoproduct'
+- theorem CategoryTheory.Limits.opProductIsoCoproduct'_comp_self
+- theorem CategoryTheory.Limits.opProductIsoCoproduct'_inv_comp_lift
+- def CategoryTheory.Limits.opProductIsoCoproduct
+- theorem CategoryTheory.Limits.opProductIsoCoproduct_inv_comp_lift
+- theorem CategoryTheory.Limits.proj_comp_opProductIsoCoproduct'_hom
+- theorem CategoryTheory.Limits.π_comp_opProductIsoCoproduct_hom
+Modified Mathlib/CategoryTheory/Limits/Shapes/Opposites/Pullbacks.lean
+- def CategoryTheory.Limits.PullbackCone.isLimitEquivIsColimitOp
+- def CategoryTheory.Limits.PullbackCone.isLimitEquivIsColimitUnop
+- def CategoryTheory.Limits.PullbackCone.op
+- def CategoryTheory.Limits.PullbackCone.opUnopIso
+- theorem CategoryTheory.Limits.PullbackCone.op_inl
+- theorem CategoryTheory.Limits.PullbackCone.op_inr
+- def CategoryTheory.Limits.PullbackCone.unop
+- def CategoryTheory.Limits.PullbackCone.unopOpIso
+- theorem CategoryTheory.Limits.PullbackCone.unop_inl
+- theorem CategoryTheory.Limits.PullbackCone.unop_inr
+- def CategoryTheory.Limits.cospanOp
+- def CategoryTheory.Limits.cospanUnop
+- theorem CategoryTheory.Limits.hasPullback_op_iff_hasPushout
+- theorem CategoryTheory.Limits.hasPullback_unop_iff_hasPushout
+- def CategoryTheory.Limits.opSpan
+- theorem CategoryTheory.Limits.pushoutIsoOpPullback_inl_hom
+- theorem CategoryTheory.Limits.pushoutIsoOpPullback_inr_hom
+- theorem CategoryTheory.Limits.pushoutIsoOpPullback_inv_fst
+- theorem CategoryTheory.Limits.pushoutIsoOpPullback_inv_snd
+- theorem CategoryTheory.Limits.pushoutIsoUnopPullback_inl_hom
+- theorem CategoryTheory.Limits.pushoutIsoUnopPullback_inr_hom
+- theorem CategoryTheory.Limits.pushoutIsoUnopPullback_inv_fst
+- theorem CategoryTheory.Limits.pushoutIsoUnopPullback_inv_snd
+Modified Mathlib/CategoryTheory/Limits/Shapes/Products.lean
+
+Modified Mathlib/CategoryTheory/Opposites.lean
+
+
+
+
+2026-12-02 08:38:19 d153afc
+
+chore(Analysis/Convex): use `to_dual` (#46855)
+This PR uses `to_dual` in the theory of convexity, such as (`Strict`)`ConvexOn`/`ConcaveOn`. This PR aims to do so exhaustively.
+- When dualizing convexity, the order on the field is not dualized (because we want to keep `∀ a b, 0 ≤ a, 0 ≤ b, a + b = 1 → ...` the same). So, when this field is a free variable we have to use `(dont_translate := 𝕜)` to make this clear to `to_dual`. It may be possible to infer this automatically in the future, though I also don't think the status quo is too bad.
+- The auxiliary theorem `IsMinOn.of_isLocalMinOn_of_convexOn_Icc` is made `private`.
+- A few declarations were misnamed and have gotten deprecations.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Order/BigOperators/Group/Finset.lean
+
+Modified Mathlib/Algebra/Order/Module/Defs.lean
+- theorem le_inv_smul_iff_of_pos
+- theorem lt_inv_smul_iff_of_pos
+- theorem neg_of_smul_neg_left
+- theorem nonpos_of_smul_nonpos_of_pos_left
++/- theorem smul_le_smul_of_nonneg_left
++/- theorem smul_lt_smul_of_pos_left
+- theorem smul_neg_iff_of_pos_left
+- theorem smul_neg_of_pos_of_neg
++/- theorem smul_nonneg
+- theorem smul_nonpos_iff_nonpos_of_pos_left
+- theorem smul_nonpos_of_nonneg_of_nonpos
+Modified Mathlib/Analysis/Convex/Basic.lean
+- theorem Antitone.convex_ge
+- theorem Antitone.convex_gt
+- theorem AntitoneOn.convex_ge
+- theorem AntitoneOn.convex_gt
+- theorem Monotone.convex_ge
+- theorem Monotone.convex_gt
+- theorem MonotoneOn.convex_ge
+- theorem MonotoneOn.convex_gt
+- theorem convex_Ici
+- theorem convex_Ioc
+- theorem convex_Ioi
+- theorem convex_halfSpace_ge
+- theorem convex_halfSpace_gt
+Modified Mathlib/Analysis/Convex/Combination.lean
+- theorem Finset.inf_le_centerMass
+Modified Mathlib/Analysis/Convex/Extrema.lean
+- theorem IsMaxOn.of_isLocalMaxOn_of_concaveOn
+- theorem IsMaxOn.of_isLocalMax_of_convex_univ
+- theorem IsMinOn.of_isLocalMinOn_of_convexOn_Icc
+Modified Mathlib/Analysis/Convex/Function.lean
+- theorem ConcaveOn.add
+- theorem ConcaveOn.add_const
+- theorem ConcaveOn.add_strictConcaveOn
+- theorem ConcaveOn.comp
+- theorem ConcaveOn.comp_affineMap
+- theorem ConcaveOn.comp_convexOn
+- theorem ConcaveOn.comp_linearMap
+- theorem ConcaveOn.comp_strictConcaveOn
+- theorem ConcaveOn.congr
+- theorem ConcaveOn.convex_ge
+- theorem ConcaveOn.convex_gt
+- theorem ConcaveOn.convex_hypograph
+- theorem ConcaveOn.convex_strict_hypograph
+- theorem ConcaveOn.dual
+- theorem ConcaveOn.ge_on_segment'
+- theorem ConcaveOn.ge_on_segment
+- theorem ConcaveOn.inf
+- theorem ConcaveOn.left_le_of_le_right''
+- theorem ConcaveOn.left_le_of_le_right'
+- theorem ConcaveOn.left_le_of_le_right
+- theorem ConcaveOn.left_lt_of_lt_right'
+- theorem ConcaveOn.left_lt_of_lt_right
+- theorem ConcaveOn.lt_right_of_left_lt'
+- theorem ConcaveOn.lt_right_of_left_lt
+- theorem ConcaveOn.openSegment_subset_strict_hypograph
+- theorem ConcaveOn.right_le_of_le_left''
+- theorem ConcaveOn.right_le_of_le_left'
+- theorem ConcaveOn.right_le_of_le_left
+- theorem ConcaveOn.smul
+- theorem ConcaveOn.sub
+- theorem ConcaveOn.sub_strictConvexOn
+- theorem ConcaveOn.subset
+- theorem ConcaveOn.translate_left
+- theorem ConcaveOn.translate_right
+- def ConcaveOn
+- theorem ConvexOn.comp_strictConcaveOn
+- theorem LinearMap.concaveOn
+- theorem LinearOrder.concaveOn_of_lt
+- theorem LinearOrder.strictConcaveOn_of_lt
+- theorem OrderIso.concaveOn_symm
+- theorem OrderIso.strictConcaveOn_symm
+- theorem StrictConcaveOn.add
+- theorem StrictConcaveOn.add_concaveOn
+- theorem StrictConcaveOn.add_const
+- theorem StrictConcaveOn.comp
+- theorem StrictConcaveOn.comp_concaveOn
+- theorem StrictConcaveOn.concaveOn
+- theorem StrictConcaveOn.congr
+- theorem StrictConcaveOn.convex_gt
+- theorem StrictConcaveOn.dual
+- theorem StrictConcaveOn.eq_of_isMaxOn
+- theorem StrictConcaveOn.inf
+- theorem StrictConcaveOn.lt_on_openSegment
+- theorem StrictConcaveOn.lt_on_open_segment'
+- theorem StrictConcaveOn.sub
+- theorem StrictConcaveOn.sub_convexOn
+- theorem StrictConcaveOn.subset
+- theorem StrictConcaveOn.translate_left
+- theorem StrictConcaveOn.translate_right
+- def StrictConcaveOn
+- theorem StrictConvexOn.comp_concaveOn
+- theorem StrictConvexOn.comp_strictConcaveOn
+- theorem concaveOn_const
+- theorem concaveOn_id
+- theorem concaveOn_iff_convex_hypograph
+- theorem concaveOn_iff_div
+- theorem concaveOn_iff_forall_pos
+- theorem concaveOn_iff_pairwise_pos
+- theorem concaveOn_of_convex_hypograph
+- theorem strictConcaveOn_iff_div
+Modified Mathlib/Analysis/Convex/FunctionTopology.lean
+
+Modified Mathlib/Analysis/Convex/Jensen.lean
+- theorem ConcaveOn.bddBelow_convexHull
+- theorem ConcaveOn.exists_le_of_centerMass
+- theorem ConcaveOn.exists_le_of_mem_convexHull
+- theorem ConcaveOn.le_map_centerMass
+- theorem ConcaveOn.le_map_sum
+- theorem ConcaveOn.map_add_sum_le
+- theorem ConcaveOn.min_le_of_mem_Icc
+- theorem ConcaveOn.min_le_of_mem_segment
+- theorem ConvexOn.inf_le_of_mem_convexHull
+- theorem StrictConcaveOn.eq_of_map_sum_eq
+- theorem StrictConcaveOn.lt_map_sum
+- theorem StrictConcaveOn.lt_map_sum_iff_of_nonneg'
+- theorem StrictConcaveOn.lt_map_sum_iff_of_nonneg
+- theorem StrictConcaveOn.lt_map_sum_iff_of_pos'
+- theorem StrictConcaveOn.lt_map_sum_iff_of_pos
+- theorem StrictConcaveOn.map_sum_eq_iff'
+- theorem StrictConcaveOn.map_sum_eq_iff
+- theorem StrictConcaveOn.map_sum_eq_iff_of_nonneg
+- theorem StrictConcaveOn.map_sum_eq_iff_of_pos
+Modified Mathlib/Analysis/Convex/Quasiconvex.lean
+- theorem Antitone.quasiconcaveOn
+- theorem AntitoneOn.quasiconcaveOn
+- theorem ConcaveOn.quasiconcaveOn
+- theorem Convex.quasiconcaveOn_of_convex_ge
+- theorem Convex.quasiconcaveOn_restrict
+- theorem Monotone.quasiconcaveOn
+- theorem MonotoneOn.quasiconcaveOn
+- theorem QuasiconcaveOn.antitone_comp
+- theorem QuasiconcaveOn.convex
+- theorem QuasiconcaveOn.convex_gt
+- theorem QuasiconcaveOn.dual
+- theorem QuasiconcaveOn.inf
+- theorem QuasiconcaveOn.monotone_comp
+- def QuasiconcaveOn
+- theorem QuasiconvexOn.isPreconnected_preimage_subtype
+- theorem quasiconcaveOn_iff_min_le
+Modified Mathlib/Analysis/Convex/Segment.lean
+
+Modified Mathlib/Tactic/Translate/ToDual.lean
+
+
+
+
+2026-12-02 08:38:14 3943f7f
+
+chore(Topology/Semicontinuity): use `to_dual` (#46735)
+This PR uses `to_dual` for upper and lower semicontinuity.
+
+ESTIMATED CHANGES
+Modified Mathlib/Topology/Semicontinuity/Basic.lean
+- theorem Continuous.comp_upperSemicontinuous
+- theorem Continuous.comp_upperSemicontinuousOn
+- theorem Continuous.comp_upperSemicontinuousOn_antitone
+- theorem Continuous.comp_upperSemicontinuous_antitone
+- theorem Continuous.upperSemicontinuous
+- theorem ContinuousAt.comp_upperSemicontinuousAt
+- theorem ContinuousAt.comp_upperSemicontinuousAt_antitone
+- theorem ContinuousAt.comp_upperSemicontinuousWithinAt
+- theorem ContinuousAt.comp_upperSemicontinuousWithinAt_antitone
+- theorem ContinuousAt.upperSemicontinuousAt
+- theorem ContinuousOn.upperSemicontinuousOn
+- theorem ContinuousWithinAt.upperSemicontinuousWithinAt
+- theorem IsClosed.upperSemicontinuousAt_indicator
+- theorem IsClosed.upperSemicontinuousOn_indicator
+- theorem IsClosed.upperSemicontinuousWithinAt_indicator
+- theorem IsClosed.upperSemicontinuous_indicator
+- theorem IsOpen.upperSemicontinuousAt_indicator
+- theorem IsOpen.upperSemicontinuousOn_indicator
+- theorem IsOpen.upperSemicontinuousWithinAt_indicator
+- theorem IsOpen.upperSemicontinuous_indicator
+- theorem UpperSemicontinuous.add'
+- theorem UpperSemicontinuous.add
+- theorem UpperSemicontinuous.inf
+- theorem UpperSemicontinuous.isClosed_preimage
+- theorem UpperSemicontinuous.isOpen_preimage
+- theorem UpperSemicontinuous.sup
+- theorem UpperSemicontinuousAt.add'
+- theorem UpperSemicontinuousAt.add
+- theorem UpperSemicontinuousAt.inf
+- theorem UpperSemicontinuousAt.sup
+- theorem UpperSemicontinuousOn.add'
+- theorem UpperSemicontinuousOn.add
+- theorem UpperSemicontinuousOn.bddAbove_of_isCompact
+- theorem UpperSemicontinuousOn.disjoint_biInter_preimage_Ici_iff_exists_finset
+- theorem UpperSemicontinuousOn.exists_isMaxOn
+- theorem UpperSemicontinuousOn.inf
+- theorem UpperSemicontinuousOn.isCompact_inter_preimage_Ici
+- theorem UpperSemicontinuousOn.sup
+- theorem UpperSemicontinuousWithinAt.add'
+- theorem UpperSemicontinuousWithinAt.add
+- theorem UpperSemicontinuousWithinAt.inf
+- theorem UpperSemicontinuousWithinAt.sup
+- theorem upperSemiContinuous_inv_iff
+- theorem upperSemicontinuousAt_biInf
+- theorem upperSemicontinuousAt_ciInf
+- theorem upperSemicontinuousAt_iInf
+- theorem upperSemicontinuousAt_iff_limsup_le
+- theorem upperSemicontinuousAt_inv_iff
+- theorem upperSemicontinuousAt_sum
+- theorem upperSemicontinuousOn_biInf
+- theorem upperSemicontinuousOn_ciInf
+- theorem upperSemicontinuousOn_iInf
+- theorem upperSemicontinuousOn_iff_isClosed_hypograph
+- theorem upperSemicontinuousOn_iff_limsup_le
+- theorem upperSemicontinuousOn_iff_preimage_Ici
+- theorem upperSemicontinuousOn_iff_preimage_Iio
+- theorem upperSemicontinuousOn_inv_iff
+- theorem upperSemicontinuousOn_of_forall_isMinOn_and_mem
+- theorem upperSemicontinuousOn_sum
+- theorem upperSemicontinuousWithinAt_biInf
+- theorem upperSemicontinuousWithinAt_ciInf
+- theorem upperSemicontinuousWithinAt_iInf
+- theorem upperSemicontinuousWithinAt_iff_limsup_le
+- theorem upperSemicontinuousWithinAt_inv_iff
+- theorem upperSemicontinuousWithinAt_sum
+- theorem upperSemicontinuous_biInf
+- theorem upperSemicontinuous_ciInf
+- theorem upperSemicontinuous_iInf
+- theorem upperSemicontinuous_iff_IsClosed_hypograph
+- theorem upperSemicontinuous_iff_isClosed_preimage
+- theorem upperSemicontinuous_iff_isOpen_preimage
+- theorem upperSemicontinuous_iff_limsup_le
+- theorem upperSemicontinuous_sum
+Modified Mathlib/Topology/Semicontinuity/Defs.lean
+- theorem UpperSemicontinuous.comp
+- theorem UpperSemicontinuous.upperSemicontinuousAt
+- theorem UpperSemicontinuous.upperSemicontinuousOn
+- theorem UpperSemicontinuous.upperSemicontinuousWithinAt
+- theorem UpperSemicontinuousAt.comp
+- theorem UpperSemicontinuousAt.upperSemicontinuousWithinAt
+- theorem UpperSemicontinuousOn.comp
+- theorem UpperSemicontinuousOn.mono
+- theorem UpperSemicontinuousOn.upperSemicontinuousWithinAt
+- theorem UpperSemicontinuousWithinAt.comp
+- theorem UpperSemicontinuousWithinAt.congr_of_eventuallyEq
+- theorem UpperSemicontinuousWithinAt.mono
++/- theorem lowerSemicontinuous_restrict_iff
+- theorem upperSemicontinuousAt_const
+- theorem upperSemicontinuousAt_iff
+- theorem upperSemicontinuousAt_iff_frequently
+- theorem upperSemicontinuousOn_const
+- theorem upperSemicontinuousOn_iff
+- theorem upperSemicontinuousOn_iff_frequently
+- theorem upperSemicontinuousOn_iff_restrict
+- theorem upperSemicontinuousOn_univ_iff
+- theorem upperSemicontinuousWithinAt_const
+- theorem upperSemicontinuousWithinAt_iff
+- theorem upperSemicontinuousWithinAt_iff_frequently
+- theorem upperSemicontinuousWithinAt_univ_iff
+- theorem upperSemicontinuous_const
+- theorem upperSemicontinuous_iff
+- theorem upperSemicontinuous_iff_frequently
+
+
+
+2026-12-02 08:38:10 817f011
+
+fix: rename {Subtype,Set}.mono_coe to subtypeVal_mono (#46547)
+These lemmas are about the coercion Subtype.val, hence should be named accordingly, and the naming convention prefers foo_mono over mono_foo.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Order/GroupWithZero/Range.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Trigonometric/Inverse.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/Preorder/TransfiniteCompositionOfShape.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/Preorder/WellOrderContinuous.lean
+
+Modified Mathlib/CategoryTheory/MorphismProperty/TransfiniteComposition.lean
+
+Modified Mathlib/CategoryTheory/Presentable/SharplyLT/Basic.lean
+
+Modified Mathlib/CategoryTheory/Presentable/Uniformization.lean
+
+Modified Mathlib/CategoryTheory/SmallObject/WellOrderInductionData.lean
+
+Modified Mathlib/Data/Nat/Nth.lean
+
+Modified Mathlib/FieldTheory/CardinalEmb.lean
+
+Modified Mathlib/Logic/Equiv/Set.lean
+
+Modified Mathlib/MeasureTheory/Constructions/BorelSpace/Order.lean
+
+Modified Mathlib/ModelTheory/PartialEquiv.lean
+
+Modified Mathlib/Order/Cofinal.lean
+
+Modified Mathlib/Order/CompleteLatticeIntervals.lean
+
+Modified Mathlib/Order/Filter/AtTopBot/Basic.lean
+
+Modified Mathlib/Order/Grade.lean
+
+Modified Mathlib/Order/Interval/Set/Final.lean
+
+Modified Mathlib/Order/Interval/Set/OrdConnected.lean
+
+Modified Mathlib/Order/Monotone/Defs.lean
+- theorem Set.mono_coe
+- theorem Set.strictMono_coe
++ theorem Set.subtypeVal_monotone
++ theorem Set.subtypeVal_strictMono
+- theorem Subtype.mono_coe
+- theorem Subtype.strictMono_coe
++ theorem Subtype.val_monotone
++ theorem Subtype.val_strictMono
+Modified Mathlib/RingTheory/Valuation/Integers.lean
+
+Modified Mathlib/SetTheory/Cardinal/Cofinality/Basic.lean
+
+Modified Mathlib/SetTheory/Cardinal/Cofinality/Club.lean
+
+Modified Mathlib/SetTheory/Cardinal/Cofinality/Enum.lean
+
+Modified Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean
+
+Modified Mathlib/Topology/Category/TopCat/OpenNhds.lean
+
+Modified Mathlib/Topology/KrullDimension.lean
+
+Modified Mathlib/Topology/Order/Basic.lean
+
+Modified Mathlib/Topology/Sheaves/KPresheaf.lean
+
+Modified Mathlib/Topology/Sheaves/KSheaf.lean
+
+
+
+
+2026-12-02 07:14:43 3e03553
+
+feat: some more `_inj` lemmas (#46379)
+Add an `_inj` lemma for each injective function related to subobjects.
+Assisted-by: Claude Opus 5.5
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Algebra/NonUnitalSubalgebra.lean
++ theorem NonUnitalAlgebra.toSubmodule_eq_bot
+Modified Mathlib/Algebra/Algebra/Subalgebra/Basic.lean
++ theorem Subalgebra.toSubmodule_inj
+Modified Mathlib/Algebra/Group/Subgroup/Lattice.lean
++ theorem Subgroup.toSubmonoid_eq_bot
++ theorem Subgroup.toSubmonoid_eq_top
+Modified Mathlib/Algebra/Group/Submonoid/Saturation.lean
++ theorem SaturatedSubmonoid.toSubmonoid_inj
+Modified Mathlib/Algebra/LieRinehartAlgebra/Subalgebra.lean
++ theorem LieRinehartSubalgebra.toSubmodule_inj
+Modified Mathlib/Algebra/Module/Submodule/Lattice.lean
++ theorem Submodule.toAddSubgroup_eq_bot
++ theorem Submodule.toAddSubmonoid_eq_bot
++ theorem Submodule.toAddSubmonoid_eq_top
+Modified Mathlib/Algebra/Order/Ring/Ordering/Basic.lean
+
+Modified Mathlib/Algebra/Ring/Subring/Defs.lean
++ theorem Subring.toAddSubgroup_inj
++ theorem Subring.toSubmonoid_inj
+Modified Mathlib/Algebra/Ring/Subsemiring/Basic.lean
++ theorem Subsemiring.coe_eq_univ
++ theorem Subsemiring.toAddSubmonoid_eq_top
++ theorem Subsemiring.toSubmonoid_eq_top
+Modified Mathlib/Algebra/Ring/Subsemiring/Defs.lean
++ theorem Subsemiring.toAddSubmonoid_inj
++ theorem Subsemiring.toSubmonoid_inj
+Modified Mathlib/Algebra/Star/NonUnitalSubalgebra.lean
++ theorem NonUnitalStarAlgebra.toNonUnitalSubalgebra_eq_bot
+Modified Mathlib/Algebra/Star/Subalgebra.lean
++ theorem StarSubalgebra.toSubalgebra_eq_bot
+Modified Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Topology.lean
++/- theorem ProjectiveSpectrum.vanishingIdeal_univ
+Modified Mathlib/Analysis/Convex/Cone/Basic.lean
++ theorem ProperCone.toPointedCone_eq_bot
++ theorem ProperCone.toPointedCone_inj
+Modified Mathlib/FieldTheory/IntermediateField/Adjoin/Algebra.lean
+
+Modified Mathlib/FieldTheory/IntermediateField/Adjoin/Basic.lean
+
+Modified Mathlib/FieldTheory/IntermediateField/Adjoin/Defs.lean
++ theorem IntermediateField.toSubalgebra_eq_bot
++ theorem IntermediateField.toSubalgebra_eq_top
++ theorem IntermediateField.toSubfield_eq_top
+Modified Mathlib/FieldTheory/SplittingField/IsSplittingField.lean
+
+Modified Mathlib/Geometry/Convex/Cone/Pointed.lean
++ theorem PointedCone.toConvexCone_inj
+Modified Mathlib/GroupTheory/FiniteIndexNormalSubgroup.lean
++ theorem FiniteIndexNormalSubgroup.toSubgroup_inj
+Modified Mathlib/LinearAlgebra/AffineSpace/AffineSubspace/Defs.lean
++ theorem Submodule.toAffineSubspace_eq_top
+Modified Mathlib/LinearAlgebra/Matrix/Ideal.lean
++ theorem Ideal.matrix_eq_bot
++ theorem Ideal.matrix_eq_top
++ theorem Ideal.matrix_inj
++ theorem Ideal.matrix_injective
++ theorem RingCon.matrix_eq_bot
++ theorem RingCon.matrix_eq_top
++ theorem RingCon.matrix_inj
++ theorem TwoSidedIdeal.matrix_eq_bot
++ theorem TwoSidedIdeal.matrix_eq_top
++ theorem TwoSidedIdeal.matrix_inj
++ theorem TwoSidedIdeal.matrix_injective
++/- theorem TwoSidedIdeal.matrix_strictMono_of_nonempty
+Modified Mathlib/Order/Ideal.lean
++ theorem Order.Ideal.toLowerSet_eq_top
++ theorem Order.Ideal.toLowerSet_inj
+Modified Mathlib/RepresentationTheory/Subrepresentation.lean
++ theorem Subrepresentation.toSubmodule_inj
+Modified Mathlib/RingTheory/DedekindDomain/LinearDisjoint.lean
+
+Modified Mathlib/RingTheory/GradedAlgebra/Homogeneous/Ideal.lean
++ theorem HomogeneousIdeal.toIdeal_eq_bot
++ theorem HomogeneousIdeal.toIdeal_eq_top
++ theorem HomogeneousIdeal.toIdeal_inj
+Modified Mathlib/RingTheory/GradedAlgebra/Homogeneous/Submodule.lean
++ theorem HomogeneousSubmodule.toSubmodule_inj
+Modified Mathlib/RingTheory/GradedAlgebra/Homogeneous/Subsemiring.lean
++ theorem HomogeneousSubsemiring.toSubsemiring_inj
+Modified Mathlib/RingTheory/LocalRing/LocalSubring.lean
++ theorem LocalSubring.toSubring_inj
+Modified Mathlib/RingTheory/NonUnitalSubring/Defs.lean
++ theorem NonUnitalSubring.toAddSubgroup_inj
++ theorem NonUnitalSubring.toNonUnitalSubsemiring_inj
++ theorem NonUnitalSubring.toSubsemigroup_inj
+Modified Mathlib/RingTheory/NonUnitalSubsemiring/Defs.lean
++ theorem NonUnitalSubsemiring.carrier_eq_coe
++ theorem NonUnitalSubsemiring.toSubsemigroup_inj
+Modified Mathlib/RingTheory/TwoSidedIdeal/Basic.lean
++ theorem TwoSidedIdeal.ofRingCon_inj
++ theorem TwoSidedIdeal.ofRingCon_injective
++ theorem TwoSidedIdeal.op_inj
++ theorem TwoSidedIdeal.op_injective
++ theorem TwoSidedIdeal.op_le_op
++ theorem TwoSidedIdeal.op_unop
++ theorem TwoSidedIdeal.ringCon_inj
++ theorem TwoSidedIdeal.unop_inj
++ theorem TwoSidedIdeal.unop_injective
++ theorem TwoSidedIdeal.unop_le_unop
++ theorem TwoSidedIdeal.unop_op
+Modified Mathlib/RingTheory/TwoSidedIdeal/Lattice.lean
++ theorem TwoSidedIdeal.coe_eq_univ
++ theorem TwoSidedIdeal.ofRingCon_bot
++ theorem TwoSidedIdeal.ofRingCon_top
++ theorem TwoSidedIdeal.op_bot
++ theorem TwoSidedIdeal.op_eq_bot
++ theorem TwoSidedIdeal.op_eq_top
++ theorem TwoSidedIdeal.op_top
++ theorem TwoSidedIdeal.ringCon_eq_bot
++ theorem TwoSidedIdeal.ringCon_eq_top
++ theorem TwoSidedIdeal.unop_bot
++ theorem TwoSidedIdeal.unop_eq_bot
++ theorem TwoSidedIdeal.unop_eq_top
++ theorem TwoSidedIdeal.unop_top
+Modified Mathlib/RingTheory/TwoSidedIdeal/Operations.lean
++ theorem Ideal.toTwoSided_inj
++ theorem TwoSidedIdeal.asIdealOpposite_bot
++ theorem TwoSidedIdeal.asIdealOpposite_eq_bot
++ theorem TwoSidedIdeal.asIdealOpposite_eq_top
++ theorem TwoSidedIdeal.asIdealOpposite_inj
++ theorem TwoSidedIdeal.asIdealOpposite_injective
++ theorem TwoSidedIdeal.asIdealOpposite_le_asIdealOpposite
++ theorem TwoSidedIdeal.asIdealOpposite_top
++ theorem TwoSidedIdeal.asIdeal_eq_bot
++ theorem TwoSidedIdeal.asIdeal_eq_top
++ theorem TwoSidedIdeal.asIdeal_inj
++ theorem TwoSidedIdeal.asIdeal_injective
++ theorem TwoSidedIdeal.asIdeal_le_asIdeal
+Modified Mathlib/RingTheory/Valuation/LocalSubring.lean
++ theorem ValuationSubring.toLocalSubring_inj
+Modified Mathlib/RingTheory/Valuation/ValuationSubring.lean
++ theorem ValuationSubring.toSubring_eq_top
++ theorem ValuationSubring.toSubring_inj
+Modified Mathlib/Topology/Algebra/Category/ProfiniteGrp/Completion.lean
++ theorem OpenNormalSubgroup.toFiniteIndexNormalSubgroup_inj
+Modified Mathlib/Topology/Algebra/Group/ClosedSubgroup.lean
++ theorem ClosedSubgroup.toSubgroup_inj
+Modified Mathlib/Topology/Algebra/Module/ClosedSubmodule.lean
++ theorem ClosedSubmodule.toCloseds_inj
++ theorem ClosedSubmodule.toSubmodule_eq_bot
++ theorem ClosedSubmodule.toSubmodule_eq_top
++ theorem ClosedSubmodule.toSubmodule_inj
+Modified Mathlib/Topology/Algebra/OpenSubgroup.lean
++ theorem OpenNormalSubgroup.toOpenSubgroup_inj
++ theorem OpenNormalSubgroup.toOpenSubgroup_injective
++ theorem OpenNormalSubgroup.toSubgroup_inj
++/- theorem OpenNormalSubgroup.toSubgroup_injective
++ theorem OpenSubgroup.toSubgroup_eq_top
++ theorem OpenSubgroup.toSubgroup_inj
+Modified Mathlib/Topology/DiscreteQuotient.lean
++ theorem DiscreteQuotient.toSetoid_inj
+
+
+
+2026-12-02 07:14:40 684d739
+
+refactor: dualize `ScottContinuous` predicate (#45802)
+The idea is that `LowerScottContinuous` can be used for the property of preserving infima of nonempty sets in a linear order.
+See [Zulip](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/ScottContinuous.20and.20LeftOrdContinuous/near/637456525).
+
+ESTIMATED CHANGES
+Modified Mathlib/Order/Bounds/Basic.lean
+
+Modified Mathlib/Order/Bounds/Image.lean
+
+Modified Mathlib/Order/CompletePartialOrder.lean
+- theorem CompletePartialOrder.scottContinuous
++ theorem CompletePartialOrder.upperScottContinuous_iff
+Modified Mathlib/Order/OmegaCompletePartialOrder.lean
++/- theorem OmegaCompletePartialOrder.ωScottContinuous.id
+- theorem ScottContinuous.ωScottContinuous
++ theorem UpperScottContinuous.ωScottContinuous
+Modified Mathlib/Order/ScottContinuity.lean
+- theorem ScottContinuous.comp
+- theorem ScottContinuous.const
+- theorem ScottContinuous.fst
+- theorem ScottContinuous.id
+- theorem ScottContinuous.prodMk
+- theorem ScottContinuous.scottContinuousOn
+- theorem ScottContinuous.snd
+- theorem ScottContinuous.sup₂
+- def ScottContinuous
+- theorem ScottContinuousOn.comp
+- theorem ScottContinuousOn.const
+- theorem ScottContinuousOn.fst
+- theorem ScottContinuousOn.id
+- theorem ScottContinuousOn.image_comp
+- theorem ScottContinuousOn.mono
+- theorem ScottContinuousOn.prodMk
+- theorem ScottContinuousOn.snd
+- theorem ScottContinuousOn.sup₂
+- def ScottContinuousOn
++ theorem UpperScottContinuous.comp
++ theorem UpperScottContinuous.const
++ theorem UpperScottContinuous.fst
++ theorem UpperScottContinuous.id
++ theorem UpperScottContinuous.prodMk
++ theorem UpperScottContinuous.snd
++ theorem UpperScottContinuous.upperScottContinuousOn
++ def UpperScottContinuous
++ theorem UpperScottContinuousOn.comp
++ theorem UpperScottContinuousOn.const
++ theorem UpperScottContinuousOn.fst
++ theorem UpperScottContinuousOn.id
++ theorem UpperScottContinuousOn.image_comp
++ theorem UpperScottContinuousOn.mono
++ theorem UpperScottContinuousOn.prodMk
++ theorem UpperScottContinuousOn.snd
++ theorem UpperScottContinuousOn.sup
++ def UpperScottContinuousOn
+- theorem scottContinuousOn_univ
++ theorem upperScottContinuousOn_univ
+Modified Mathlib/Order/ScottContinuity/Complete.lean
+- theorem ScottContinuous.inf₂
+- theorem scottContinuous_iff_map_sSup
+- theorem scottContinuous_inf_left
+- theorem scottContinuous_inf_right
++ theorem upperScottContinuous_iff_map_sSup
++ theorem upperScottContinuous_inf_left
++ theorem upperScottContinuous_inf_right
+Modified Mathlib/Order/ScottContinuity/Prod.lean
+- theorem ScottContinuous.fromProd
+- theorem ScottContinuous.prod
+- theorem ScottContinuousOn.fromProd
++ theorem UpperScottContinuous.fromProd
++ theorem UpperScottContinuous.prod
++ theorem UpperScottContinuousOn.fromProd
+Modified Mathlib/Topology/OmegaCompletePartialOrder.lean
+
+Modified Mathlib/Topology/Order/ScottTopology.lean
+- theorem Topology.IsScott.isOpen_iff_scottContinuous_mem
++ theorem Topology.IsScott.isOpen_iff_upperScottContinuous_mem
+- theorem Topology.IsScott.scottContinuousOn_iff_continuous
++ theorem Topology.IsScott.upperScottContinuousOn_iff_continuous
+
+
+
+2026-12-02 05:46:38 6fea32e
+
+feat(LinearAlgebra/Prod): add more `simp` theorems for `prodMap` (#46800)
+This PR adds new `simp` theorems for the composition of `prodMap` with `coprod`, `prod`, `fst`, `snd`, `inl` and `inr`.
+This was originally motivated by some reflection on my PR #46682 which golfed the statement of `LinearAlgebra.trace_prodMap`. I suspect that had the theorem `coprod_comp_prodMap` from this PR existed earlier, the old statement of `trace_prodMap` would have been flagged by a linter for not being in simpNF.
+
+ESTIMATED CHANGES
+Modified Mathlib/LinearAlgebra/Prod.lean
++ theorem LinearMap.coprod_comp_prodMap
++ theorem LinearMap.fst_comp_prodMap
++ theorem LinearMap.prodMap_comp_inl
++ theorem LinearMap.prodMap_comp_inr
++ theorem LinearMap.prodMap_comp_prod
++ theorem LinearMap.snd_comp_prodMap
+
+
+
+2026-12-02 05:46:34 f4e0696
+
+chore(Algebra/WithConv): additive versions of `ofConv_smul` and `toConv_smul` (#46777)
+Tag `WithConv.ofConv_smul` and `WithConv.toConv_smul` with `to_additive`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/WithConv.lean
++/- theorem WithConv.ofConv_smul
++/- theorem WithConv.toConv_smul
+
+
+
+2026-12-02 05:46:31 8a43a45
+
+feat(Algebra): add missing `ULift` instances (#46729)
+This PR adds missing algebraic instances on `ULift` across `Group`, `GroupWithZero`, `Ring`, and `Module`,, and applies some missing`fast_instance%`s.
+This also introduces the obvious `Star` instances on `ULift`, which I believe are independently developed in Physlib.
+This change, and the description below, were generated by Gemini 4 Neon.
+### Summary of changes
+- **`Mathlib/Algebra/Group/ULift.lean`**:
+  - Added `@[to_additive]` instances: `CommMagma`, `InvolutiveInv`, `InvOneClass`, `DivInvOneMonoid`, `DivisionMonoid`, `DivisionCommMonoid`, `IsLeftCancelMul`, `IsRightCancelMul`, and `IsCancelMul`.
+  - Applied `fast_instance%` to data-carrying injective transporter instances.
+- **`Mathlib/Algebra/GroupWithZero/ULift.lean`**:
+  - Moved `MulZeroClass (ULift M₀)` here from `Ring/ULift.lean`.
+  - Added `NoZeroDivisors`, `IsLeftCancelMulZero`, `IsRightCancelMulZero`, `IsCancelMulZero`, `SemigroupWithZero`, and `MulDivCancelClass`.
+  - Applied `fast_instance%` to data-carrying injective transporter instances.
+- **`Mathlib/Algebra/Ring/ULift.lean`**:
+  - Imported `GroupWithZero.ULift` instead of `Group.ULift` (removing the duplicate `MulZeroClass`).
+  - Added `LeftDistribClass`, `RightDistribClass`, `HasDistribNeg`, `NonUnitalNonAssocCommSemiring`, `NonAssocCommSemiring`, `NonUnitalNonAssocCommRing`, `NonAssocCommRing`, and `IsDomain`.
+  - Relaxed `RingHom.ulift` (and its lemmas) from `[CommRing R] [CommRing S]` to `[NonAssocSemiring R] [NonAssocSemiring S]`.
+- **`Mathlib/Algebra/Module/ULift.lean`**:
+  - Added `@[to_additive]` to `isScalarTower` / `isScalarTower'` / `isScalarTower''`.
+  - Added `@[to_additive]` instances `SMulCommClass` / `'` / `''` and `FaithfulSMul` / `'`.
+- **`Mathlib/Algebra/Star/ULift.lean`** (new file):
+  - Added `Star`, `InvolutiveStar`, `TrivialStar`, `StarMul`, `StarAddMonoid`, `StarRing`, `StarModule (ULift R) M`, `StarModule R (ULift M)`, and `IsProperStar` on `ULift` (using `fast_instance%` for data-carrying transporters).
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/Algebra/Group/ULift.lean
+
+Modified Mathlib/Algebra/GroupWithZero/ULift.lean
+
+Modified Mathlib/Algebra/Module/ULift.lean
+
+Modified Mathlib/Algebra/Ring/ULift.lean
+
+Added Mathlib/Algebra/Star/ULift.lean
++ theorem ULift.down_star
++ theorem ULift.up_star
+
+
+
+2026-12-02 05:46:27 7489667
+
+feat(Algebra/Group/Even): `not_isSquare_iff_forall_sq_ne` (#46664)
+This is used in #42923.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Group/Even.lean
++ theorem not_isSquare_iff_forall_sq_ne
+
+
+
+2026-12-02 05:46:23 e06fc5f
+
+refactor: change the definition of MemLp to use the inhomogeneous norm (#46064)
+This is the next step in the refactor discussed at [#mathlib4 > eLpNorm junk value @ 💬](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/eLpNorm.20junk.20value/near/600702321). We change the definition of `MemLp` by requiring that the inhomogeneous `L^p` norm is finite. This only changes the definition at `p=0`, where in the new definition the `L^0` functions are the ae strongly measurable functions with support of finite measure.
+We add convenience lemmas to make sure that most proofs can still be done in terms of the original `eLpNorm`.
+We add just the minimum of API to `inhmgELpNorm` to make sure that all statements on functions satisfying `MemLp` are proved in the proper generality (i.e., if they hold for `p = 0` with the new definition, then we prove them also for `p = 0`, and if this requires extending some lemmas from `eLpNorm` to `inhmgELpNorm` then we do it -- but otherwise we don't add anything new on `inhmgELpNorm`)
+We do *not* change other definitions or theorem statements done in terms of `eLpNorm` (and it's not planned for another PR): changing them would give genuinely different statements, there is no reason to do that unless the current version is not satisfactory.
+We do *not* change the definition of the norm on `L^p`. It is planned to replace it with `inhmgELpNorm` (notably to get a normed add comm group and a topology for all `p`), but this is not necessary for the current PR, so we haven't done it to keep the PR at a reasonable (?) size.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Convolution.lean
+
+Modified Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean
++/- theorem SchwartzMap.coeFn_toLp
++/- theorem SchwartzMap.injective_toLp
++/- theorem SchwartzMap.memLp
++/- theorem SchwartzMap.norm_toLp
++ theorem SchwartzMap.toLp_of_ne_zero
++ theorem SchwartzMap.toLp_zero
+Modified Mathlib/Analysis/Distribution/Sobolev.lean
+
+Modified Mathlib/Analysis/Distribution/TemperedDistribution.lean
+
+Modified Mathlib/Basic/ENNReal/Holder.lean
++ theorem ENNReal.HolderTriple.zero_iff
+Modified Mathlib/Basic/NNReal/Defs.lean
++ theorem Real.toNNReal_mul'
+Modified Mathlib/MeasureTheory/Function/AEEqOfIntegral.lean
++/- theorem MeasureTheory.Lp.ae_eq_of_forall_setIntegral_eq
++/- theorem MeasureTheory.Lp.ae_eq_zero_of_forall_setIntegral_eq_zero
+Modified Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.lean
++/- theorem MeasureTheory.lpMeas.ae_fin_strongly_measurable'
+Modified Mathlib/MeasureTheory/Function/ConditionalExpectation/CondexpL2.lean
+
+Modified Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.lean
+
+Modified Mathlib/MeasureTheory/Function/ConditionalExpectation/Unique.lean
++/- theorem MeasureTheory.Lp.ae_eq_of_forall_setIntegral_eq'
+Modified Mathlib/MeasureTheory/Function/ContinuousMapDense.lean
+
+Modified Mathlib/MeasureTheory/Function/L1Space/Integrable.lean
+
+Modified Mathlib/MeasureTheory/Function/L2Space.lean
+
+Modified Mathlib/MeasureTheory/Function/LpSeminorm/Basic.lean
++ theorem MeasurableEmbedding.inhmgELpNorm_map_measure
++ theorem MeasureTheory.AEEqFun.inhmgELpNorm_compMeasurePreserving
++ theorem MeasureTheory.inhmgELpNorm_comp_measurePreserving
++ theorem MeasureTheory.inhmgELpNorm_congr_ae
++ theorem MeasureTheory.inhmgELpNorm_congr_eNorm_ae
++ theorem MeasureTheory.inhmgELpNorm_congr_nnNorm_ae
++ theorem MeasureTheory.inhmgELpNorm_congr_norm_ae
++ theorem MeasureTheory.inhmgELpNorm_const_lt_top_iff
++ theorem MeasureTheory.inhmgELpNorm_const_lt_top_iff_eNorm
++ theorem MeasureTheory.inhmgELpNorm_eNorm
++ theorem MeasureTheory.inhmgELpNorm_map_measure
++ theorem MeasureTheory.inhmgELpNorm_measure_zero
++ theorem MeasureTheory.inhmgELpNorm_mono
++ theorem MeasureTheory.inhmgELpNorm_mono_ae
++ theorem MeasureTheory.inhmgELpNorm_mono_ae_real
++ theorem MeasureTheory.inhmgELpNorm_mono_eNorm
++ theorem MeasureTheory.inhmgELpNorm_mono_eNorm_ae
++ theorem MeasureTheory.inhmgELpNorm_mono_measure
++ theorem MeasureTheory.inhmgELpNorm_mono_nnNorm
++ theorem MeasureTheory.inhmgELpNorm_mono_nnNorm_ae
++ theorem MeasureTheory.inhmgELpNorm_mono_real
++ theorem MeasureTheory.inhmgELpNorm_neg
++ theorem MeasureTheory.inhmgELpNorm_norm
++ theorem MeasureTheory.inhmgELpNorm_zero
++ theorem MeasureTheory.inhmgELpNorm_zero_mono_eNorm_ae
++/- theorem MeasureTheory.memLp_const_iff
++ theorem MeasureTheory.memLp_zero_iff
+- theorem MeasureTheory.memLp_zero_iff_aestronglyMeasurable
+Modified Mathlib/MeasureTheory/Function/LpSeminorm/CompareExp.lean
+
+Modified Mathlib/MeasureTheory/Function/LpSeminorm/Defs.lean
++/- theorem MeasureTheory.MemLp.aemeasurable
++/- theorem MeasureTheory.MemLp.aestronglyMeasurable
++ theorem MeasureTheory.MemLp.measure_support_lt_top
++/- def MeasureTheory.MemLp
++ theorem MeasureTheory.aestronglyMeasurable_of_eLpNorm_lt_top
++/- theorem MeasureTheory.aestronglyMeasurable_of_inhmgELpNorm_ne_top
++/- theorem MeasureTheory.inhmgELpNorm_eq_eLpNorm
++/- theorem MeasureTheory.inhmgELpNorm_eq_eLpNorm_pow
++ theorem MeasureTheory.inhmgELpNorm_eq_iff_eLpNorm_eq
++/- theorem MeasureTheory.inhmgELpNorm_exponent_zero
++ theorem MeasureTheory.inhmgELpNorm_le_iff_eLpNorm_le
++/- theorem MeasureTheory.inhmgELpNorm_of_not_aestronglyMeasurable
++/- theorem MeasureTheory.inhmgELpNorm_pow_eq_eLpNorm
++ theorem MeasureTheory.memLp_exponent_top
++ theorem MeasureTheory.memLp_exponent_zero
++ theorem MeasureTheory.memLp_exponent_zero_of_enorm
++/- theorem MeasureTheory.memLp_iff
++ theorem MeasureTheory.memLp_iff_eLpNorm_of_isFiniteMeasure
++ theorem MeasureTheory.memLp_iff_eLpNorm_of_ne_zero
++ theorem MeasureTheory.memLp_iff_eLpNorm_of_pos
++ theorem MeasureTheory.memLp_iff_lintegral_rpow_eNorm_lt_top
+Modified Mathlib/MeasureTheory/Function/LpSeminorm/Indicator.lean
++ theorem MeasureTheory.inhmgELpNorm_indicator_eq_inhmgELpNorm_restrict
++ theorem MeasureTheory.inhmgELpNorm_indicator_le
+Modified Mathlib/MeasureTheory/Function/LpSeminorm/LpNorm.lean
++/- theorem MeasureTheory.lpNorm_of_not_memLp
+Modified Mathlib/MeasureTheory/Function/LpSeminorm/Monotonicity.lean
++/- theorem MeasureTheory.AEEqFun.eLpNorm_star
++ theorem MeasureTheory.AEEqFun.inhmgELpNorm_star
+- theorem MeasureTheory.MemLp.of_le_mul'
++ theorem MeasureTheory.inhmgELpNorm_star
++ theorem MeasureTheory.inhmgELpNorm_zero_le_of_ae_le_mul
+Modified Mathlib/MeasureTheory/Function/LpSeminorm/SMul.lean
++/- theorem MeasureTheory.MemLp.const_smul
+Modified Mathlib/MeasureTheory/Function/LpSeminorm/TriangleInequality.lean
++/- theorem MeasureTheory.eLpNorm_add_lt_top
+Modified Mathlib/MeasureTheory/Function/LpSeminorm/Trim.lean
++ theorem MeasureTheory.inhmgELpNorm_trim
++ theorem MeasureTheory.inhmgELpNorm_trim_ae
+Modified Mathlib/MeasureTheory/Function/LpSpace/Basic.lean
++/- theorem MeasureTheory.Lp.coeFn_mk
++/- theorem MeasureTheory.Lp.coe_mk
++ theorem MeasureTheory.Lp.inhmgELpNorm_lt_top
++ theorem MeasureTheory.Lp.inhmgELpNorm_ne_top
+- theorem MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top
++ theorem MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top_of_ne_zero
++ theorem MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top_of_pos
++ theorem MeasureTheory.Lp.mem_Lp_iff_inhmgELpNorm_lt_top
++/- theorem MeasureTheory.MemLp.eNorm_rpow_div
++ theorem MeasureTheory.MemLp.inhmgELpNorm_mk_lt_top
++/- theorem MeasureTheory.MemLp.norm_rpow_div
++/- def MeasureTheory.MemLp.toLp
++ theorem MeasureTheory.inhmgELpNorm_aeeqFun
+Modified Mathlib/MeasureTheory/Function/LpSpace/Complete.lean
+
+Modified Mathlib/MeasureTheory/Function/LpSpace/CompleteOfCompleteLp.lean
+
+Modified Mathlib/MeasureTheory/Function/LpSpace/ContinuousCompMeasurePreserving.lean
+
+Modified Mathlib/MeasureTheory/Function/LpSpace/ContinuousFunctions.lean
+
+Modified Mathlib/MeasureTheory/Function/LpSpace/Indicator.lean
+
+Modified Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.lean
+
+Modified Mathlib/MeasureTheory/Function/SimpleFuncDenseLp.lean
++/- theorem MeasureTheory.SimpleFunc.measure_lt_top_of_memLp_indicator
++/- theorem MeasureTheory.SimpleFunc.measure_preimage_lt_top_of_memLp
++/- theorem MeasureTheory.SimpleFunc.measure_support_lt_top_of_memLp
++/- theorem MeasureTheory.SimpleFunc.memLp_iff
++/- theorem MeasureTheory.SimpleFunc.memLp_iff_finMeasSupp
++/- theorem MeasureTheory.SimpleFunc.memLp_iff_integrable
+- theorem MeasureTheory.SimpleFunc.memLp_zero
+Modified Mathlib/MeasureTheory/Function/StronglyMeasurable/AEStronglyMeasurable.lean
++ theorem MeasureTheory.aestronglyMeasurable_inv_iff
++ theorem MeasureTheory.aestronglyMeasurable_inv_iff₀
+Modified Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.lean
++/- theorem MeasureTheory.Lp.finStronglyMeasurable
++/- theorem MeasureTheory.MemLp.aefinStronglyMeasurable
+Modified Mathlib/MeasureTheory/Function/UnifTight.lean
+
+Modified Mathlib/MeasureTheory/Function/UniformIntegrable.lean
+
+Modified Mathlib/MeasureTheory/Integral/Bochner/Basic.lean
+
+Modified Mathlib/MeasureTheory/Measure/Trim.lean
++/- theorem MeasureTheory.trim_measurableSet_eq
++ theorem MeasureTheory.trim_nullMeasurableSet_eq
+Modified Mathlib/Probability/Distributions/Gaussian/Basic.lean
+
+Modified Mathlib/Probability/IdentDistrib.lean
++ theorem ProbabilityTheory.IdentDistrib.inhmgELpNorm_eq
+Modified Mathlib/Probability/Kernel/Disintegration/CDFToKernel.lean
+
+Modified Mathlib/Probability/Kernel/Disintegration/Density.lean
+
+Modified Mathlib/Probability/Martingale/Convergence.lean
+
+Modified Mathlib/Probability/Moments/CovarianceBilinDual.lean
+
+Modified Mathlib/Probability/Moments/IntegrableExpMul.lean
+
+Modified Mathlib/Probability/Moments/SubGaussian.lean
++ theorem ProbabilityTheory.Kernel.HasSubgaussianMGF.ae_isFiniteMeasure
+Modified Mathlib/Probability/Moments/Tilted.lean
+
+Modified Mathlib/Probability/Moments/Variance.lean
+
+Modified Mathlib/Probability/Process/LimitProcess.lean
+
+
+
+
+2026-12-02 05:46:18 389398e
+
+feat: use `IsApply` for `ContinuousMap` (#45093)
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/NonUnital.lean
+
+Modified Mathlib/Analysis/Fourier/AddCircleMulti.lean
+
+Modified Mathlib/Analysis/Fourier/PoissonSummation.lean
+
+Modified Mathlib/Analysis/Matrix/HermitianFunctionalCalculus.lean
+
+Modified Mathlib/Analysis/Normed/Module/MultipliableUniformlyOn.lean
+
+Modified Mathlib/Analysis/RCLike/ContinuousMap.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/ExpLog/Basic.lean
+
+Modified Mathlib/Geometry/Manifold/PartitionOfUnity.lean
+
+Modified Mathlib/MeasureTheory/Integral/DominatedConvergence.lean
+
+Modified Mathlib/NumberTheory/Padics/MahlerBasis.lean
+
+Modified Mathlib/NumberTheory/Padics/Measure/Basic.lean
+
+Modified Mathlib/Topology/Algebra/InfiniteSum/ContinuousEval.lean
+
+Modified Mathlib/Topology/Algebra/Module/Spaces/CharacterSpace.lean
+
+Modified Mathlib/Topology/ContinuousMap/Algebra.lean
++ theorem ContinuousMap.coeFnAlgHom_apply
++ theorem ContinuousMap.coeFnLinearMap_apply
+- def ContinuousMap.coeFnMonoidHom
++ theorem ContinuousMap.coeFnRingHom_apply
+- theorem ContinuousMap.coe_div
+- theorem ContinuousMap.coe_intCast
+- theorem ContinuousMap.coe_inv
+- theorem ContinuousMap.coe_mul
+- theorem ContinuousMap.coe_natCast
+- theorem ContinuousMap.coe_one
+- theorem ContinuousMap.coe_pow
+- theorem ContinuousMap.coe_prod
+- theorem ContinuousMap.coe_smul
+- theorem ContinuousMap.coe_zpow
+- theorem ContinuousMap.div_apply
+- theorem ContinuousMap.hasProd_apply
+- theorem ContinuousMap.intCast_apply
+- theorem ContinuousMap.inv_apply
+- theorem ContinuousMap.mul_apply
+- theorem ContinuousMap.multipliable_apply
+- theorem ContinuousMap.natCast_apply
+- theorem ContinuousMap.one_apply
+- theorem ContinuousMap.pow_apply
+- theorem ContinuousMap.prod_apply
+- theorem ContinuousMap.smul_apply
++/- theorem ContinuousMap.toLinearMap_coeFnCLM
+- theorem ContinuousMap.tprod_apply
+- theorem ContinuousMap.zpow_apply
+Modified Mathlib/Topology/ContinuousMap/CompactlySupported.lean
+
+Modified Mathlib/Topology/ContinuousMap/Ideals.lean
+
+Modified Mathlib/Topology/ContinuousMap/LocallyConstant.lean
+
+Modified Mathlib/Topology/ContinuousMap/Periodic.lean
+
+Modified Mathlib/Topology/ContinuousMap/StoneWeierstrass.lean
+
+Modified Mathlib/Topology/PartitionOfUnity.lean
+
+Modified Mathlib/Topology/UrysohnsLemma.lean
+
+
+
+
+2026-12-02 05:46:13 e975c04
+
+refactor: use `OrderSupSet` in `ConditionallyCompleteLattice` (#35674)
+Refactor `ConditionallyCompleteLattice` to extend `OrderSupSet` and `OrderInfSet` instead of `SupSet` and `InfSet`, and drop the now-redundant `csSup_empty` field from `ConditionallyCompleteLinearOrderBot`.
+`OrderSupSet` implies `sSup ∅ = ⊥`, so we no longer need some nonemptiness assumptions.
+Also add shortcut instances `NoBotOrder ℤ` and `NoTopOrder ℤ` for `ConditionallyCompleteLinearOrder ℤ`.
+The cleanup of `ConditionallyCompleteLinearOrderBot` API is split into #45436 and #45438, and the typeclass itself will be deprecated in #45438.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Order/Archimedean/Real/Basic.lean
+
+Modified Mathlib/Algebra/Order/Nonneg/Lattice.lean
+
+Modified Mathlib/Algebra/Tropical/Lattice.lean
+
+Modified Mathlib/Analysis/Convex/Approximation.lean
+
+Modified Mathlib/Analysis/Convex/Gauge.lean
+
+Modified Mathlib/Analysis/Normed/Lp/PiLp.lean
+
+Modified Mathlib/Analysis/Normed/Module/Seminorm/Basic.lean
+
+Modified Mathlib/Basic/NNReal/Defs.lean
++/- theorem NNReal.iSup_empty
+Modified Mathlib/Combinatorics/SimpleGraph/Diam.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Extremal/TuranDensity.lean
+
+Modified Mathlib/Data/Nat/MaxPrimeFac.lean
+
+Modified Mathlib/Order/Bounds/Basic.lean
++ theorem IsLUB.iSup_set_eq
++ theorem exists_isBot_iff_isBot_sSup_empty
+Modified Mathlib/Order/CompleteLatticeIntervals.lean
+
+Modified Mathlib/Order/ConditionallyCompleteLattice/Basic.lean
++/- theorem AntitoneOn.sInf_image_Icc
++/- theorem IsLUB.csSup_eq
++/- theorem MonotoneOn.sInf_image_Icc
+- theorem csInf_univ
+- theorem csSup_empty
++/- theorem csSup_pair
+Modified Mathlib/Order/ConditionallyCompleteLattice/Defs.lean
+
+Modified Mathlib/Order/ConditionallyCompleteLattice/Finset.lean
++/- theorem ciSup_eq_ciSup_finset
+Modified Mathlib/Order/ConditionallyCompleteLattice/Indexed.lean
++/- theorem IsLUB.ciSup_eq
++/- theorem IsLUB.ciSup_set_eq
++/- theorem ciSup_bot
++/- theorem ciSup_of_empty
+Modified Mathlib/Order/ConditionallyCompleteLattice/WithTop.lean
+
+Modified Mathlib/Order/Copy.lean
+
+Modified Mathlib/Order/Int/ConditionallyCompleteOrder.lean
+
+Modified Mathlib/Order/Int/LeastGreatest.lean
+
+Modified Mathlib/Order/KrullDimension.lean
+
+Modified Mathlib/Order/Lattice/Nat.lean
+
+Modified Mathlib/Order/LiminfLimsup.lean
+
+Modified Mathlib/Order/OrdContinuous.lean
+
+Modified Mathlib/Order/SuccPred/CompleteLinearOrder.lean
++/- theorem Order.IsSuccPrelimit.sSup_Iio
+Modified Mathlib/RingTheory/AlgebraicIndependent/Basic.lean
+
+Modified Mathlib/SetTheory/Cardinal/Basic.lean
+
+Modified Mathlib/SetTheory/Cardinal/Order.lean
+
+Modified Mathlib/SetTheory/Ordinal/Basic.lean
+
+Modified Mathlib/SetTheory/Ordinal/Exponential.lean
+
+Modified Mathlib/SetTheory/Ordinal/Family.lean
+
+Modified Mathlib/SetTheory/Ordinal/Topology.lean
+
+Modified Mathlib/Topology/Order/Monotone.lean
+
+Modified Mathlib/Topology/Order/MonotoneConvergence.lean
+
+Modified Mathlib/Topology/Order/OrderClosed.lean
+
+
+
+
+2026-12-02 05:12:02 ba6635c
+
+chore(NumberTheory/Harmonic/Defs): automated extraction from #42582 (#46845)
+This PR was automatically created from PR #42582 by @harahu via a [review comment](https://github.com/leanprover-community/mathlib4/pull/42582#discussion_r4760457689) by @grunweg.
+
+ESTIMATED CHANGES
+Modified Mathlib/NumberTheory/Harmonic/Defs.lean
+
+
+
+
+2026-12-02 05:11:58 27058c6
+
+chore: remove trailing and leading newlines in module doc-strings (#46832)
+This is required by the style guide already, and also reduces the diff in the doc-string versoification.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Homology/HomotopyCategory/HomComplexIsStrictlyGE.lean
+
+Modified Mathlib/Algebra/LieRinehartAlgebra/Quotient.lean
+
+Modified Mathlib/Algebra/LieRinehartAlgebra/StrictIdeal.lean
+
+Modified Mathlib/Algebra/TotalMonoidAlgebra/Defs.lean
+
+Modified Mathlib/AlgebraicTopology/ModelCategory/Over.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/Abs.lean
+
+Modified Mathlib/Analysis/Polynomial/SignRight.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Complex/CircleMap.lean
+
+Modified Mathlib/CategoryTheory/Abelian/Flat/Basic.lean
+
+Modified Mathlib/CategoryTheory/Inserter/Accessible.lean
+
+Modified Mathlib/Geometry/Convex/Segment.lean
+
+Modified Mathlib/Geometry/Euclidean/EulerQuadrilateral.lean
+
+Modified Mathlib/Geometry/Euclidean/Volume/Incenter.lean
+
+Modified Mathlib/NumberTheory/LSeries/WeakPNT.lean
+
+Modified Mathlib/Order/Filter/EventuallyConst.lean
+
+Modified Mathlib/Probability/Kernel/Basic.lean
+
+Modified Mathlib/RingTheory/LocalProperties/ProjectiveDimension.lean
+
+Modified Mathlib/RingTheory/PowerSeries/ExponentialModule.lean
+
+Modified Mathlib/Tactic/Inclusion/Extension/IntervalDyadicReal/Log.lean
+
+Modified Mathlib/Topology/LocallyConstant/Basic.lean
+
+Modified Mathlib/Topology/Sheaves/KPresheaf.lean
+
+
+
+
+2026-12-02 05:11:54 8e47a7a
+
+refactor: remove the coercion from `SupBotHomClass` (#46776)
+Part of #31365
+
+ESTIMATED CHANGES
+Modified Mathlib/Order/Category/Semilat.lean
+
+Modified Mathlib/Order/Hom/Basic.lean
+
+Modified Mathlib/Order/Hom/BoundedLattice.lean
++ theorem OrderIso.coe_toSupBotHom
++ def OrderIso.toSupBotHom
++ def SupBotHom.ofClass
+Modified Mathlib/Order/Hom/CompleteLattice.lean
+
+
+
+
+2026-12-02 05:11:48 dfc155e
+
+chore: use `IsAddFG` and `IsMulFG` in various files (#45776)
+This PR goes through various files and replaces the eight old finiteness predicates (e.g., `Group.FG`, `AddSubmonoid.FG`, etc...) with the two new finiteness predicates `IsAddFG` and `IsMulFG`. This will help prepare the way for the eventual deprecation of the old finiteness predicates.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/AffineMonoid/Irreducible.lean
++ theorem IsMulFG.finite_irreducible_mem_submonoidClosure
+- theorem Submonoid.FG.finite_irreducible_mem_submonoidClosure
++/- theorem Submonoid.closure_irreducible
+Modified Mathlib/GroupTheory/FiniteAbelian/Basic.lean
++/- theorem AddCommGroup.equiv_free_prod_directSum_zmod
++/- theorem AddCommGroup.finite_of_fg_isAddTorsion
++/- theorem CommGroup.equiv_free_prod_prod_multiplicative_zmod
++/- theorem CommGroup.finite_of_fg_isMulTorsion
++/- theorem Subgroup.finiteIndex_range_powMonoidHom_of_fg
++/- theorem Submodule.fg_toAddSubgroup
+Modified Mathlib/GroupTheory/MonoidLocalization/Finite.lean
++/- theorem Localization.fg
+Modified Mathlib/ModelTheory/Arithmetic/Presburger/Semilinear/Basic.lean
+
+Modified Mathlib/ModelTheory/Arithmetic/Presburger/Semilinear/Defs.lean
++/- theorem IsLinearSet.of_fg
++/- theorem IsSemilinearSet.of_fg
+Modified Mathlib/NumberTheory/FrobeniusNumber.lean
++/- theorem Nat.addSubmonoid_fg
+Modified Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean
+
+Modified Mathlib/RingTheory/FiniteType.lean
+- theorem AddMonoidAlgebra.finiteType_iff_group_fg
++/- theorem MonoidAlgebra.finiteType_iff_fg
+- theorem MonoidAlgebra.finiteType_iff_group_fg
+Modified Mathlib/RingTheory/Finiteness/Cardinality.lean
+
+Modified Mathlib/RingTheory/Finiteness/Defs.lean
++/- theorem Module.Finite.iff_addGroup_fg
++/- theorem Module.Finite.iff_addMonoid_fg
++/- theorem Submodule.fg_iff_addSubmonoid_fg
+Modified Mathlib/RingTheory/Finiteness/Finsupp.lean
+
+Modified Mathlib/RingTheory/Localization/InvSubmonoid.lean
++/- theorem IsLocalization.finiteType_of_monoid_fg
+
+
+
+2026-12-02 04:42:16 8b5e8ed
+
+doc: `Fin.natAdd_castLEEmb` (#29281)
+Change the docstring of `Fin.natAdd_castLEEmb` which confused me when I read it so I rewrote it. Also rename to follow naming conventions.
+
+ESTIMATED CHANGES
+Modified Mathlib/Data/Fin/Embedding.lean
++ def Fin.natAddCastLEEmb
+- def Fin.natAdd_castLEEmb
++ theorem Fin.range_natAddCastLEEmb
+- theorem Fin.range_natAdd_castLEEmb
+Modified Mathlib/GroupTheory/Perm/Fin.lean
+
+
+
+
 2026-12-02 03:25:53 6e8bb2c
 
 feat(Analysis/Matrix/Norm): norm inequalities (#45196)
