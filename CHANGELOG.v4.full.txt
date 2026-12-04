@@ -1,3 +1,879 @@
+2026-12-03 23:22:43 f32678f
+
+refactor(Geometry/Euclidean/Incenter): split out touchpoints (#46725)
+`Mathlib.Geometry.Euclidean.Incenter.Basic` is nearly 1500 lines. Split out touchpoint material to a separate file.
+There are no changes to definitions or proofs.  The new file, rather than using `@[expose] public section`, just uses `@[expose]` on the `touchpoint` definition.  The other `def` in the file, that of `touchpointWeights`, uses `Exists.choose`, so it seems right that it's not exposed and that users in other files should instead rely on the characteristic lemmas (`sum_touchpointWeights`,
+`affineCombination_touchpointWeights`,
+`affineCombination_eq_touchpoint_iff`) for all purposes.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/Geometry/Euclidean/Angle/Incenter.lean
+
+Modified Mathlib/Geometry/Euclidean/Incenter/Basic.lean
+- theorem Affine.Simplex.ExcenterExists.affineSpan_faceOpposite_eq_orthRadius
+- theorem Affine.Simplex.ExcenterExists.affineSpan_faceOpposite_mem_tangentSet
+- theorem Affine.Simplex.ExcenterExists.affineSpan_faceOpposite_mem_tangentsFrom
+- theorem Affine.Simplex.ExcenterExists.dist_excenter
+- theorem Affine.Simplex.ExcenterExists.dist_excenter_eq_dist_excenter
+- theorem Affine.Simplex.ExcenterExists.exradius_lt_dist_point_excenter
+- theorem Affine.Simplex.ExcenterExists.isTangentAt_exsphere_iff_eq_touchpoint
+- theorem Affine.Simplex.ExcenterExists.isTangentAt_touchpoint
+- theorem Affine.Simplex.ExcenterExists.sign_signedInfDist_lineMap_excenter_touchpoint
+- theorem Affine.Simplex.ExcenterExists.sign_signedInfDist_touchpoint
+- theorem Affine.Simplex.ExcenterExists.sign_touchpointWeights
+- theorem Affine.Simplex.ExcenterExists.touchpointWeights_map
+- theorem Affine.Simplex.ExcenterExists.touchpointWeights_restrict
+- theorem Affine.Simplex.ExcenterExists.touchpoint_injective
+- theorem Affine.Simplex.ExcenterExists.touchpoint_map
+- theorem Affine.Simplex.ExcenterExists.touchpoint_mem_exsphere
+- theorem Affine.Simplex.ExcenterExists.touchpoint_ne_point
+- theorem Affine.Simplex.ExcenterExists.touchpoint_notMem_affineSpan_of_ne
+- theorem Affine.Simplex.ExcenterExists.touchpoint_restrict
+- theorem Affine.Simplex.affineCombination_eq_touchpoint_iff
+- theorem Affine.Simplex.affineCombination_touchpointWeights
+- theorem Affine.Simplex.affineSpan_faceOpposite_eq_orthRadius_insphere
+- theorem Affine.Simplex.affineSpan_faceOpposite_mem_tangentSet_insphere
+- theorem Affine.Simplex.affineSpan_faceOpposite_mem_tangentsFrom_insphere
+- theorem Affine.Simplex.dist_incenter
+- theorem Affine.Simplex.dist_incenter_eq_dist_incenter
+- theorem Affine.Simplex.eq_touchpoint_of_isTangentAt_exsphere
+- theorem Affine.Simplex.inradius_lt_dist_point_incenter
+- theorem Affine.Simplex.isTangentAt_insphere_iff_eq_touchpoint
+- theorem Affine.Simplex.isTangentAt_insphere_touchpoint
+- theorem Affine.Simplex.sign_signedInfDist_lineMap_incenter_touchpoint
+- theorem Affine.Simplex.sign_signedInfDist_touchpoint_empty
+- theorem Affine.Simplex.sign_touchpointWeights_empty
+- theorem Affine.Simplex.sign_touchpointWeights_singleton_neg
+- theorem Affine.Simplex.sign_touchpointWeights_singleton_pos
+- theorem Affine.Simplex.sum_touchpointWeights
+- def Affine.Simplex.touchpoint
+- def Affine.Simplex.touchpointWeights
+- theorem Affine.Simplex.touchpointWeights_empty_pos
+- theorem Affine.Simplex.touchpointWeights_eq_zero
+- theorem Affine.Simplex.touchpointWeights_reindex
+- theorem Affine.Simplex.touchpointWeights_singleton_neg
+- theorem Affine.Simplex.touchpointWeights_singleton_pos
+- theorem Affine.Simplex.touchpoint_empty_injective
+- theorem Affine.Simplex.touchpoint_empty_mem_interior_faceOpposite
+- theorem Affine.Simplex.touchpoint_empty_ne_point
+- theorem Affine.Simplex.touchpoint_empty_notMem_affineSpan_of_ne
+- theorem Affine.Simplex.touchpoint_eq_point_rev
+- theorem Affine.Simplex.touchpoint_mem_affineSpan
+- theorem Affine.Simplex.touchpoint_mem_affineSpan_simplex
+- theorem Affine.Simplex.touchpoint_mem_insphere
+- theorem Affine.Simplex.touchpoint_reindex
+- theorem Affine.Simplex.touchpoint_singleton_mem_interior_faceOpposite
+- theorem Affine.Triangle.affineSpan_pair_eq_orthRadius
+- theorem Affine.Triangle.affineSpan_pair_eq_orthRadius_insphere
+- theorem Affine.Triangle.affineSpan_pair_mem_tangentSet
+- theorem Affine.Triangle.affineSpan_pair_mem_tangentSet_insphere
+- theorem Affine.Triangle.affineSpan_pair_mem_tangentsFrom
+- theorem Affine.Triangle.affineSpan_pair_mem_tangentsFrom_insphere
+- theorem Affine.Triangle.ncard_tangentsFrom
+- theorem Affine.Triangle.ncard_tangentsFrom_insphere
+- theorem Affine.Triangle.sbtw_touchpoint_empty
+- theorem Affine.Triangle.sbtw_touchpoint_singleton
+- theorem Affine.Triangle.tangentsFrom_eq_pair_affineSpan_pair
+- theorem Affine.Triangle.tangentsFrom_insphere_eq_pair_affineSpan_pair
+- theorem Affine.Triangle.touchpoint_singleton_sbtw
+Added Mathlib/Geometry/Euclidean/Incenter/Touchpoint.lean
++ theorem Affine.Simplex.ExcenterExists.affineSpan_faceOpposite_eq_orthRadius
++ theorem Affine.Simplex.ExcenterExists.affineSpan_faceOpposite_mem_tangentSet
++ theorem Affine.Simplex.ExcenterExists.affineSpan_faceOpposite_mem_tangentsFrom
++ theorem Affine.Simplex.ExcenterExists.dist_excenter
++ theorem Affine.Simplex.ExcenterExists.dist_excenter_eq_dist_excenter
++ theorem Affine.Simplex.ExcenterExists.exradius_lt_dist_point_excenter
++ theorem Affine.Simplex.ExcenterExists.isTangentAt_exsphere_iff_eq_touchpoint
++ theorem Affine.Simplex.ExcenterExists.isTangentAt_touchpoint
++ theorem Affine.Simplex.ExcenterExists.sign_signedInfDist_lineMap_excenter_touchpoint
++ theorem Affine.Simplex.ExcenterExists.sign_signedInfDist_touchpoint
++ theorem Affine.Simplex.ExcenterExists.sign_touchpointWeights
++ theorem Affine.Simplex.ExcenterExists.touchpointWeights_map
++ theorem Affine.Simplex.ExcenterExists.touchpointWeights_restrict
++ theorem Affine.Simplex.ExcenterExists.touchpoint_injective
++ theorem Affine.Simplex.ExcenterExists.touchpoint_map
++ theorem Affine.Simplex.ExcenterExists.touchpoint_mem_exsphere
++ theorem Affine.Simplex.ExcenterExists.touchpoint_ne_point
++ theorem Affine.Simplex.ExcenterExists.touchpoint_notMem_affineSpan_of_ne
++ theorem Affine.Simplex.ExcenterExists.touchpoint_restrict
++ theorem Affine.Simplex.affineCombination_eq_touchpoint_iff
++ theorem Affine.Simplex.affineCombination_touchpointWeights
++ theorem Affine.Simplex.affineSpan_faceOpposite_eq_orthRadius_insphere
++ theorem Affine.Simplex.affineSpan_faceOpposite_mem_tangentSet_insphere
++ theorem Affine.Simplex.affineSpan_faceOpposite_mem_tangentsFrom_insphere
++ theorem Affine.Simplex.dist_incenter
++ theorem Affine.Simplex.dist_incenter_eq_dist_incenter
++ theorem Affine.Simplex.eq_touchpoint_of_isTangentAt_exsphere
++ theorem Affine.Simplex.inradius_lt_dist_point_incenter
++ theorem Affine.Simplex.isTangentAt_insphere_iff_eq_touchpoint
++ theorem Affine.Simplex.isTangentAt_insphere_touchpoint
++ theorem Affine.Simplex.sign_signedInfDist_lineMap_incenter_touchpoint
++ theorem Affine.Simplex.sign_signedInfDist_touchpoint_empty
++ theorem Affine.Simplex.sign_touchpointWeights_empty
++ theorem Affine.Simplex.sign_touchpointWeights_singleton_neg
++ theorem Affine.Simplex.sign_touchpointWeights_singleton_pos
++ theorem Affine.Simplex.sum_touchpointWeights
++ def Affine.Simplex.touchpoint
++ def Affine.Simplex.touchpointWeights
++ theorem Affine.Simplex.touchpointWeights_empty_pos
++ theorem Affine.Simplex.touchpointWeights_eq_zero
++ theorem Affine.Simplex.touchpointWeights_reindex
++ theorem Affine.Simplex.touchpointWeights_singleton_neg
++ theorem Affine.Simplex.touchpointWeights_singleton_pos
++ theorem Affine.Simplex.touchpoint_empty_injective
++ theorem Affine.Simplex.touchpoint_empty_mem_interior_faceOpposite
++ theorem Affine.Simplex.touchpoint_empty_ne_point
++ theorem Affine.Simplex.touchpoint_empty_notMem_affineSpan_of_ne
++ theorem Affine.Simplex.touchpoint_eq_point_rev
++ theorem Affine.Simplex.touchpoint_mem_affineSpan
++ theorem Affine.Simplex.touchpoint_mem_affineSpan_simplex
++ theorem Affine.Simplex.touchpoint_mem_insphere
++ theorem Affine.Simplex.touchpoint_reindex
++ theorem Affine.Simplex.touchpoint_singleton_mem_interior_faceOpposite
++ theorem Affine.Triangle.affineSpan_pair_eq_orthRadius
++ theorem Affine.Triangle.affineSpan_pair_eq_orthRadius_insphere
++ theorem Affine.Triangle.affineSpan_pair_mem_tangentSet
++ theorem Affine.Triangle.affineSpan_pair_mem_tangentSet_insphere
++ theorem Affine.Triangle.affineSpan_pair_mem_tangentsFrom
++ theorem Affine.Triangle.affineSpan_pair_mem_tangentsFrom_insphere
++ theorem Affine.Triangle.ncard_tangentsFrom
++ theorem Affine.Triangle.ncard_tangentsFrom_insphere
++ theorem Affine.Triangle.sbtw_touchpoint_empty
++ theorem Affine.Triangle.sbtw_touchpoint_singleton
++ theorem Affine.Triangle.tangentsFrom_eq_pair_affineSpan_pair
++ theorem Affine.Triangle.tangentsFrom_insphere_eq_pair_affineSpan_pair
++ theorem Affine.Triangle.touchpoint_singleton_sbtw
+
+
+
+2026-12-03 18:55:54 7569ed0
+
+feat(Analysis/CStarAlgebra/Extreme): a C⋆-algebra is unital iff there exists an extreme point in the closed unit ball (#36327)
+In a nonunital C⋆-algebra, the closed unit ball has an extreme point iff the C⋆-algebra is unital. Our main reference for this is Sakai's "C⋆-algebras and W⋆-algebras" 1.6.1. The proof however is a _franken-proof_ from both Sakai and Pederson's "C⋆-algebras and their automorphism groups".
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/CStarAlgebra/Extreme.lean
++ theorem CStarAlgebra.isNotUnital_iff
++ theorem CStarAlgebra.isUnital_iff
++ theorem CStarAlgebra.left_identity_of_mem_extremePoints
++ theorem CStarAlgebra.one_mem_extremePoints_unitClosedBall
++ theorem CStarAlgebra.right_identity_of_mem_extremePoints
++ theorem isStarProjection_self_mul_star_of_mem_extremePoints_unitClosedBall
++ theorem isStarProjection_star_mul_self_of_mem_extremePoints_unitClosedBall
++ theorem star_self_conjugate_eq_self_of_mem_extremePoints_unitClosedBall
++ theorem unitary_subset_extremePoints_unitClosedBall
+
+
+
+2026-12-03 18:04:59 ed1b7e2
+
+feat(Algebra/QuadraticAlgebra/Int): the units of a complex quadratic order of discriminant < -4 are ±1 (#46636)
+We prove that if `discr a b < -4`, then the only units of `QuadraticAlgebra ℤ a b` are `1` and `-1`. The cases of discriminant `-3` and `-4` will be treated in a future PR.
+The mathematics and design are mine. Claude Code was used as a coding assistant and for the housekeeping around this PR. 🤖
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/QuadraticAlgebra/Int.lean
++ theorem QuadraticAlgebra.Int.isUnit_iff_eq_one_or_neg_one
+
+
+
+2026-12-03 18:04:53 5cd90f0
+
+feat(Algebra/Category/Grp): free functor preserves monomorphisms (#44261)
+Refactored the proof for AddCommGrpCat, so that it also works in GrpCat.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Category/Grp/Adjunctions.lean
+
+Modified Mathlib/CategoryTheory/Types/Basic.lean
++ theorem CategoryTheory.isSplitMono_iff_injective
+
+
+
+2026-12-03 17:07:40 ac51702
+
+refactor: drop injectivity from `LinearMap.IsCompatibleDual` (#46909)
+This assumption is not needed in the vast majority of applications, despite the fact that it is part of the default assumptions in the literature, or, to be more precise, part of the context in which this definition is spelled out.
+
+ESTIMATED CHANGES
+Modified Mathlib/LinearAlgebra/SesquilinearForm/Basic.lean
++ theorem LinearMap.separatingLeft_iff_injective
++ theorem LinearMap.separatingRight_iff_flip_injective
+Modified Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean
++ theorem topDualPairing_injective
+Modified Mathlib/Topology/Algebra/Module/IsCompatibleDual.lean
++/- theorem LinearMap.IsCompatibleDual.apply_equiv_symm_apply
++/- theorem LinearMap.IsCompatibleDual.equiv_apply_apply
++/- theorem LinearMap.IsCompatibleDual.equiv_eq
++ def LinearMap.IsCompatibleDual.toStrongDual
++ theorem LinearMap.IsCompatibleDual.toStrongDual_apply_apply
++ theorem LinearMap.IsCompatibleDual.toStrongDual_injective_iff
++ theorem LinearMap.IsCompatibleDual.toStrongDual_surjective
++ theorem LinearMap.isCompatibleDual_and_flip_injective_iff
+- theorem LinearMap.isCompatibleDual_iff_exists_linearEquiv
+
+
+
+2026-12-03 17:07:37 0a568d1
+
+feat(RingTheory/Algebraic): add very trivial API about `Transcendental` (#46893)
+
+ESTIMATED CHANGES
+Modified Mathlib/RingTheory/Algebraic/Defs.lean
++ theorem not_isAlgebraic_iff
++ theorem not_transcendental_iff
+
+
+
+2026-12-03 17:07:33 ff68c4c
+
+feat(LinearAlgebra/Matrix): diagonal embedding into the general linear group (#46886)
+Add the monoid homomorphism `Matrix.GeneralLinearGroup.diagonal` from coordinatewise units into `GL`, together with its matrix coercion, entrywise evaluation and injectivity lemmas. The construction works over a semiring.
+Qualify the two existing `Matrix.diagonal` calls in `det_surjective` to distinguish them from the new general-linear-group construction. No new imports are needed.
+
+ESTIMATED CHANGES
+Modified Mathlib/LinearAlgebra/Matrix/GeneralLinearGroup/Defs.lean
++ theorem Matrix.GeneralLinearGroup.coe_diagonal_apply
++ theorem Matrix.GeneralLinearGroup.coe_diagonal_apply_apply
++ theorem Matrix.GeneralLinearGroup.diagonal_inj
++ theorem Matrix.GeneralLinearGroup.diagonal_injective
+
+
+
+2026-12-03 17:07:28 c996881
+
+fix(Tactic/Translate/ToAdditive): capitalize hasUniqueDiv (#46881)
+Correct the entry for `HasUniqueRoots` in the name dictionary of `to_additive`: inside a generated name, `HasUniqueRoots` now becomes `HasUniqueDiv` instead of `hasUniqueDiv`.
+This renames ten automatically named additive instances (`…insthasUniqueDiv…` → `…instHasUniqueDiv…`); for the full list, see below the fold.
+The explicit additive names on `HasUniqueRoots` and `QuotientGroup.instHasUniqueRoots` are removed, since `to_additive` now generates them.
+🤖 [Claude Code](https://claude.com/claude-code) helped with this PR.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Group/Monoid.lean
+
+Modified Mathlib/GroupTheory/Torsion.lean
+
+Modified Mathlib/Tactic/Translate/ToAdditive.lean
+
+Modified MathlibTest/Attribute/ToAdditive.lean
+
+
+
+
+2026-12-03 17:07:24 06e7a27
+
+feat(Algebra/Group/Units/Hom): the units of a torsion-free monoid are torsion-free (#46840)
+The units of a torsion-free monoid are torsion-free; the units of a monoid with unique roots have unique roots. We add suitable instances based on the injectivity of `Mˣ →* M`.
+A later PR uses unique roots in `(FractionalIdeal R⁰ K)ˣ` for a Dedekind domain `R`. At present no instance finds them, although `FractionalIdeal R⁰ K` has unique roots.
+🤖 [Claude Code](https://claude.com/claude-code) helped with this PR.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Group/Units/Hom.lean
+
+
+
+
+2026-12-03 17:07:20 d565a07
+
+feat(Analysis/Matrix/Order): generalize Löwner order for Matrices (#46702)
+The Löwner order for matrices was defined only for matrices taking values in `𝕜`. This PR extends that to matrices taking values in torsion-free, ordered, proper star rings.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Matrix/Order.lean
++/- theorem Matrix.instIsOrderedAddMonoid
++/- theorem Matrix.instOrderClosedTopology
++/- theorem Matrix.le_iff
++/- theorem Matrix.nonneg_iff_posSemidef
+Modified docs/references.bib
+
+
+
+
+2026-12-03 17:07:16 f7c1cb2
+
+chore(Ordinal/FundamentalSequence): small golfs (#46349)
+We also revert #44861; now that intervals are `implicit_reducible`, this is no longer considered def-eq abuse.
+
+ESTIMATED CHANGES
+Modified Mathlib/SetTheory/Ordinal/FundamentalSequence.lean
+
+
+
+
+2026-12-03 17:07:12 7ba2c39
+
+feat: Jensen-Type Inequality for Circle Averages (#43859)
+In preparation for the upcoming proof of Nevanlinna's "Lemma on Logarithmic Derivatives", establish a Jensen-type inequality for circle averages, where the positive part of the logarithm plays the role of the concave function.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/Analysis/Complex/CauchyIntegral.lean
+
+Modified Mathlib/Analysis/Complex/Liouville.lean
+
+Modified Mathlib/Analysis/Complex/OpenMapping.lean
+
+Modified Mathlib/Analysis/Complex/PhragmenLindelof.lean
+
+Modified Mathlib/Analysis/Complex/RemovableSingularity.lean
+
+Modified Mathlib/Analysis/Complex/Schwarz.lean
+
+Added Mathlib/Analysis/Complex/ValueDistribution/LogDerivLemma.lean
++ theorem CircleIntegrable.log_one_add
++ theorem Real.circleAverage_posLog_le_posLog_circleAverage
+Modified Mathlib/Analysis/Convex/SpecificFunctions/Basic.lean
++ theorem strictConcaveOn_log_one_add
+Modified Mathlib/Analysis/Normed/Algebra/GelfandFormula.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Bessel.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Elliptic/Weierstrass.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Gamma/Beta.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Log/Basic.lean
++ theorem Real.log_one_add_le_self
+Modified Mathlib/MeasureTheory/Integral/CircleAverage.lean
+
+Modified Mathlib/MeasureTheory/Integral/CircleIntegral.lean
++ theorem CircleIntegrable.posLog_comp
+Modified Mathlib/MeasureTheory/Measure/Typeclasses/Finite.lean
++ theorem measure_uIcc_lt_top
++ theorem measure_uIoc_lt_top
+Modified Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean
+
+Modified Mathlib/NumberTheory/LSeries/DirichletContinuation.lean
+
+Modified Mathlib/NumberTheory/LSeries/ZMod.lean
+
+Modified Mathlib/Probability/Moments/ComplexMGF.lean
+
+
+
+
+2026-12-03 16:31:08 f7f07b9
+
+feat(Algebra): characterise the associates of zero (#46691)
+We already had `a ~ᵤ 0 ↔ a = 0`, but not `0 ~ᵤ a ↔ 0 = a`. Rename the existing lemma from `associated_zero_iff_eq_zero` to `associated_zero_iff` and move it to a new `MonoidWithZero` section.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/GCDMonoid/Basic.lean
+
+Modified Mathlib/Algebra/GroupWithZero/Associated.lean
++/- theorem associated_of_dvd_dvd
++ theorem associated_zero_iff
++/- theorem associated_zero_iff_eq_zero
++/- theorem dvd_dvd_iff_associated
++ theorem zero_associated_iff
+Modified Mathlib/RingTheory/DiscreteValuationRing/Basic.lean
+
+Modified Mathlib/RingTheory/UniqueFactorizationDomain/FactorSet.lean
+
+
+
+
+2026-12-03 14:46:04 8b31bd7
+
+feat(Geometry/Manifold/Instances/Quotient): quotients of manifolds by smooth free properly discontinuous group actions are manifolds (#40727)
+This started as an ItaLean2025 project; here is the [Zulip thread](https://leanprover.zulipchat.com/#narrow/channel/541885-ItaLean-2025/topic/Projects.3A.20Quotient.20Manifolds/with/575121158) dedicated to it.
+Co-authored by: Enrique Díaz Blanco <qdiazblanco@gmail.com>
+Co-authored by: Archie Browne <ajb421@ic.ac.uk>
+
+ESTIMATED CHANGES
+Modified Mathlib/Geometry/Manifold/Instances/Quotient.lean
+
+
+
+
+2026-12-03 14:32:00 d05de0a
+
+refactor: remove the coercion from `ContinuousOrderHomClass` (#46824)
+Part of #31365
+
+ESTIMATED CHANGES
+Modified Mathlib/Topology/Order/Hom/Basic.lean
++ def ContinuousOrderHom.ofClass
+- def ContinuousOrderHomClass.toContinuousOrderHom
+Modified Mathlib/Topology/Order/Hom/Esakia.lean
++/- theorem EsakiaHom.coe_id_continuousOrderHom
++ theorem EsakiaHom.toContinuousOrderHom_comp
++ theorem EsakiaHom.toContinuousOrderHom_id
+
+
+
+2026-12-03 13:48:44 f880bf0
+
+chore(GroupTheory/Perm/Support): deprecate the module `Mathlib.GroupTheory.Perm.Support` (#46428)
+Reinstate `Mathlib.GroupTheory.Perm.Support`, which #46277 removes, as a deprecated module importing the files under `Mathlib/GroupTheory/Perm/Support/`.
+Part of the `Equiv.Perm.support` refactor discussed on [Zulip](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/support.20of.20permutations.20on.20Type.20instead.20of.20Fintype/near/640706043).
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Added Mathlib/GroupTheory/Perm/Support.lean
+
+
+
+
+2026-12-03 11:05:20 81f44aa
+
+doc(Data/List/Defs): fix typo in `List.headI` docstring (#46907)
+
+ESTIMATED CHANGES
+Modified Mathlib/Data/List/Defs.lean
+
+
+
+
+2026-12-03 11:05:15 a4a36b7
+
+chore: rename `LinearMap.polar_AbsConvex` to `LinearMap.absConvex_polar` (#46904)
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Normed/Module/Dual.lean
++ theorem LinearMap.absConvex_polar
+- theorem LinearMap.polar_AbsConvex
+
+
+
+2026-12-03 11:05:11 d53d5c7
+
+chore: delete deprecated declarations to May 2026 (#46828)
+`AffineEquiv.toHomeomorphOfFiniteDimensional` is handled separately, since two non-deprecated lemmas use it in their statements. I assume for this PR that those lemmas were deprecated along with the definition.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Algebra/Equiv.lean
+
+Modified Mathlib/Algebra/Algebra/Hom.lean
+
+Modified Mathlib/Algebra/Algebra/Pi.lean
+- theorem Pi.algHom_apply
+- theorem Pi.algHom_comp
+Modified Mathlib/Algebra/Group/Action/End.lean
+
+Modified Mathlib/Algebra/Group/End.lean
+- theorem Equiv.Perm.AddAut.neg_conj_apply
+- theorem Equiv.Perm.inv_trans_self
+- theorem Equiv.Perm.mul_refl
+- theorem Equiv.Perm.mul_symm
+- theorem Equiv.Perm.one_symm
+- theorem Equiv.Perm.one_trans
+- theorem Equiv.Perm.refl_inv
+- theorem Equiv.Perm.refl_mul
+- theorem Equiv.Perm.self_trans_inv
+- theorem Equiv.Perm.symm_mul
+- theorem Equiv.Perm.trans_one
+Modified Mathlib/Algebra/Group/Finsupp.lean
+- theorem AddEquiv.finsuppUnique_symm
+Modified Mathlib/Algebra/Group/Pi/Hom.lean
+
+Modified Mathlib/Algebra/Group/Subgroup/Basic.lean
+
+Modified Mathlib/Algebra/Homology/HomotopyCategory/Acyclic.lean
+
+Modified Mathlib/Algebra/Module/Submodule/LinearMap.lean
+- theorem LinearMap.restrict_coe_apply
+Modified Mathlib/Algebra/MvPolynomial/Basic.lean
+
+Modified Mathlib/Algebra/MvPolynomial/Eval.lean
+
+Modified Mathlib/Algebra/Order/BigOperators/Ring/Finset.lean
+- theorem Finset.sum_sq_le_sum_mul_sum_of_sq_eq_mul
+Modified Mathlib/Algebra/Order/GroupWithZero/Canonical.lean
+
+Modified Mathlib/Algebra/Order/Hom/Ring.lean
+
+Modified Mathlib/Algebra/Order/IsBotOne.lean
+
+Modified Mathlib/Algebra/Order/Monoid/Associated.lean
+
+Modified Mathlib/Algebra/Polynomial/AlgebraMap.lean
+
+Modified Mathlib/Algebra/Polynomial/Basic.lean
+
+Modified Mathlib/Algebra/Ring/Equiv.lean
+
+Modified Mathlib/Algebra/Ring/Pi.lean
+
+Modified Mathlib/Algebra/SkewMonoidAlgebra/Support.lean
+
+Modified Mathlib/Algebra/Torsor/Defs.lean
+
+Modified Mathlib/AlgebraicGeometry/Modules/Tilde.lean
+
+Modified Mathlib/AlgebraicGeometry/Sites/Small.lean
+
+Modified Mathlib/Analysis/Analytic/Composition.lean
+
+Modified Mathlib/Analysis/Calculus/FDeriv/Basic.lean
+
+Modified Mathlib/Analysis/Calculus/FDeriv/Comp.lean
+
+Modified Mathlib/Analysis/Convex/Intrinsic.lean
+
+Modified Mathlib/Analysis/Convex/MetricSpace.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/Adjoint.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/JointEigenspace.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/PiL2.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/Positive.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/Projection/Submodule.lean
+- theorem Submodule.isCompl_orthogonal_of_hasOrthogonalProjection
+Modified Mathlib/Analysis/InnerProductSpace/Symmetric.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/l2Space.lean
+
+Modified Mathlib/Analysis/LocallyConvex/AbsConvex.lean
+
+Modified Mathlib/Analysis/Normed/Group/Basic.lean
+
+Modified Mathlib/Analysis/Normed/Module/FiniteDimension.lean
+- theorem AffineEquiv.coe_toHomeomorphOfFiniteDimensional
+- theorem AffineEquiv.coe_toHomeomorphOfFiniteDimensional_symm
+- def AffineEquiv.toHomeomorphOfFiniteDimensional
+Modified Mathlib/Analysis/Normed/Operator/Mul.lean
+
+Modified Mathlib/Basic/ENNReal/Basic.lean
+- theorem ENNReal.max_eq_zero_iff
+- theorem ENNReal.max_zero_left
+- theorem ENNReal.max_zero_right
+- theorem ENNReal.min_eq_zero_iff
+Modified Mathlib/Basic/NNReal/Defs.lean
+
+Modified Mathlib/CategoryTheory/Groupoid/VertexGroup.lean
+
+Modified Mathlib/CategoryTheory/Limits/HasLimits.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/Products.lean
+
+Modified Mathlib/CategoryTheory/MorphismProperty/Basic.lean
+
+Modified Mathlib/CategoryTheory/Sites/DenseSubsite/InducedTopology.lean
+
+Modified Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.lean
+
+Modified Mathlib/Combinatorics/Colex.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Connectivity/Connected.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Connectivity/EdgeConnectivity.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Copy.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Paths.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Walk/Basic.lean
+- theorem SimpleGraph.Walk.nil_iff_eq_nil
+- theorem SimpleGraph.Walk.nil_iff_length_eq
+Modified Mathlib/Combinatorics/SimpleGraph/Walk/Counting.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Walk/Decomp.lean
+- theorem SimpleGraph.Walk.rotate_eq_nil
+Modified Mathlib/Combinatorics/SimpleGraph/Walk/Maps.lean
+- theorem SimpleGraph.Walk.map_eq_nil_iff
+Modified Mathlib/Combinatorics/SimpleGraph/Walk/Operations.lean
+
+Modified Mathlib/Computability/Encoding.lean
+- def Computability.Encoding.Γ
+- theorem Computability.FinEncoding.card_le_aleph0
+- def Computability.FinEncoding.toEncoding
+- def Computability.FinEncoding.ΓFin
+- def Computability.FinEncoding
+- def Computability.finEncodingList
+- def Computability.finEncodingPair
+Modified Mathlib/Data/DFinsupp/Defs.lean
+
+Modified Mathlib/Data/DFinsupp/Order.lean
+
+Modified Mathlib/Data/ENat/Monoid.lean
+- theorem ENat.add_one_pos
+Modified Mathlib/Data/Fin/SuccPred.lean
+- theorem Fin.le_zero_iff'
+Modified Mathlib/Data/Finset/Defs.lean
+- theorem Finset.le_eq_subset
+- theorem Finset.le_iff_subset
+- theorem Finset.lt_eq_subset
+- theorem Finset.lt_iff_ssubset
+- theorem Finset.subset_of_le
+Modified Mathlib/Data/Finset/Lattice/Fold.lean
+
+Modified Mathlib/Data/Finsupp/Basic.lean
+
+Modified Mathlib/Data/Finsupp/Order.lean
+
+Modified Mathlib/Data/Finsupp/Single.lean
+
+Modified Mathlib/Data/List/Lattice.lean
+
+Modified Mathlib/Data/Nat/BitIndices.lean
+
+Modified Mathlib/Data/PNat/Basic.lean
+- theorem PNat.le_one_iff
+- theorem PNat.one_lt_of_lt
+Modified Mathlib/Data/PNat/Defs.lean
+
+Modified Mathlib/Data/Set/Basic.lean
+- theorem Set.le_eq_subset
+- theorem Set.le_iff_subset
+- theorem Set.lt_eq_ssubset
+- theorem Set.lt_iff_ssubset
+Modified Mathlib/Data/Set/FiniteExhaustion.lean
+
+Modified Mathlib/FieldTheory/Finite/Basic.lean
+
+Modified Mathlib/Geometry/Convex/ConvexSpace/AffineSpace.lean
+
+Modified Mathlib/Geometry/Convex/ConvexSpace/Defs.lean
+
+Modified Mathlib/Geometry/Manifold/MFDeriv/NormedSpace.lean
+
+Modified Mathlib/Geometry/Manifold/VectorBundle/MDifferentiable.lean
+
+Modified Mathlib/GroupTheory/GroupAction/Basic.lean
+
+Modified Mathlib/GroupTheory/Index.lean
+- theorem Subgroup.inf_eq_bot_of_coprime
+Modified Mathlib/GroupTheory/Nilpotent/LowerCentralSeries.lean
+- theorem Subgroup.lowerCentralSeries.map
+- theorem Subgroup.lowerCentralSeries_map_subtype_le
+Modified Mathlib/GroupTheory/PGroup.lean
+- theorem IsPGroup.commutative_of_card_eq_prime_sq
+Modified Mathlib/GroupTheory/SpecificGroups/Cyclic.lean
+- theorem commutative_of_cyclic_center_quotient
+Modified Mathlib/GroupTheory/Submonoid/Inverses.lean
+
+Modified Mathlib/LinearAlgebra/Alternating/Basic.lean
+
+Modified Mathlib/LinearAlgebra/Basis/Exact.lean
+
+Modified Mathlib/LinearAlgebra/Finsupp/Pi.lean
+- theorem Finsupp.LinearEquiv.finsuppUnique_apply
+- theorem Finsupp.LinearEquiv.finsuppUnique_symm_apply
+Modified Mathlib/LinearAlgebra/Projection.lean
+
+Modified Mathlib/LinearAlgebra/QuadraticForm/Basic.lean
+
+Modified Mathlib/Logic/Equiv/PartialEquiv.lean
+
+Modified Mathlib/Logic/Equiv/Set.lean
+
+Modified Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.lean
+- theorem MeasureTheory.ae_bdd_condExp_of_ae_bdd
+Modified Mathlib/MeasureTheory/Measure/Hausdorff.lean
+
+Modified Mathlib/NumberTheory/ArithmeticFunction/Carmichael.lean
+
+Modified Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean
+
+Modified Mathlib/NumberTheory/ModularForms/LevelOne/DimensionFormula.lean
+- def CuspForm.divDiscriminant
+- theorem CuspForm.divDiscriminant_apply
+Modified Mathlib/NumberTheory/ModularForms/QExpansion.lean
+
+Modified Mathlib/NumberTheory/NumberField/InfinitePlace/Basic.lean
+
+Modified Mathlib/Order/ConditionallyCompleteLattice/Indexed.lean
+
+Modified Mathlib/Order/ConditionallyCompleteLattice/WithTop.lean
+
+Modified Mathlib/Order/Filter/Germ/Basic.lean
+
+Modified Mathlib/Order/Fin/Basic.lean
+
+Modified Mathlib/Order/RelClasses.lean
+
+Modified Mathlib/Order/SuccPred/ENat.lean
+- theorem ENat.le_one_iff_eq_zero_or_eq_one
+- theorem ENat.lt_one_iff_eq_zero
+- theorem ENat.succ_def
+Modified Mathlib/Order/SuccPred/LinearLocallyFinite.lean
+
+Modified Mathlib/Probability/ProbabilityMassFunction/Constructions.lean
+- def PMF.bernoulli
+- theorem PMF.bernoulli_apply
+- theorem PMF.mem_support_bernoulli_iff
+- theorem PMF.support_bernoulli
+Modified Mathlib/RingTheory/Bialgebra/Hom.lean
+
+Modified Mathlib/RingTheory/Coalgebra/Basic.lean
+
+Modified Mathlib/RingTheory/DedekindDomain/Basic.lean
+
+Modified Mathlib/RingTheory/Finiteness/Cofinite.lean
+
+Modified Mathlib/RingTheory/Flat/EquationalCriterion.lean
+
+Modified Mathlib/RingTheory/GradedAlgebra/AlgHom.lean
+
+Modified Mathlib/RingTheory/GradedAlgebra/RingHom.lean
+
+Modified Mathlib/RingTheory/Ideal/GoingUp.lean
+
+Modified Mathlib/RingTheory/Ideal/MinimalPrime/Basic.lean
+- theorem Ideal.minimalPrimes_isPrime
+Modified Mathlib/RingTheory/IsGaloisGroup/Basic.lean
+
+Modified Mathlib/RingTheory/LocalRing/MaximalIdeal/Square.lean
+- theorem IsLocalRing.maximalIdeal_sq_lt
+Modified Mathlib/RingTheory/LocalRing/ResidueField/Fiber.lean
+
+Modified Mathlib/RingTheory/PowerSeries/Basic.lean
+
+Modified Mathlib/RingTheory/PowerSeries/GaussNorm.lean
+
+Modified Mathlib/RingTheory/RingInvo.lean
+
+Modified Mathlib/RingTheory/Smooth/Basic.lean
+
+Modified Mathlib/RingTheory/Smooth/StandardSmoothCotangent.lean
+
+Modified Mathlib/RingTheory/TensorProduct/Maps.lean
+
+Modified Mathlib/SetTheory/Cardinal/Aleph.lean
+- theorem Cardinal.preBeth_succ
+- theorem Ordinal.not_bddAbove_isInitial
+Modified Mathlib/SetTheory/Cardinal/Cofinality/Basic.lean
+
+Modified Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean
+- theorem Ordinal.cof_succ
+Modified Mathlib/SetTheory/Cardinal/ENat.lean
+- theorem Cardinal.toENat_lt_one
+Modified Mathlib/SetTheory/Ordinal/Arithmetic.lean
+- theorem Ordinal.limitRecOn_succ
+- theorem Ordinal.one_add_natCast
+- theorem Ordinal.one_add_ofNat
+- theorem Ordinal.pred_succ
+Modified Mathlib/SetTheory/Ordinal/Basic.lean
+- theorem Ordinal.max_zero_left
+- theorem Ordinal.max_zero_right
+- theorem Ordinal.natCast_succ
+Modified Mathlib/SetTheory/Ordinal/FixedPoint.lean
+- theorem Ordinal.deriv_eq_id_of_nfp_eq_id
+- theorem Ordinal.deriv_zero
+- theorem Ordinal.deriv_zero_left
+- theorem Ordinal.nfp_zero
+- theorem Ordinal.nfp_zero_left
+Modified Mathlib/SetTheory/Ordinal/Topology.lean
+- theorem Ordinal.IsAcc.forall_lt
+- theorem Ordinal.IsAcc.inter_Ioo_nonempty
+- theorem Ordinal.IsAcc.isSuccLimit
+- theorem Ordinal.IsAcc.mono
+- theorem Ordinal.IsAcc.pos
+- def Ordinal.IsAcc
+- theorem Ordinal.IsClosedBelow.iInter
+- theorem Ordinal.IsClosedBelow.sInter
+- def Ordinal.IsClosedBelow
+- theorem Ordinal.enumOrd_isNormal_iff_isClosed
+- theorem Ordinal.isAcc_iff
+- theorem Ordinal.isClosedBelow_iff
+Modified Mathlib/SetTheory/ZFC/VonNeumann.lean
+- theorem ZFSet.vonNeumann_succ
+Modified Mathlib/Tactic/CategoryTheory/BicategoryCoherence.lean
+
+Modified Mathlib/Tactic/CategoryTheory/Coherence.lean
+
+Modified Mathlib/Tactic/Choose.lean
+
+Modified Mathlib/Tactic/ComputeDegree.lean
+
+Modified Mathlib/Tactic/Linarith/NNRealPreprocessor.lean
+
+Modified Mathlib/Tactic/Linarith/Preprocessing.lean
+
+Modified Mathlib/Tactic/Ring/Compare.lean
+
+Modified Mathlib/Topology/Algebra/InfiniteSum/Basic.lean
+
+Modified Mathlib/Topology/Algebra/Module/Complement.lean
+
+Modified Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean
+
+Modified Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Restrict.lean
+- theorem Submodule.ker_subtypeL
+- theorem Submodule.range_subtypeL
+Modified Mathlib/Topology/Algebra/Module/FiniteDimension.lean
+
+Modified Mathlib/Topology/Compactness/CountablyCompact.lean
+
+Modified Mathlib/Topology/DiscreteSubset.lean
+- theorem discreteTopology_biUnion_finset
+- theorem discreteTopology_iUnion_finite
+- theorem discreteTopology_union
+Modified Mathlib/Topology/GDelta/Basic.lean
+
+Modified Mathlib/Topology/MetricSpace/HausdorffDimension.lean
+
+Modified Mathlib/Topology/OpenPartialHomeomorph/Defs.lean
+
+Modified Mathlib/Topology/Sheaves/Stalks.lean
+
+Modified Mathlib/Topology/UniformSpace/Basic.lean
+
+
+
+
+2026-12-03 10:52:22 5369464
+
+chore(Analysis/Calculus): generalize derivatives of linear maps to TVS (#46853)
+We generalize the file `Deriv.Linear` to use topological vector spaces and half of the file `Deriv.Basic` (the second half will be a second PR).
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Calculus/Deriv/Basic.lean
+
+Modified Mathlib/Analysis/Calculus/Deriv/Linear.lean
+
+
+
+
+2026-12-03 10:08:47 8b238bd
+
+feat(Filter/Basic): add `gcongr` to `filter_mono` lemmas (#46769)
+
+ESTIMATED CHANGES
+Modified Mathlib/Order/Filter/Basic.lean
++ theorem Filter.EventuallyLE.filter_mono
+Modified MathlibTest/Tactic/GConvert.lean
+
+
+
+
+2026-12-03 09:56:16 0c9743b
+
+chore(Analysis/Distribution/Sobolev): simplify some proofs (#46149)
+Some of the proofs had some issues with `simp [← Lp.toTemperedDistributionCLM_apply, hf, hg]` not working previously.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Distribution/Sobolev.lean
+
+
+
+
+2026-12-03 09:49:19 69ad42b
+
+refactor: remove the coercion from `PseudoEpimorphismClass` and `EsakiaHomClass` (#46826)
+Part of #31365
+
+ESTIMATED CHANGES
+Modified Mathlib/Topology/Order/Hom/Esakia.lean
++ def EsakiaHom.ofClass
++ theorem EsakiaHom.toPseudoEpimorphism_comp
++ theorem EsakiaHom.toPseudoEpimorphism_id
++ def PseudoEpimorphism.ofClass
+
+
+
 2026-12-03 02:26:48 065b579
 
 chore(deps): bump the actions-version-updates group across 1 directory with 8 updates (#46827)
