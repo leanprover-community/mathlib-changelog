@@ -1,3 +1,722 @@
+2026-12-04 23:47:52 07be4be
+
+feat(Tactic/Linter): lint against `include_str` (#46925)
+This PR adds the option `linter.style.includeStr` to the deprecated syntax linter. The linter flags each use of the `include_str` term. Mathlib's standard linter set enables it.
+The Mathlib cache and Lake track only the Lean sources of a module. After a change to a file that a module reads with `include_str`, `lake exe cache get` gives the old build outputs of the module, and `lake build` does not rebuild it. Since #46924, Mathlib has no `include_str`.
+🤖
+
+ESTIMATED CHANGES
+Modified Mathlib/Init.lean
+
+Modified Mathlib/Tactic/Linter/DeprecatedSyntaxLinter.lean
+
+Modified MathlibTest/Linter/DeprecatedSyntax.lean
+
+
+
+
+2026-12-04 22:47:04 2d48053
+
+doc(Data/Finset/Image): remove outdated docustring for `Finset.fin` (#46957)
+
+ESTIMATED CHANGES
+Modified Mathlib/Data/Finset/Image.lean
+
+
+
+
+2026-12-04 21:10:13 abef811
+
+feat(NumberTheory/LegendreSymbol): count solutions of `y^2 = f(x)` via the quadratic character (#46629)
+Proves a useful lemma for demonstrating the correctness of fast algorithms that count points on curves.
+
+ESTIMATED CHANGES
+Modified Mathlib/NumberTheory/LegendreSymbol/QuadraticChar/Basic.lean
++ theorem quadraticChar_card_sqrts_comp
+
+
+
+2026-12-04 19:32:57 e364a07
+
+feat(Algebra/Star): partial isometries on star rings (#46945)
+A star partial isometry `x` is when `x * star x * x = x`, or equivalently when `star x * x` is a star projection.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/Algebra/Star/Module.lean
+- theorem IsIdempotentElem.star_iff
++ theorem isIdempotentElem_star_iff
+Added Mathlib/Algebra/Star/PartialIsometry.lean
++ theorem IsStarPartialIsometry.isStarProjection_mul_star_self
++ theorem IsStarPartialIsometry.isStarProjection_star_mul_self
++ theorem IsStarPartialIsometry.mul_eq_zero_iff
++ theorem IsStarPartialIsometry.mul_star_mul_self
++ theorem IsStarPartialIsometry.of_mem_unitary
++ theorem IsStarPartialIsometry.of_mul_star_self_eq_one
++ theorem IsStarPartialIsometry.of_star_mul_self_eq_one
++ theorem IsStarPartialIsometry.star_mul_mul_star_self
++ def IsStarPartialIsometry
++ theorem isIdempotentElem_star_mul_self_iff_isIdempotentElem_mul_star_self
++ theorem isStarPartialIsometry_iff
++ theorem isStarPartialIsometry_iff_isStarProjection_mul_star_self
++ theorem isStarPartialIsometry_iff_isStarProjection_star_mul_self
++ theorem isStarPartialIsometry_neg_iff
++ theorem isStarPartialIsometry_star_iff
++ theorem isStarPartialIsometry_tfae
++ theorem isStarProjection_star_mul_self_iff_isStarProjection_mul_star_self
++ theorem mem_unitary_iff_isStarPartialIsometry_and_isUnit
+Modified Mathlib/Algebra/Star/StarProjection.lean
++ theorem isStarProjection_star_iff
+Modified Mathlib/Algebra/Star/Unitary.lean
++ theorem isUnit_of_mem_unitary
+Modified Mathlib/Analysis/CStarAlgebra/Basic.lean
++ theorem IsStarPartialIsometry.eq_zero_or_norm_eq_one
++ theorem IsStarPartialIsometry.norm_eq_one_iff
++ theorem IsStarPartialIsometry.norm_le
++ theorem IsStarProjection.eq_zero_or_norm_eq_one
++ theorem IsStarProjection.norm_eq_one_iff
++/- theorem IsStarProjection.norm_le
+Modified Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Projection.lean
+- theorem isIdempotentElem_star_mul_self_iff_isIdempotentElem_self_mul_star
+Modified Mathlib/Analysis/CStarAlgebra/Extreme.lean
++ theorem isStarPartialIsometry_of_mem_extremePoints_unitClosedBall
+- theorem isStarProjection_self_mul_star_of_mem_extremePoints_unitClosedBall
+- theorem isStarProjection_star_mul_self_of_mem_extremePoints_unitClosedBall
+- theorem star_self_conjugate_eq_self_of_mem_extremePoints_unitClosedBall
+
+
+
+2026-12-04 19:24:50 f118207
+
+doc(riemannZeta): update stale reference to now-merged PR (#46939)
+
+ESTIMATED CHANGES
+Modified Mathlib/NumberTheory/LSeries/RiemannZeta.lean
+
+
+
+
+2026-12-04 19:16:39 682fe9a
+
+feat(Probability/HasLaw): density functions from laws (#46885)
+Add `HasLaw.hasPDF` and `HasLaw.pdf_eq` for a random variable whose law is presented as `μ.withDensity f`. The first gives `HasPDF`; the second identifies the PDF almost everywhere when the reference measure is sigma-finite. Both work over arbitrary measurable codomains.
+
+ESTIMATED CHANGES
+Modified Mathlib/Probability/HasLaw.lean
++ theorem ProbabilityTheory.HasLaw.hasPDF
++ theorem ProbabilityTheory.HasLaw.pdf_eq
+
+
+
+2026-12-04 18:30:08 966b7a4
+
+feat(Geometry/Convex): add polytopes (#42647)
+This PR adds the predicate `IsPolytope` for a subset of a `ConvexSpace`.
+This is the first PR in a series of PRs implementing polytope theory.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Added Mathlib/Geometry/Convex/Polytope/Basic.lean
++ theorem Convexity.IsPolytope.convexHull_iUnion_of_finite
++ theorem Convexity.IsPolytope.convexHull_of_finite
++ theorem Convexity.IsPolytope.convexHull_sUnion_of_finite
++ theorem Convexity.IsPolytope.convexHull_union
++ theorem Convexity.IsPolytope.exists_finite_convexHull
++ theorem Convexity.IsPolytope.exists_finset_convexHull
++ theorem Convexity.IsPolytope.isConvexSet
++ theorem Convexity.IsPolytope.of_subsingleton
++ def Convexity.IsPolytope
+Modified docs/references.bib
+
+
+
+
+2026-12-04 17:47:19 c979fc6
+
+chore(Algebra/Ring/CompTypeclasses): fix a typo and reformat slightly (#44740)
+Change `σ₂₃` to `σ` in the header, this one is clearly a typo.
+Do some minor reformatting for the rest of the file, which I think make it nicer.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Ring/CompTypeclasses.lean
+
+
+
+
+2026-12-04 16:51:45 530703d
+
+chore(Data/Finsupp): rename `single_eq_pi_single` to `coe_single` (#46684)
+This better fits the naming convention.
+Assisted-by: Claude Opus 5.5
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/BigOperators/Finsupp/Basic.lean
+
+Modified Mathlib/Algebra/Group/Finsupp.lean
+
+Modified Mathlib/Data/Finsupp/Multiset.lean
+
+Modified Mathlib/Data/Finsupp/Single.lean
++ theorem Finsupp.coe_single
+- theorem Finsupp.single_eq_pi_single
+Modified Mathlib/LinearAlgebra/Basis/Defs.lean
+
+Modified Mathlib/LinearAlgebra/Contraction.lean
+
+Modified Mathlib/LinearAlgebra/Finsupp/Pi.lean
+
+Modified Mathlib/LinearAlgebra/FreeModule/Int.lean
+
+Modified Mathlib/LinearAlgebra/FreeModule/Norm.lean
+
+Modified Mathlib/LinearAlgebra/Matrix/ToLin.lean
+
+Modified Mathlib/RingTheory/Coalgebra/Basic.lean
+
+Modified Mathlib/RingTheory/IsAdjoinRoot.lean
+
+Modified Mathlib/RingTheory/Smooth/StandardSmoothCotangent.lean
+
+Modified Mathlib/Topology/Algebra/Module/ModuleTopology.lean
+
+
+
+
+2026-12-04 16:25:36 74a19eb
+
+refactor(Probability/Process/HittingTime): (re)define hitting times on deterministic paths (#45813)
+Redefine hitting times initially on deterministic paths. The motivation for this PR can be found here: https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Propose.20refactor.20of.20hitting.20times.20.28and.20stochastic.20processes.29/with/638516122
+AI-assistance disclosure: I started with a hand written new version of hitting time. I then asked an LLM to refactor mathlib to use it, but after trying this I decided it was better to start by more closely mirroring the current definitions and API of hitting times in Mathlib, only making some changes that I thought were significant improvements. This was done initially by an LLM but I reviewed the proofs and API and did some further refactoring by hand.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Added Mathlib/Dynamics/HittingTime.lean
++ theorem Function.hittingAfter_bot
++ theorem Function.hittingAfter_bot_le_iff
++ theorem Function.hittingAfter_comp
++ theorem Function.hittingAfter_def
++ theorem Function.hittingAfter_empty
++ theorem Function.hittingAfter_eq_sInf_of_exists
++ theorem Function.hittingAfter_eq_sInf_of_mem
++ theorem Function.hittingAfter_eq_start
++ theorem Function.hittingAfter_eq_top_iff
++ theorem Function.hittingAfter_le_iff
++ theorem Function.hittingAfter_le_of_mem
++ theorem Function.hittingAfter_lt_iff
++ theorem Function.hittingAfter_mem
++ theorem Function.hittingAfter_mem_of_ne_top
++ theorem Function.hittingAfter_set_antitone
++ theorem Function.hittingAfter_start_monotone
++ theorem Function.hittingAfter_univ
++ theorem Function.hittingBtwn_bot_le_iff
++ theorem Function.hittingBtwn_bot_top
++ theorem Function.hittingBtwn_comp
++ theorem Function.hittingBtwn_def
++ theorem Function.hittingBtwn_empty
++ theorem Function.hittingBtwn_end_monotone
++ theorem Function.hittingBtwn_eq_end_iff
++ theorem Function.hittingBtwn_eq_hittingBtwn_of_exists
++ theorem Function.hittingBtwn_eq_sInf_of_exists
++ theorem Function.hittingBtwn_eq_sInf_of_mem
++ theorem Function.hittingBtwn_eq_start
++ theorem Function.hittingBtwn_le
++ theorem Function.hittingBtwn_le_iff_of_exists
++ theorem Function.hittingBtwn_le_iff_of_lt
++ theorem Function.hittingBtwn_le_of_mem'
++ theorem Function.hittingBtwn_le_of_mem
++ theorem Function.hittingBtwn_lt_iff
++ theorem Function.hittingBtwn_mem
++ theorem Function.hittingBtwn_mem_Icc
++ theorem Function.hittingBtwn_mem_of_hittingBtwn_lt
++ theorem Function.hittingBtwn_of_le
++ theorem Function.hittingBtwn_of_lt
++ theorem Function.hittingBtwn_set_antitone
++ theorem Function.hittingBtwn_start_monotone
++ theorem Function.hittingBtwn_univ
++ theorem Function.le_hittingAfter
++ theorem Function.le_hittingAfter_iff
++ theorem Function.le_hittingBtwn
++ theorem Function.le_hittingBtwn_iff
++ theorem Function.notMem_of_lt_hittingAfter
++ theorem Function.notMem_of_lt_hittingBtwn
++ theorem Function.start_le_hittingAfter
++ theorem Function.start_le_hittingBtwn
++ theorem Function.start_le_hittingBtwn_of_exists
+Modified Mathlib/Order/ConditionallyCompleteLattice/Basic.lean
++ theorem WithTop.le_coe_csInf
+Modified Mathlib/Probability/Martingale/BorelCantelli.lean
+
+Modified Mathlib/Probability/Martingale/OptionalStopping.lean
+
+Modified Mathlib/Probability/Martingale/Upcrossing.lean
++/- theorem MeasureTheory.lowerCrossingTime_zero
+Modified Mathlib/Probability/Process/HittingTime.lean
++/- theorem MeasureTheory.hittingAfter_anti
++/- theorem MeasureTheory.hittingAfter_empty
++/- theorem MeasureTheory.hittingAfter_eq_top_iff
++/- theorem MeasureTheory.hittingAfter_mono
++/- theorem MeasureTheory.hittingBtwn_anti
++/- theorem MeasureTheory.hittingBtwn_empty
++/- theorem MeasureTheory.hittingBtwn_eq_sInf
++/- theorem MeasureTheory.hittingBtwn_le
++/- theorem MeasureTheory.hittingBtwn_of_le
++/- theorem MeasureTheory.hittingBtwn_of_lt
++/- theorem MeasureTheory.le_hittingAfter
++/- theorem MeasureTheory.le_hittingBtwn
+Modified docs/overview.yaml
+
+
+
+
+2026-12-04 15:56:34 f7c961f
+
+feat(LinearAlgebra/Prod): add theorem `coprod_prod` (#46578)
+This PR adds a short theorem relating `LinearMap.coprod` and `LinearMap.prod`.
+This was motivated by #46390, in which when writing the statement of `Matrix.toLin_fromBlocks` I had the choice between `coprod (prod _ _) (prod _ _)` and `prod (coprod _ _) (coprod _ _)`. `Matrix.toLin_fromBlocks` uses the first option, but this choice was fairly arbitrary and I figured a theorem equating the two should be added.
+I would be interested in hearing if anyone has strong feelings on which of these two is "more canonical" and if we should add a `simp` attribute (flipping the equality in the new theorem and changing `Matrix.toLin_fromBlocks` if necessary) (I'm more interested in the reasoning than the decision if this is the case).
+
+ESTIMATED CHANGES
+Modified Mathlib/LinearAlgebra/Prod.lean
++ theorem LinearMap.coprod_prod_prod
+
+
+
+2026-12-04 15:56:28 504b137
+
+feat(Cache): accept downstream modules as `cache get` arguments for partial fetching (#45905)
+This PR lets `lake exe cache get MyProject.Basic` work in a downstream project. It builds on #35415 by Jon Eugster. Without arguments, `cache get` gets the cache for `Mathlib`.
+Changes to the lookup:
+- Selection: for a module outside the Mathlib cache, `get` selects the cache modules that it imports, also through other downstream modules, and that `Mathlib` also imports. CI uploads the cache only for the closure of `Mathlib`, and Lake builds the other modules.
+- Import graph: `getHash` records the imports of each visited module, so the walk continues through downstream modules. From a downstream module, it follows all imports outside Lean core. An unknown import gets a warning, and `cache` skips the cache modules that import it.
+- Source files: a module resolves to the first package in the search path that has its `.lean` file. Dependencies come first in the search path, and Mathlib has a directory `DownstreamTest/`. The file check resolves `DownstreamTest.Partial` to the downstream package.
+A downstream project runs `MATHLIB_NO_CACHE_ON_UPDATE=1 lake update` for a partial `get`, because Mathlib's `post_update` hook gets the whole cache.
+`Cache/test/downstream.sh partial` runs on Linux and Windows. It checks that `cache get DownstreamTest.Partial` downloads only the files of `cache get- Mathlib.Data.Nat.Basic`, and that `lake build` then builds only the two downstream modules. The main CI runs the existing downstream check through the same script.
+🤖
+
+ESTIMATED CHANGES
+Modified .github/workflows/build_template.yml
+
+Modified .github/workflows/cache_test.yml
+
+Modified Cache/Hashing.lean
++ def Cache.Hashing.HashMemo.closure
+- def Cache.Hashing.getFileImports
+Modified Cache/IO.lean
++ def Cache.IO.isInLeanCore
+Modified Cache/Lean.lean
++ def Lean.SearchPath.findLeanSource
++ def Lean.SearchPath.findLeanSource?
++/- def Lean.SearchPath.findWithExtBase
+Modified Cache/Main.lean
+
+Modified Cache/Test.lean
++ def Cache.Test.test_filterByRootModules_downstream
++ def Cache.Test.test_leanModulesFromSpec_shadowedRoot
+Added Cache/test/downstream.sh
+
+Added DownstreamTest/DownstreamTest/Helper.lean
+
+Added DownstreamTest/DownstreamTest/Partial.lean
+
+Modified DownstreamTest/README.md
+
+
+
+
+2026-12-04 15:56:24 ae4327d
+
+chore: deprecate `NumberTheory.Basic` (#45775)
+…by reproving `dvd_sub_pow_of_dvd_sub` (using Codex, with the result hand-golfed) in `Algebra.Ring.GeomSum`.
+We also move back `dvd_geom_sum₂_iff_of_dvd_sub` (also using Codex), its primed version and `dvd_geom_sum₂_self`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Ring/GeomSum.lean
++ theorem dvd_geom_sum₂_iff_of_dvd_sub'
++ theorem dvd_geom_sum₂_iff_of_dvd_sub
++ theorem dvd_geom_sum₂_self
++ theorem dvd_sub_pow_of_dvd_sub
+Modified Mathlib/NumberTheory/Basic.lean
+- theorem dvd_sub_pow_of_dvd_sub
+Modified Mathlib/NumberTheory/Multiplicity.lean
+- theorem dvd_geom_sum₂_iff_of_dvd_sub'
+- theorem dvd_geom_sum₂_iff_of_dvd_sub
+- theorem dvd_geom_sum₂_self
+Modified Mathlib/RingTheory/WittVector/Frobenius.lean
+
+Modified Mathlib/RingTheory/WittVector/StructurePolynomial.lean
+
+
+
+
+2026-12-04 15:22:20 e465da2
+
+feat: polars are closed (#46905)
+This addresses some defeq abuse, as well as a misnamed lemma, relating to closedness of `B.polar s`. Currently, in Mathlib, the statement is:
+```lean
+theorem polar_isClosed (s : Set E) : IsClosed (X := WeakBilin B.flip) (B.polar s)
+```
+This abuses defeq since `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜` so `B.polar : Set F`, but we consider this set inside the topological space `WeakBilin B.flip`, which is a type synonym for `F`. This makes the lemma virtually unusable.
+We instead replace this with a version which presupposes `F` has an existing topology, and that `B` makes this into a compatible dual system.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/LocallyConvex/Polar.lean
++ theorem LinearMap.isClosed_polar
++ theorem LinearMap.isClosed_polar_of_continuous
++/- theorem LinearMap.polar_isClosed
+
+
+
+2026-12-04 15:22:15 caa61fb
+
+feat(QuadraticForm/IsometryEquiv): generalize isometryEquivWeightedSumSquares (#46852)
+
+ESTIMATED CHANGES
+Modified Mathlib/LinearAlgebra/QuadraticForm/IsometryEquiv.lean
+
+
+
+
+2026-12-04 15:22:09 197493e
+
+feat(NumberTheory/NumberField/Units/Basic): roots of unity of a number field with a real place (#46633)
+We prove that the only roots of unity of a number field with a real place are `1` and `-1`. This generalises the existing results for number fields of odd degree.
+The mathematics and design are mine. Claude Code was used as a coding assistant and for the housekeeping around this PR. 🤖
+
+ESTIMATED CHANGES
+Modified Mathlib/GroupTheory/Torsion.lean
++ theorem CommGroup.isOfFinOrder_coe_torsion
++ theorem CommMonoid.isOfFinOrder_coe_torsion
+Modified Mathlib/NumberTheory/NumberField/Units/Basic.lean
++ theorem NumberField.Units.torsionOrder_eq_two_of_nrRealPlaces_pos
++ theorem NumberField.Units.torsion_eq_one_or_neg_one_of_nrRealPlaces_pos
++ theorem NumberField.Units.torsion_eq_zpowers_neg_one_of_nrRealPlaces_pos
+
+
+
+2026-12-04 15:22:02 36cbd3b
+
+refactor: remove the coercion from `OrderHomClass` (#46610)
+Part of #31365
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Order/Hom/Monoid.lean
++/- theorem OrderMonoidHom.coe_orderHom
++ theorem OrderMonoidHom.coe_toOrderHom
++ theorem OrderMonoidHom.toOrderHom_comp
+- theorem OrderMonoidHom.toOrderHom_eq_coe
++ theorem OrderMonoidHom.toOrderHom_eq_ofClass
++/- theorem OrderMonoidIso.coe_orderIso
++ theorem OrderMonoidIso.coe_toOrderIso
+Modified Mathlib/Algebra/Order/Hom/Ring.lean
+
+Modified Mathlib/Algebra/Order/Module/PositiveLinearMap.lean
+
+Modified Mathlib/Algebra/Order/Monoid/Lex.lean
+
+Modified Mathlib/LinearAlgebra/Dimension/Basic.lean
+
+Modified Mathlib/LinearAlgebra/Matrix/Rank.lean
+
+Modified Mathlib/Order/Category/FinBoolAlg.lean
+
+Modified Mathlib/Order/Category/FinPartOrd.lean
+
+Modified Mathlib/Order/Category/Lat.lean
+
+Modified Mathlib/Order/Category/LinOrd.lean
+
+Modified Mathlib/Order/Category/NonemptyFinLinOrd.lean
+
+Modified Mathlib/Order/Category/PartOrd.lean
+
+Modified Mathlib/Order/Category/PartOrdEmb.lean
+
+Modified Mathlib/Order/Category/Preord.lean
+
+Modified Mathlib/Order/Closure.lean
+
+Modified Mathlib/Order/Hom/Basic.lean
+- theorem OrderHomClass.coe_coe
++ theorem OrderIso.coe_toOrderHom
++ def OrderIso.toOrderHom
+Modified Mathlib/Order/Hom/Bounded.lean
++ theorem BoundedOrderHom.toOrderHom_comp
+Modified Mathlib/Order/Hom/BoundedLattice.lean
++/- def BoundedLatticeHom.toBoundedOrderHom
+Modified Mathlib/Order/Hom/Lattice.lean
++ theorem LatticeHom.coe_toOrderHom
++ def LatticeHom.toOrderHom
+Modified Mathlib/Order/OmegaCompletePartialOrder.lean
++/- theorem OmegaCompletePartialOrder.ContinuousHom.coe_apply
++/- theorem OmegaCompletePartialOrder.ContinuousHom.continuous
+- theorem OmegaCompletePartialOrder.ContinuousHom.toOrderHom_eq_coe
++ theorem OmegaCompletePartialOrder.ContinuousHom.toOrderHom_eq_ofClass
+Modified Mathlib/Topology/Order/Hom/Esakia.lean
++/- theorem PseudoEpimorphism.coe_id_orderHom
++ theorem PseudoEpimorphism.toOrderHom_comp
++ theorem PseudoEpimorphism.toOrderHom_id
+Modified Mathlib/Topology/Order/LowerUpperTopology.lean
+
+
+
+
+2026-12-04 15:01:53 9194044
+
+chore(ci): remove workflow_dispatch from the docker workflow (#46948)
+This PR removes the `workflow_dispatch` trigger from the `docker` workflow. The workflow runs only on its daily schedule, which always uses `master`.
+
+ESTIMATED CHANGES
+Modified .github/workflows/docker_build.yml
+
+
+
+
+2026-12-04 15:01:49 89de23e
+
+doc(Topology): fix documentation typo in Induced.lean (#46942)
+
+ESTIMATED CHANGES
+Modified Mathlib/Topology/Defs/Induced.lean
+
+
+
+
+2026-12-04 15:01:44 2aac564
+
+feat: `a⁺ = 2⁻¹ • (CFC.abs a + a)` on selfadjoint elements and the latter is continuous everywhere. (#46670)
+This is useful for working with C⋆-algebras with finite spectrum (to be defined in a forthcoming PR). The map `a ↦ a⁺` (for C⋆-algebras, this is defined in terms of `CFC.posPart`) is only continuous on selfadjoint elements because it is defined in terms of the real continuous functional calculus. However, `2⁻¹ • (CFC.abs a + a)` coincides with `a⁺` on selfadjoint elements, and this function is continuous everywhere.
+Upstreamed from [LeanOA](https://github.com/j-loreaux/LeanOA)
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Abs.lean
++ theorem CFC.continuous_halfAbsAddSelf
++ theorem CFC.halfAbsAddSelf_add_halfAbsAddSelf_neg
++ theorem CFC.halfAbsAddSelf_def
++ theorem CFC.halfAbsAddSelf_eq_posPart
++ theorem CFC.halfAbsAddSelf_neg_eq_negPart
++ theorem CFC.halfAbsAddSelf_sub_halfAbsAddSelf_neg
++ theorem CFC.halfAbsAddSelf_zero
+Modified Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/PosPart/Isometric.lean
++ theorem continuousOn_negPart
++ theorem continuousOn_posPart
+
+
+
+2026-12-04 14:53:53 171c87b
+
+chore(NumberTheory/FactorisationProperties): golf `Nat.Prime.deficient_pow` (#46652)
+The proof repeated the calculation that proves `Nat.geomSum_lt`, with a separate case for exponent zero. Use that lemma instead; it holds for every exponent.
+`Nat.geomSum_lt` lives in `Mathlib.Algebra.Order.Ring.GeomSum`, which replaces the import of `Mathlib.Algebra.Ring.GeomSum`.
+
+ESTIMATED CHANGES
+Modified Mathlib/NumberTheory/FactorisationProperties.lean
+
+
+
+
+2026-12-04 14:23:19 3d4a3b4
+
+chore(Tactic/Widget): define Penrose programs as string literals (#46924)
+The commutative diagram widget and the string diagram widget read Penrose programs from `widget/src/penrose` with `include_str`. The Mathlib cache and Lake track only the Lean sources of a module. After a change to one of these files, `lake exe cache get` gives the old build outputs of the widget modules, and `lake build` does not rebuild them.
+This PR defines the Penrose programs as string literals in the new directory `Mathlib/Tactic/Widget/Penrose`, with a README that gives the reason. We also move the example programs in `others.sub` to a code block in `examples.md` in that directory.
+🤖
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/Tactic.lean
+
+Modified Mathlib/Tactic/Widget/CommDiag.lean
++/- def Mathlib.Tactic.Widget.subSquare
++/- def Mathlib.Tactic.Widget.subTriangle
+Renamed widget/src/penrose/commutative.sty to Mathlib/Tactic/Widget/Penrose/Commutative.lean
++ def Mathlib.Tactic.Widget.Penrose.commutativeDsl
++ def Mathlib.Tactic.Widget.Penrose.commutativeSty
++ def Mathlib.Tactic.Widget.Penrose.squareSub
++ def Mathlib.Tactic.Widget.Penrose.triangleSub
+Renamed widget/src/penrose/monoidal.sty to Mathlib/Tactic/Widget/Penrose/Monoidal.lean
++ def Mathlib.Tactic.Widget.Penrose.monoidalDsl
++ def Mathlib.Tactic.Widget.Penrose.monoidalSty
+Added Mathlib/Tactic/Widget/Penrose/README.md
+
+Renamed widget/src/penrose/others.sub to Mathlib/Tactic/Widget/Penrose/examples.md
+
+Modified Mathlib/Tactic/Widget/StringDiagram.lean
++/- def Mathlib.Tactic.Widget.StringDiagram.dsl
++/- def Mathlib.Tactic.Widget.StringDiagram.sty
+Modified bors.toml
+
+Deleted widget/src/penrose/README.md
+
+Deleted widget/src/penrose/commutative.dsl
+
+Deleted widget/src/penrose/monoidal.dsl
+
+Deleted widget/src/penrose/square.sub
+
+Deleted widget/src/penrose/triangle.sub
+
+
+
+
+2026-12-04 12:07:01 d90ff83
+
+feat(Tactic): remove `swap_var` (#46888)
+`swap_var` has seen no use in Mathlib since March 2025, and required a special case in the `unusedTactic` linter.
+
+ESTIMATED CHANGES
+Modified Mathlib/Tactic/Common.lean
+
+Modified Mathlib/Tactic/Linter/UnusedTactic.lean
+
+Modified Mathlib/Tactic/SwapVar.lean
+
+Deleted MathlibTest/Tactic/SwapVar.lean
+
+
+
+
+2026-12-04 10:57:48 ae9538c
+
+feat(Tactic/CategoryTheory): the `cat_nf` simp set and its term elaborator (#46336)
+This PR adds a simp set called `cat_nf` that is intended to records the normal forms of categorical expressions (`dsimp`-normal form for objects, and normal forms for morphisms).
+It solves the following problem: in category theory, a lot of simp-based automation is used, and the normal forms usually right-normalize associativity, removes identities, and applies functoriality. This means that to perform the routine operation of "applying a functor to a diagram and then rewrite with it", the current pattern is to introduce the applied (e.g. using the `congr()` elaborator) diagram via a `have` statement and then run a combination of `dsimp` and `simp only` at this new local hypothesis to put it in good shape for rewriting. In some cases, the amount of lemmas in the `simp only` call can get big and clutter the proof visually.
+This type of problem arises not only when applying functors to diagram, but more generally when instantiating general categorical expressions with specific inputs that might enable more simplification.
+The `dsimp%` elaborator is partly addressing the problem, as it is at least introducing the dsimplified diagrams, but it is incapable of pushing functoriality through the expressions, as things like `Functor.map_comp` are not definitional equalities.
+The proposed solution here is to record these simplification in a dedicated simp set called `cat_nf`, which in practice should hold associativity, unitality, "basic" functoriality like lemmas, as well as the definitional unfolding lemmas for various functors, natural tranformations etc.
+In addition to the simp set, a `cat_nf%` elaborator that runs `simp only [cat_nf]` at the term is provided. The goal is to enable use of things like `simp [cat_nf% congr(F.map $h)]` instead of the `have h := _; simp only at h; simp [h]` dance from before.
+Some initial (rather conservative) tagging is also done in this PR.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/CategoryTheory/Category/Basic.lean
+
+Modified Mathlib/CategoryTheory/Functor/Basic.lean
+
+Modified Mathlib/CategoryTheory/Functor/Category.lean
+
+Modified Mathlib/CategoryTheory/Functor/Const.lean
+
+Modified Mathlib/Tactic.lean
+
+Added Mathlib/Tactic/CategoryTheory/CatNF.lean
+
+Added MathlibTest/CategoryTheory/CatNFAttr.lean
++ def MathlibTest.CategoryTheory.const''
++ def MathlibTest.CategoryTheory.const'
++ def MathlibTest.CategoryTheory.const
+
+
+
+2026-12-04 10:47:09 090a290
+
+feat: scalar multiplication as a CLM on D^n (#41531)
+Introduces for `TestFunction` the analogous results from `SchwartzMap`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Distribution/TestFunction.lean
++ theorem TestFunction.smulLeftCLM_add
++ theorem TestFunction.smulLeftCLM_apply
++ theorem TestFunction.smulLeftCLM_apply_apply
++ theorem TestFunction.smulLeftCLM_compL_smulLeftCLM
++ theorem TestFunction.smulLeftCLM_neg
++ theorem TestFunction.smulLeftCLM_smulLeftCLM_apply
++ theorem TestFunction.smulLeftCLM_sub
+
+
+
+2026-12-04 10:33:32 bc15548
+
+chore(Analysis/Calculus): generalize `fderiv_comp` lemmas further (#46865)
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Calculus/FDeriv/Comp.lean
+
+Modified Mathlib/Analysis/Calculus/FDeriv/ContinuousMultilinearMap.lean
+
+Modified Mathlib/Analysis/Calculus/FDeriv/Mul.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/Calculus.lean
+
+
+
+
+2026-12-04 10:11:07 efa8d98
+
+chore: remove the last `have'` (#46938)
+This PR turns a `have'` in `Combinatorics.Matroid.Circuit` into a plain `have`.
+The `DeprecatedSyntaxLinter` warns against `cases'`,`refine'` and `induction'`, but not `have'`, `let'` and `refine_lift'`. In https://github.com/leanprover/lean4/pull/16933, `have'`, `let'`, `refine'` and `refine_lift'` are deprecated, and this is the one place in mathlib where one of these tactics is used.
+Zulip: https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Fully.20deprecating.20.60refine.27.60.2C.20.60induction.27.60.20and.20.60cases.27.60
+
+ESTIMATED CHANGES
+Modified Mathlib/Combinatorics/Matroid/Circuit.lean
+
+
+
+
+2026-12-04 10:01:11 e106d47
+
+feat(Analysis/Calculus): characterization of elements of the tangent cone (#45891)
+The result is actually an if and only iff, but the converse direction is way more involved (and not on mathlib level yet).
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Added Mathlib/Analysis/Calculus/TangentCone/Deriv.lean
++ theorem HasDerivAt.mem_posTangentConeAt
++ theorem HasDerivWithinAt.mem_posTangentConeAt
+
+
+
+2026-12-04 09:42:14 198c42b
+
+feat(FieldTheory/Finite): sum of the powers of the elements of a finite field (#45465)
+For `i ≠ 0`, the sum of `x ^ i` over all the elements `x` of a finite field with `q` elements is `-1` if `q - 1` divides `i`, and `0` otherwise. As a special case, the sum of all the elements of a finite field is `1` if it has two elements and `0` otherwise. 
+The PR also adds, for a finite group with zero, the identification of a product (or a sum) over the nonzero elements with a product over the units, and clarifies the docstring of `sum_pow_units` and the module docstring, which gave the value `q - 1` instead of `-1`. Finally, it deprecates `FiniteField.cast_card_eq_zero`, which duplicates `Nat.cast_card_eq_zero`.
+:robot: Claude extracted this PR from my [SKW project](https://github.com/xroblot/SKW).
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/GroupWithZero/Units/Fintype.lean
++ theorem Fintype.prod_compl_zero
+Modified Mathlib/FieldTheory/Finite/Basic.lean
++ theorem FiniteField.sum_pow_of_ne_zero
++ theorem FiniteField.sum_univ_id_eq_ite
+
+
+
+2026-12-04 09:33:07 28cb96d
+
+chore(Analysis/SchwartzSpace): simplify three proofs using `calc` (#45895)
+Use `calc` block and better tactics to make three proofs more readable.
+The last one is slightly longer (in terms of line count), but I think it is better than the previous version.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean
+
+
+
+
+2026-12-04 08:14:34 402658c
+
+refactor: remove the coercion from `TopHomClass` (#46634)
+Part of #31365
+
+ESTIMATED CHANGES
+Modified Mathlib/Order/Heyting/Hom.lean
+
+Modified Mathlib/Order/Hom/Bounded.lean
++ theorem BoundedOrderHom.toTopHom_comp
++ def TopHom.ofClass
+- def TopHomClass.toTopHom
+Modified Mathlib/Order/Hom/BoundedLattice.lean
+
+
+
+
 2026-12-03 23:22:43 f32678f
 
 refactor(Geometry/Euclidean/Incenter): split out touchpoints (#46725)
