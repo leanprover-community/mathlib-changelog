@@ -1,3 +1,437 @@
+2026-12-06 00:15:53 8ed0648
+
+chore(scripts): update nolints.json (#47006)
+I am happy to remove some nolints for you!
+
+ESTIMATED CHANGES
+Modified scripts/nolints.json
+
+
+
+
+2026-12-05 19:58:51 913696b
+
+fix(LinearAlgebra/QuadraticForm): give Nondegenerate an explicit parameter (#46972)
+Otherwise this Prop has no explicit parameter and renders weirdly in expressions in the doc
+
+ESTIMATED CHANGES
+Modified Mathlib/LinearAlgebra/QuadraticForm/Radical.lean
+
+
+
+
+2026-12-05 19:58:48 4b348cc
+
+feat(Algebra/Star/Unitary): self-adjoint elements with `u * u = 1` are unitary (#46687)
+If `u` is self-adjoint, then `u` is unitary iff `u ^ 2 = 1`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Star/Unitary.lean
++ theorem IsSelfAdjoint.mem_unitary_iff_mul_self
+
+
+
+2026-12-05 19:51:13 4cb770d
+
+doc(Data/List/Destutter): fix typo (#46955)
+`List.isChain_destutter` is the theorem that shows that `List.destutter` satisfies `IsChain R`. The third bullet point implies the existence of `List.isChain_destutter'`
+
+ESTIMATED CHANGES
+Modified Mathlib/Data/List/Destutter.lean
+
+
+
+
+2026-12-05 17:04:49 31f0af0
+
+doc(RingTheory): prefer `IsAdjoinRoot` to `AdjoinRoot` (#46704)
+* Strengthen policy on preferring `IsAdjoinRoot` to `AdjoinRoot` when developing API and results.
+* Copy policy text to the docstrings of `AdjoinRoot` and `IsAdjoinRoot`
+* Add TODO to transfer as much material as possible from `AdjoinRoot` to `IsAdjoinRoot`
+We cannot remove `AdjoinRoot`, as we sometimes need a concrete model. But we can be principled about proving results for `IsAdjoinRoot` wherever possible.
+Zulip thread: https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/.60IsAdjoinRoot.60.20usage.20policy/with/623769753
+
+ESTIMATED CHANGES
+Modified Mathlib/RingTheory/AdjoinRoot.lean
+
+Modified Mathlib/RingTheory/IsAdjoinRoot.lean
+
+
+
+
+2026-12-05 14:51:26 c2eaf80
+
+feat: in a C⋆-algebra, `‖algebraMap ℝ A r + a‖ = r + ‖a‖` for `0 ≤ a` and `0 ≤ r` (#46914)
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Order.lean
++ theorem CStarAlgebra.nnNorm_add_algebraMap_of_nonneg
++ theorem CStarAlgebra.nnNorm_algebraMap_add_of_nonneg
++ theorem CStarAlgebra.norm_add_algebraMap_of_nonneg
++ theorem CStarAlgebra.norm_add_one_of_nonneg
++ theorem CStarAlgebra.norm_algebraMap_add_of_nonneg
++ theorem CStarAlgebra.norm_one_add_of_nonneg
+
+
+
+2026-12-05 12:51:31 e97cead
+
+perf(CategoryTheory): write down some universe parameters explicitly (#46147)
+
+ESTIMATED CHANGES
+Modified Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.lean
+
+Modified Mathlib/CategoryTheory/Sites/SheafCohomology/ExactSequences.lean
+
+Modified Mathlib/CategoryTheory/Sites/SheafCohomology/MayerVietoris.lean
+
+
+
+
+2026-12-05 10:51:14 f65574d
+
+refactor(GroupTheory/Perm/Support): rename `Perm.support` to `supportFinset` (#46082)
+Rename `Equiv.Perm.support` to `Equiv.Perm.supportFinset`, along with 113 related declarations. Each rename keeps a deprecated alias. Lemmas about the `Set` `{x | f x ≠ x}` (`set_support_*`) keep their names for now.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Complex/Polynomial/Basic.lean
+
+Modified Mathlib/GroupTheory/GroupAction/Jordan.lean
+
+Modified Mathlib/GroupTheory/Perm/Centralizer.lean
+- theorem Equiv.Perm.Basis.card_ofPermHom_support
++ theorem Equiv.Perm.Basis.card_ofPermHom_supportFinset
++ theorem Equiv.Perm.Basis.mem_supportFinset_self
+- theorem Equiv.Perm.Basis.mem_support_self
++ theorem Equiv.Perm.Basis.ofPermHomFun_apply_mem_supportFinset_cycle_iff
+- theorem Equiv.Perm.Basis.ofPermHomFun_apply_mem_support_cycle_iff
+- theorem Equiv.Perm.Basis.ofPermHom_support
++ theorem Equiv.Perm.Basis.ofPermHom_supportFinset
+Modified Mathlib/GroupTheory/Perm/Closure.lean
++/- theorem Equiv.Perm.closure_cycle_adjacent_swap
+Modified Mathlib/GroupTheory/Perm/ConjAct.lean
+- theorem Equiv.Perm.mem_conj_support
++ theorem Equiv.Perm.mem_conj_supportFinset
++ theorem Equiv.Perm.supportFinset_conj_eq_smul_supportFinset
+- theorem Equiv.Perm.support_conj_eq_smul_support
+Modified Mathlib/GroupTheory/Perm/Cycle/Basic.lean
++ theorem Equiv.Perm.IsCycle.eq_on_supportFinset_inter_nonempty_congr
+- theorem Equiv.Perm.IsCycle.eq_on_support_inter_nonempty_congr
++/- theorem Equiv.Perm.IsCycle.isConj
+- theorem Equiv.Perm.IsCycle.nonempty_support
++ theorem Equiv.Perm.IsCycle.nonempty_supportFinset
++/- theorem Equiv.Perm.IsCycle.of_pow
++/- theorem Equiv.Perm.IsCycle.of_zpow
++/- theorem Equiv.Perm.IsCycle.sign
++ theorem Equiv.Perm.IsCycle.supportFinset_congr
++ theorem Equiv.Perm.IsCycle.supportFinset_pow_eq_iff
++ theorem Equiv.Perm.IsCycle.supportFinset_pow_of_pos_of_lt_orderOf
+- theorem Equiv.Perm.IsCycle.support_congr
+- theorem Equiv.Perm.IsCycle.support_pow_eq_iff
+- theorem Equiv.Perm.IsCycle.support_pow_of_pos_of_lt_orderOf
+- theorem Equiv.Perm.IsCycle.two_le_card_support
++ theorem Equiv.Perm.IsCycle.two_le_card_supportFinset
++ theorem Equiv.Perm.IsCycle.zpowersEquivSupportFinset_apply
++ theorem Equiv.Perm.IsCycle.zpowersEquivSupportFinset_symm_apply
+- theorem Equiv.Perm.IsCycle.zpowersEquivSupport_apply
+- theorem Equiv.Perm.IsCycle.zpowersEquivSupport_symm_apply
++ theorem Equiv.Perm.cycle_zpow_mem_supportFinset_iff
+- theorem Equiv.Perm.cycle_zpow_mem_support_iff
+- def Equiv.Perm.subtypePermOfSupport
++ def Equiv.Perm.subtypePermOfSupportFinset
++ def Equiv.Perm.subtypePermOfSupportFinsetLE
+- def Equiv.Perm.subtypePerm_of_support_le
+Modified Mathlib/GroupTheory/Perm/Cycle/Concrete.lean
++ theorem Cycle.supportFinset_formPerm
+- theorem Cycle.support_formPerm
++/- theorem Equiv.Perm.length_toList
+- theorem Equiv.Perm.length_toList_pos_of_mem_support
++ theorem Equiv.Perm.length_toList_pos_of_mem_supportFinset
++/- theorem Equiv.Perm.mem_toList_iff
+- theorem Equiv.Perm.pow_apply_mem_toList_iff_mem_support
++ theorem Equiv.Perm.pow_apply_mem_toList_iff_mem_supportFinset
++/- theorem Equiv.Perm.toList_eq_nil_iff
++/- theorem Equiv.Perm.toList_getElem_zero
+- theorem Equiv.Perm.two_le_length_toList_iff_mem_support
++ theorem Equiv.Perm.two_le_length_toList_iff_mem_supportFinset
+Modified Mathlib/GroupTheory/Perm/Cycle/Factors.lean
+- theorem Equiv.Perm.SameCycle.exists_pow_eq_of_mem_support
++ theorem Equiv.Perm.SameCycle.exists_pow_eq_of_mem_supportFinset
++ theorem Equiv.Perm.SameCycle.mem_supportFinset_iff
+- theorem Equiv.Perm.SameCycle.mem_support_iff
++/- theorem Equiv.Perm.cycle_is_cycleOf
++ theorem Equiv.Perm.isCycleOn_supportFinset_cycleOf
++ theorem Equiv.Perm.isCycleOn_supportFinset_of_mem_cycleFactorsFinset
+- theorem Equiv.Perm.isCycleOn_support_cycleOf
+- theorem Equiv.Perm.isCycleOn_support_of_mem_cycleFactorsFinset
+- theorem Equiv.Perm.mem_cycleFactorsFinset_support
++ theorem Equiv.Perm.mem_cycleFactorsFinset_supportFinset
++ theorem Equiv.Perm.mem_cycleFactorsFinset_supportFinset_le
+- theorem Equiv.Perm.mem_cycleFactorsFinset_support_le
++ theorem Equiv.Perm.mem_supportFinset_cycleOf_iff'
++ theorem Equiv.Perm.mem_supportFinset_cycleOf_iff
++ theorem Equiv.Perm.mem_supportFinset_cycle_of_cycle
++ theorem Equiv.Perm.mem_supportFinset_iff_mem_supportFinset_of_mem_cycleFactorsFinset
+- theorem Equiv.Perm.mem_support_cycleOf_iff'
+- theorem Equiv.Perm.mem_support_cycleOf_iff
+- theorem Equiv.Perm.mem_support_cycle_of_cycle
+- theorem Equiv.Perm.mem_support_iff_mem_support_of_mem_cycleFactorsFinset
++ theorem Equiv.Perm.pow_mod_card_supportFinset_cycleOf_self_apply
+- theorem Equiv.Perm.pow_mod_card_support_cycleOf_self_apply
+- theorem Equiv.Perm.sameCycle_iff_cycleOf_eq_of_mem_support
++ theorem Equiv.Perm.sameCycle_iff_cycleOf_eq_of_mem_supportFinset
++ theorem Equiv.Perm.supportFinset_cycleOf_eq_nil_iff
++ theorem Equiv.Perm.supportFinset_cycleOf_le
++ theorem Equiv.Perm.supportFinset_cycleOf_nonempty
++ theorem Equiv.Perm.supportFinset_zpowers_of_mem_cycleFactorsFinset_le
+- theorem Equiv.Perm.support_cycleOf_eq_nil_iff
+- theorem Equiv.Perm.support_cycleOf_le
+- theorem Equiv.Perm.support_cycleOf_nonempty
+- theorem Equiv.Perm.support_zpowers_of_mem_cycleFactorsFinset_le
++ theorem Equiv.Perm.two_le_card_supportFinset_cycleOf_iff
+- theorem Equiv.Perm.two_le_card_support_cycleOf_iff
++ theorem Equiv.Perm.zpow_apply_mem_supportFinset_of_mem_cycleFactorsFinset_iff
+- theorem Equiv.Perm.zpow_apply_mem_support_of_mem_cycleFactorsFinset_iff
+Modified Mathlib/GroupTheory/Perm/Cycle/PossibleTypes.lean
+
+Modified Mathlib/GroupTheory/Perm/Cycle/Type.lean
++/- theorem Equiv.Perm.IsCycle.cycleType
+- theorem Equiv.Perm.IsThreeCycle.card_support
++ theorem Equiv.Perm.IsThreeCycle.card_supportFinset
+- theorem Equiv.Perm.IsThreeCycle.eq_swap_mul_swap_iff_mem_support
++ theorem Equiv.Perm.IsThreeCycle.eq_swap_mul_swap_iff_mem_supportFinset
+- theorem Equiv.Perm.IsThreeCycle.nodup_iff_mem_support
++ theorem Equiv.Perm.IsThreeCycle.nodup_iff_mem_supportFinset
++ theorem Equiv.Perm.IsThreeCycle.supportFinset_eq_iff_mem_supportFinset
+- theorem Equiv.Perm.IsThreeCycle.support_eq_iff_mem_support
++ theorem Equiv.Perm.card_compl_supportFinset_modEq
+- theorem Equiv.Perm.card_compl_support_modEq
++ theorem Equiv.Perm.le_card_supportFinset_of_mem_cycleType
+- theorem Equiv.Perm.le_card_support_of_mem_cycleType
++/- theorem Equiv.Perm.sum_cycleType
+- theorem Equiv.Perm.two_dvd_card_support
++ theorem Equiv.Perm.two_dvd_card_supportFinset
++ theorem card_supportFinset_eq_three_iff
+- theorem card_support_eq_three_iff
+Modified Mathlib/GroupTheory/Perm/Fin.lean
++ theorem supportFinset_finRotate
++ theorem supportFinset_finRotate_of_le
+- theorem support_finRotate
+- theorem support_finRotate_of_le
+Modified Mathlib/GroupTheory/Perm/Finite.lean
+- theorem Equiv.Perm.disjoint_closure_of_disjoint_support
++ theorem Equiv.Perm.disjoint_closure_of_disjoint_supportFinset
+- theorem Equiv.Perm.disjoint_of_disjoint_support
++ theorem Equiv.Perm.disjoint_of_disjoint_supportFinset
++ theorem Equiv.Perm.disjoint_supportFinset_closure_of_disjoint_supportFinset
+- theorem Equiv.Perm.disjoint_support_closure_of_disjoint_support
++ theorem Equiv.Perm.isConj_of_supportFinset_equiv
+- theorem Equiv.Perm.isConj_of_support_equiv
++ theorem Equiv.Perm.ofSubtype_supportFinset_disjoint
+- theorem Equiv.Perm.ofSubtype_support_disjoint
++ theorem Equiv.Perm.supportFinset_closure_subset_union
++ theorem Equiv.Perm.supportFinset_pow_coprime
+- theorem Equiv.Perm.support_closure_subset_union
+- theorem Equiv.Perm.support_pow_coprime
+Modified Mathlib/GroupTheory/Perm/List.lean
++ theorem List.supportFinset_formPerm_of_nodup
++ theorem List.supportFinset_formPerm_subset
+- theorem List.support_formPerm_le
+- theorem List.support_formPerm_of_nodup
+- theorem List.zipWith_swap_prod_support
++ theorem List.zipWith_swap_prod_supportFinset
+Modified Mathlib/GroupTheory/Perm/Support/Basic.lean
+
+Modified Mathlib/GroupTheory/Perm/Support/Finset/Basic.lean
+- theorem Equiv.Perm.Disjoint.disjoint_support
++ theorem Equiv.Perm.Disjoint.disjoint_supportFinset
++/- theorem Equiv.Perm.Disjoint.mem_imp
+- theorem Equiv.Perm.Disjoint.mono
++ theorem Equiv.Perm.Disjoint.mono_supportFinset
++ theorem Equiv.Perm.Disjoint.supportFinset_mul
+- theorem Equiv.Perm.Disjoint.support_mul
+- theorem Equiv.Perm.apply_mem_support
++ theorem Equiv.Perm.apply_mem_supportFinset
++ theorem Equiv.Perm.coe_supportFinset_eq_support
+- theorem Equiv.Perm.coe_support_eq_set_support
+- theorem Equiv.Perm.disjoint_iff_disjoint_support
++ theorem Equiv.Perm.disjoint_iff_disjoint_supportFinset
++ theorem Equiv.Perm.eq_on_supportFinset_mem_disjoint
+- theorem Equiv.Perm.eq_on_support_mem_disjoint
++ theorem Equiv.Perm.exists_mem_supportFinset_of_mem_supportFinset_prod
+- theorem Equiv.Perm.exists_mem_support_of_mem_support_prod
++ theorem Equiv.Perm.isInvariant_of_supportFinset_subset
+- theorem Equiv.Perm.isInvariant_of_support_le
+- theorem Equiv.Perm.mem_support
++ theorem Equiv.Perm.mem_supportFinset_iff
++ theorem Equiv.Perm.mem_supportFinset_iff_of_commute
++ theorem Equiv.Perm.mem_supportFinset_ofSubtype
++ theorem Equiv.Perm.mem_supportFinset_swap_mul_imp_mem_supportFinset_ne
+- theorem Equiv.Perm.mem_support_iff_of_commute
+- theorem Equiv.Perm.mem_support_ofSubtype
+- theorem Equiv.Perm.mem_support_swap_mul_imp_mem_support_ne
+- theorem Equiv.Perm.notMem_support
++ theorem Equiv.Perm.notMem_supportFinset_iff
+- theorem Equiv.Perm.ofSubtype_eq_iff
++ theorem Equiv.Perm.ofSubtype_subtypePerm_eq_iff_supportFinset_subset
+- theorem Equiv.Perm.pow_apply_mem_support
++ theorem Equiv.Perm.pow_apply_mem_supportFinset
+- theorem Equiv.Perm.pow_eq_on_of_mem_support
++ theorem Equiv.Perm.pow_eq_on_of_mem_supportFinset
+- def Equiv.Perm.support
++ def Equiv.Perm.supportFinset
++ theorem Equiv.Perm.supportFinset_congr
++ theorem Equiv.Perm.supportFinset_conj
++ theorem Equiv.Perm.supportFinset_eq_empty_iff
++ theorem Equiv.Perm.supportFinset_extend_domain
++ theorem Equiv.Perm.supportFinset_inv
++ theorem Equiv.Perm.supportFinset_mul_subset
++ theorem Equiv.Perm.supportFinset_ofSubtype
++ theorem Equiv.Perm.supportFinset_one
++ theorem Equiv.Perm.supportFinset_pow_subset
++ theorem Equiv.Perm.supportFinset_prod_of_pairwise_disjoint
++ theorem Equiv.Perm.supportFinset_prod_subset
++ theorem Equiv.Perm.supportFinset_refl
++ theorem Equiv.Perm.supportFinset_sdiff_subset_supportFinset_swap_mul
++ theorem Equiv.Perm.supportFinset_subset_prod_of_mem
++ theorem Equiv.Perm.supportFinset_subtypePerm
++ theorem Equiv.Perm.supportFinset_swap
++ theorem Equiv.Perm.supportFinset_swap_iff
++ theorem Equiv.Perm.supportFinset_swap_mul_eq
++ theorem Equiv.Perm.supportFinset_swap_mul_swap
++ theorem Equiv.Perm.supportFinset_zpow_subset
+- theorem Equiv.Perm.support_congr
+- theorem Equiv.Perm.support_conj
+- theorem Equiv.Perm.support_eq_empty_iff
+- theorem Equiv.Perm.support_extend_domain
+- theorem Equiv.Perm.support_inv
+- theorem Equiv.Perm.support_le_prod_of_mem
+- theorem Equiv.Perm.support_mul_le
+- theorem Equiv.Perm.support_ofSubtype
+- theorem Equiv.Perm.support_one
+- theorem Equiv.Perm.support_pow_le
+- theorem Equiv.Perm.support_prod_le
+- theorem Equiv.Perm.support_prod_of_pairwise_disjoint
+- theorem Equiv.Perm.support_refl
+- theorem Equiv.Perm.support_subtypePerm
+- theorem Equiv.Perm.support_swap
+- theorem Equiv.Perm.support_swap_iff
+- theorem Equiv.Perm.support_swap_mul_eq
+- theorem Equiv.Perm.support_swap_mul_ge_support_sdiff
+- theorem Equiv.Perm.support_swap_mul_swap
+- theorem Equiv.Perm.support_zpow_le
+- theorem Equiv.Perm.zpow_apply_mem_support
++ theorem Equiv.Perm.zpow_apply_mem_supportFinset
+Modified Mathlib/GroupTheory/Perm/Support/Finset/Card.lean
++ theorem Equiv.Perm.Disjoint.card_supportFinset_mul
+- theorem Equiv.Perm.Disjoint.card_support_mul
++ theorem Equiv.Perm.card_supportFinset_conj
++ theorem Equiv.Perm.card_supportFinset_eq_two
++ theorem Equiv.Perm.card_supportFinset_eq_zero
++ theorem Equiv.Perm.card_supportFinset_extend_domain
++ theorem Equiv.Perm.card_supportFinset_le_one
++ theorem Equiv.Perm.card_supportFinset_ne_one
++ theorem Equiv.Perm.card_supportFinset_prod_list_of_pairwise_disjoint
++ theorem Equiv.Perm.card_supportFinset_swap
++ theorem Equiv.Perm.card_supportFinset_swap_mul
+- theorem Equiv.Perm.card_support_conj
+- theorem Equiv.Perm.card_support_eq_two
+- theorem Equiv.Perm.card_support_eq_zero
+- theorem Equiv.Perm.card_support_extend_domain
+- theorem Equiv.Perm.card_support_le_one
+- theorem Equiv.Perm.card_support_ne_one
+- theorem Equiv.Perm.card_support_prod_list_of_pairwise_disjoint
+- theorem Equiv.Perm.card_support_swap
+- theorem Equiv.Perm.card_support_swap_mul
++ theorem Equiv.Perm.one_lt_card_supportFinset_of_ne_one
+- theorem Equiv.Perm.one_lt_card_support_of_ne_one
++ theorem Equiv.Perm.two_le_card_supportFinset_of_ne_one
+- theorem Equiv.Perm.two_le_card_support_of_ne_one
+Modified Mathlib/GroupTheory/Perm/Support/NoncommProd.lean
++ theorem Equiv.Perm.mem_supportFinset_of_mem_noncommProd_supportFinset
+- theorem Equiv.Perm.mem_support_of_mem_noncommProd_support
++ theorem Equiv.Perm.supportFinset_noncommProd
+- theorem Equiv.Perm.support_noncommProd
+Modified Mathlib/GroupTheory/SpecificGroups/Alternating.lean
+
+Modified Mathlib/GroupTheory/SpecificGroups/Alternating/Centralizer.lean
+
+Modified Mathlib/GroupTheory/SpecificGroups/Alternating/KleinFour.lean
+
+Modified Mathlib/GroupTheory/SpecificGroups/Alternating/MaximalSubgroups.lean
+
+Modified Mathlib/GroupTheory/SpecificGroups/Alternating/Simple.lean
+
+Modified Mathlib/LinearAlgebra/Matrix/SemiringInverse.lean
+
+Modified Wanted/GroupTheory/GroupAction/Jordan.lean
+
+
+
+
+2026-12-05 10:09:29 ce08ba1
+
+feat(LinearAlgebra/Matrix/Cartan/Bonds): bonds leaving a path in a finite Cartan matrix (#45796)
+Humphreys classifies Dynkin diagrams using the unit vectors along the simple roots, whose Gram
+matrix has entries `-√(Mᵢⱼ Mⱼᵢ) / 2`. This file proves the inequality that his argument rests on
+without leaving `ℤ`: instead of unit vectors it uses the positive definite integer form
+`xᵀ (D M) x`, where `D` is a positive diagonal symmetriser of `M`.
+If `s` is a path joined by simple bonds and `t` is disjoint from `s`, then the numbers of bonds
+`Mᵢⱼ Mⱼᵢ` between `s` and `t` add up to less than `4`.
+Taking `s` to be a single node gives Humphreys' step (4); taking `s` to be a path gives his steps
+(6) and (7) without having to contract the path.
+## Main results
+* `Matrix.IsFiniteCartan.sum_mul_lt_four`: the inequality for a set on which the symmetriser is
+  constant.
+* `Matrix.IsFiniteCartan.sum_mul_lt_four_of_path`: the inequality for a path of simple bonds.
+* `Matrix.IsFiniteCartan.sum_mul_lt_four_of_notMem`: a node carries fewer than four bonds.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/LinearAlgebra/Matrix/Cartan/Basic.lean
++ theorem Matrix.IsGeneralizedCartan.lt_zero_comm
++ theorem Matrix.IsGeneralizedCartan.mul_eq_one_iff
++/- theorem Matrix.IsGeneralizedCartan.mul_nonneg_of_ne
+Added Mathlib/LinearAlgebra/Matrix/Cartan/Bonds.lean
++ theorem Matrix.IsFiniteCartan.sum_mul_lt_four
++ theorem Matrix.IsFiniteCartan.sum_mul_lt_four_of_notMem
++ theorem Matrix.IsFiniteCartan.sum_mul_lt_four_of_path
++ theorem Matrix.IsGeneralizedCartan.sum_insert_le
++ theorem Matrix.IsGeneralizedCartan.sum_path_le
+Modified Mathlib/LinearAlgebra/Matrix/Symmetrizable.lean
++ theorem Matrix.isSymm_diagonal_mul_iff
+Modified Mathlib/LinearAlgebra/Matrix/ZMatrix.lean
+
+Modified Mathlib/Logic/Function/Const.lean
++ theorem Fin.isConst_iff_eq_succ
+
+
+
+2026-12-05 09:53:56 8f06a26
+
+chore(Topology/ENNReal/PairReduction): golf/reduce imports (#46953)
+A topology file that imported heavier analysis files just due to one *proof*.
+See "Import changes for modified files" section in the bit comment why this PR is useful.
+
+ESTIMATED CHANGES
+Modified Mathlib/Topology/EMetricSpace/PairReduction.lean
+
+
+
+
+2026-12-05 09:42:41 eb5d52f
+
+feat: the real and imaginary parts are continuous (#46929)
+Adds `ContinuousConstSMul ℝ E` and `ContinuousSMul ℝ E` instances in the presence of the corresponding ones for `ℂ`, and shows that `realPart` and `imaginaryPart` are continuous, marking them `fun_prop`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Complex/Basic.lean
++ theorem continuous_imaginaryPart
++ theorem continuous_realPart
+
+
+
 2026-12-04 23:47:52 07be4be
 
 feat(Tactic/Linter): lint against `include_str` (#46925)
