@@ -1,3 +1,271 @@
+2026-12-07 01:55:28 4db97fd
+
+feat(Analysis/SchwartzMap): missing lemmas about inverse Fourier transform (#43461)
+Adds lemmas that are already present for the Fourier transform, plus a pair of lemmas for the relation to the `L1` Fourier transform.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Distribution/SchwartzSpace/Fourier.lean
++ theorem SchwartzMap.fourierTransformInv_toLp_one_eq
++ theorem SchwartzMap.fourierTransform_toLp_one_eq
++ theorem SchwartzMap.inner_fourierInv_toL2_eq
++ theorem SchwartzMap.integral_inner_fourierInv_fourierInv
++/- theorem SchwartzMap.integral_norm_sq_fourier
++ theorem SchwartzMap.integral_norm_sq_fourierInv
++ theorem SchwartzMap.integral_sesq_fourierInv_fourierInv
++ theorem SchwartzMap.norm_fourierInv_Lp_top_le_toLp_one
++ theorem SchwartzMap.norm_fourierInv_apply_le_toLp_one
++ theorem SchwartzMap.norm_fourierInv_toL2_eq
++ theorem SchwartzMap.norm_toBoundedContinuousFunction_fourierInv_le_toLp_one
+
+
+
+2026-12-07 01:29:44 9e3f50c
+
+chore: remove unnecessary set_option lines (#47040)
+I removed 76 unnecessary `set_option` line(s) across 36 file(s).
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Category/ModuleCat/Limits.lean
+
+Modified Mathlib/Algebra/Category/MonCat/Limits.lean
+
+Modified Mathlib/Algebra/Category/Ring/Limits.lean
+
+Modified Mathlib/Algebra/Category/Ring/Under/Property.lean
+
+Modified Mathlib/AlgebraicGeometry/ColimitsOver.lean
+
+Modified Mathlib/AlgebraicGeometry/LimitsOver.lean
+
+Modified Mathlib/AlgebraicGeometry/Morphisms/FiniteType.lean
+
+Modified Mathlib/AlgebraicGeometry/Sites/EtalePoint.lean
+
+Modified Mathlib/AlgebraicTopology/EilenbergSteenrod.lean
+
+Modified Mathlib/CategoryTheory/Adhesive/Basic.lean
+
+Modified Mathlib/CategoryTheory/Adjunction/Limits.lean
+
+Modified Mathlib/CategoryTheory/Comma/Over/Pullback.lean
+
+Modified Mathlib/CategoryTheory/Comma/Over/StrictInitial.lean
+
+Modified Mathlib/CategoryTheory/Discrete/Basic.lean
+
+Modified Mathlib/CategoryTheory/Extensive.lean
+
+Modified Mathlib/CategoryTheory/Functor/Flat.lean
+
+Modified Mathlib/CategoryTheory/Functor/KanExtension/DenseAtYoneda.lean
+
+Modified Mathlib/CategoryTheory/Join/Basic.lean
+
+Modified Mathlib/CategoryTheory/Limits/Constructions/FiniteProductsOfBinaryProducts.lean
+
+Modified Mathlib/CategoryTheory/Limits/Constructions/Over/Products.lean
+
+Modified Mathlib/CategoryTheory/Limits/IsLimit.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/KernelPair.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Basic.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/Reflexive.lean
+
+Modified Mathlib/CategoryTheory/MorphismProperty/CommaSites.lean
+
+Modified Mathlib/CategoryTheory/MorphismProperty/Ind.lean
+
+Modified Mathlib/CategoryTheory/MorphismProperty/OverAdjunction.lean
+
+Modified Mathlib/CategoryTheory/MorphismProperty/Representable.lean
+
+Modified Mathlib/CategoryTheory/Presentable/IsCardinalFiltered.lean
+
+Modified Mathlib/CategoryTheory/Sites/Coherent/RegularSheaves.lean
+
+Modified Mathlib/CategoryTheory/Sites/EffectiveEpimorphic.lean
+
+Modified Mathlib/CategoryTheory/Sites/Over.lean
+
+Modified Mathlib/CategoryTheory/Sites/SheafHom.lean
+
+Modified Mathlib/CategoryTheory/WithTerminal/Cone.lean
+
+Modified Mathlib/Topology/Category/TopPair.lean
+
+Modified Mathlib/Topology/Sheaves/Skyscraper.lean
+
+
+
+
+2026-12-07 00:36:06 1c660ea
+
+feat(Algebra): add new `mem_range'` lemmas for bundled morphisms, and move the `@[simp]` attribute to these (#46688)
+This adds `FooHom.mem_range'` lemmas of the form `y ∈ f.range ↔ y ∈ Set.range (⇑f)`, compared with the existing `FooHom.mem_range : y ∈ f.range ↔ ∃ x, f x = y` lemmas (see: [MonoidHom.mem_range](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Ker.html#MonoidHom.mem_range)). This also moves the `@[simp]` attribute from `mem_range` to `mem_range'`. In practice, this has no effect on the behavior of `simp` because [Set.mem_range](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Operations.html#Set.mem_range) is also a `simp` lemma.
+The advantage is that, if, for a particular function `f`, `y ∈ Set.range f` has a nicer characterization than the usual existential statement, we can mark it `@[simp high]`. Then, if `f'` is a bundling of `f` into some morphism, the simp normal form of `y ∈ f'.range` reduces to the same preferred form.
+As an explicit example, consider `f := ((⇑) : C(α, β) → α → β)` and `f' := (FunLike.coeRingHom : C(α, β) →+* α → β)` it's bundling into a ring homomorphism. Then we could have the `@[simp high]` lemma `g ∈ Set.range ((⇑) : C(α, β) → α → β) ↔ Continuous g`. The new setup in this PR would guarantee that `g ∈ (FunLike.coeRingHom : C(α, β) →+* α → β).range` also simplifies to `Continuous g` instead of the current behavior, which simplifies it to the (rather useless) `∃ g' : C(α, β), ⇑g' = g`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Algebra/NonUnitalSubalgebra.lean
++ theorem NonUnitalAlgHom.mem_range'
+Modified Mathlib/Algebra/Algebra/Subalgebra/Basic.lean
++ theorem AlgHom.mem_range'
+Modified Mathlib/Algebra/Field/Subfield/Basic.lean
++ theorem RingHom.mem_fieldRange'
+Modified Mathlib/Algebra/Group/Subgroup/Ker.lean
++ theorem MonoidHom.mem_range'
+Modified Mathlib/Algebra/Group/Submonoid/Operations.lean
++ theorem MonoidHom.mem_mrange'
+Modified Mathlib/Algebra/Group/Subsemigroup/Operations.lean
++ theorem MulHom.mem_srange'
+Modified Mathlib/Algebra/Lie/Subalgebra.lean
++ theorem LieHom.mem_range'
+Modified Mathlib/Algebra/Lie/Submodule.lean
++ theorem LieModuleHom.mem_range'
+Modified Mathlib/Algebra/LieRinehartAlgebra/Subalgebra.lean
++ theorem LieRinehartAlgebra.Hom.mem_range'
++/- theorem LieRinehartAlgebra.Hom.mem_range
+Modified Mathlib/Algebra/Module/LocalizedModule/Submodule.lean
+
+Modified Mathlib/Algebra/Module/Submodule/Range.lean
++ theorem LinearMap.mem_range'
+Modified Mathlib/Algebra/Ring/Subring/Basic.lean
++ theorem RingHom.mem_range'
+Modified Mathlib/Algebra/Ring/Subsemiring/Basic.lean
++ theorem RingHom.mem_rangeS'
+Modified Mathlib/Algebra/Star/NonUnitalSubalgebra.lean
++ theorem NonUnitalStarAlgHom.mem_range'
+Modified Mathlib/FieldTheory/IntermediateField/Basic.lean
++ theorem AlgHom.mem_fieldRange'
+Modified Mathlib/LinearAlgebra/AffineSpace/AffineSubspace/Range.lean
++ theorem AffineMap.mem_range'
+Modified Mathlib/LinearAlgebra/Alternating/DomCoprod.lean
+
+Modified Mathlib/ModelTheory/Substructures.lean
++ theorem FirstOrder.Language.Hom.mem_range'
+Modified Mathlib/NumberTheory/NumberField/CMField.lean
+
+Modified Mathlib/RepresentationTheory/Homological/GroupCohomology/FiniteCyclic.lean
+
+Modified Mathlib/RepresentationTheory/Homological/GroupHomology/FiniteCyclic.lean
+
+Modified Mathlib/RepresentationTheory/Intertwining.lean
++ theorem Representation.IntertwiningMap.mem_range'
+Modified Mathlib/RingTheory/AdicCompletion/Completeness.lean
+
+Modified Mathlib/RingTheory/ClassGroup/Basic.lean
+
+Modified Mathlib/RingTheory/DedekindDomain/Different.lean
+
+Modified Mathlib/RingTheory/Localization/Integral.lean
+
+Modified Mathlib/RingTheory/NonUnitalSubring/Basic.lean
++ theorem NonUnitalRingHom.mem_range'
+Modified Mathlib/RingTheory/NonUnitalSubsemiring/Basic.lean
++ theorem NonUnitalRingHom.mem_srange'
+
+
+
+2026-12-06 19:20:22 e47bb54
+
+chore(Archive/BuffonsNeedle): derive `buffon_short` from `buffon_long` (#46995)
+Golf the proof of `integral_arcsin_to_pi_div_two_min`.
+The new proof doesn't need `d ≤ l`, so we
+- drop the `d ≤ l` hypothesis from `integral_arcsin_to_pi_div_two_min` and `buffon_long`;
+- deduce `buffon_short` from `buffon_long`;
+- deprecate lemma `short_needle_inter_eq` which is no longer used in the proof of `buffon_short`;
+- update the module docstring accordingly (also fixing a stray character and a `l ≤ d`/`d ≤ l` typo).
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ESTIMATED CHANGES
+Modified Archive/Wiedijk100Theorems/BuffonsNeedle.lean
++/- theorem BuffonsNeedle.buffon_long
++/- theorem BuffonsNeedle.integral_arcsin_to_pi_div_two_min
+
+
+
+2026-12-06 15:48:23 f3b3c8d
+
+feat(RingTheory/QuadraticAlgebra): the minimal polynomial of ω (#46680)
+We prove that the minimal polynomial of `ω` in `QuadraticAlgebra R a b` is `X ^ 2 - C b * X - C a`, for any commutative ring `R`.
+We also clean up the file a bit: the results are grouped into the namespaces `QuadraticAlgebra` and `Algebra`, and `@[expose]` is removed since the file has no definitions.
+The mathematics and design are mine. Claude Code was used as a coding assistant and for the housekeeping around this PR. 🤖
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/QuadraticAlgebra/Defs.lean
+
+Modified Mathlib/RingTheory/QuadraticAlgebra.lean
++/- theorem Algebra.discr_quadraticAlgebra
++/- theorem Algebra.leftMulMatrix_quadraticAlgebra
++/- theorem Algebra.norm_quadraticAlgebra_apply
++/- theorem Algebra.trace_quadraticAlgebra_apply
++ theorem QuadraticAlgebra.aeval_omega_eq_zero
++ theorem QuadraticAlgebra.eq_zero_of_aeval_omega_eq_zero
++ theorem QuadraticAlgebra.minpoly_omega
++/- theorem QuadraticAlgebra.polynomial_discr_eq_discr
+
+
+
+2026-12-06 14:32:11 3b36ca1
+
+chore(Topology/Sheaves/Stalks): add implicit_reducible to stalk and restrict (#45849)
+Extracted from [Stacks Project](https://github.com/AxiomMath/Stacks) formalization.
+co-authored-by: Axiom Formalization team
+
+ESTIMATED CHANGES
+Modified Mathlib/AlgebraicGeometry/Morphisms/ClosedImmersion.lean
+
+Modified Mathlib/Geometry/RingedSpace/OpenImmersion.lean
+
+Modified Mathlib/Geometry/RingedSpace/PresheafedSpace.lean
+
+Modified Mathlib/Geometry/RingedSpace/Stalks.lean
+
+Modified Mathlib/Topology/Sheaves/LocallySurjective.lean
+
+Modified Mathlib/Topology/Sheaves/Stalks.lean
+
+
+
+
+2026-12-06 13:04:42 b9f5749
+
+feat(GroupTheory/Finiteness): extensions of finitely generated groups are finitely generated (#46830)
+We add some results on finitely generated (additive or multiplicative) groups: a result that implies that extensions of f.g. groups are f.g. and one that says that a subgroup of a f.g. *commutative* group is f.g. (as an instance).
+Both statements are needed for the finite generation of the group of `S`-units of a Dedekind domain, which a later PR will add.
+This results in a simplification of the proof of the instance `IsMulFG (𝓞 K)ˣ` in NumberTheory.NumberField.Units.DirichletTheorem. Some more API is added at various places
+🤖 [Claude Code](https://claude.com/claude-code) helped with this PR.
+
+ESTIMATED CHANGES
+Modified Mathlib/Data/Finset/Image.lean
++ theorem Finset.subset_range_iff
+Modified Mathlib/GroupTheory/FiniteAbelian/Basic.lean
++ theorem IsMulFG.of_injective
+Modified Mathlib/GroupTheory/Finiteness.lean
++ theorem IsMulFG.of_ker_le
++ theorem IsMulFG.of_subgroup_quotient
+Modified Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean
+
+Modified Mathlib/RingTheory/Finiteness/Defs.lean
++ theorem AddSubgroup.fg_toIntSubmodule_iff
+
+
+
+2026-12-06 08:01:53 6a02f40
+
+feat(Analysis/Calculus/LocalExtr/Polynomial): derivative of a real polynomial that splits also splits (#46325)
+Add `Polynomial.Splits.derivative`: if `p : ℝ[X]` splits, then so does `p.derivative`.
+The proof is a counting argument from `Polynomial.card_roots_le_derivative` (Rolle's theorem),
+`Polynomial.card_roots'` and `Polynomial.natDegree_derivative_le`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Calculus/LocalExtr/Polynomial.lean
+
+
+
+
 2026-12-06 00:15:53 8ed0648
 
 chore(scripts): update nolints.json (#47006)
