@@ -1,3 +1,519 @@
+2026-12-07 22:04:41 9f5e3ee
+
+fix(label_new_contributor.yml): use mathlib.org links in welcome message (#47081)
+The new contributor welcome message points to contribution documentation on the old leanprover-community.github.io page: these pages have since moved to mathlib.org.
+
+ESTIMATED CHANGES
+Modified .github/workflows/label_new_contributor.yml
+
+
+
+
+2026-12-07 22:04:37 59f11b8
+
+chore(MeasureTheory/Function/ConditionalExpectation/CondexpL1): remove duplicate hypothesis (#47078)
+`condExpL1_congr_ae` has a duplicate hypothesis `hm : m ≤ m0` coming from the section's `variable {hm : m ≤ m0} [SigmaFinite (μ.trim hm)]` and from its own statement. This PR removes the occurrence in the statement and adds `variable (hm) in` instead.
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+ESTIMATED CHANGES
+Modified Mathlib/MeasureTheory/Function/ConditionalExpectation/CondexpL1.lean
++/- theorem MeasureTheory.condExpL1_congr_ae
+
+
+
+2026-12-07 21:41:49 5ef1eed
+
+feat(Algebra/Group/End): add lemmas (#46988)
+This PR adds `Perm.inv_symm`, `Perm.symm_inv`, `Perm.commute_iff_commuteFunction` and `Perm.isSwap_iff`. It also renames `CircleDeg1Lift.commute_iff_commute` and deprecates the old name.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Group/End.lean
++ theorem Equiv.Perm.Perm.isSwap_iff_exists_ne_eq_swap
++ theorem Equiv.Perm.commute_iff_functionCommute
++ theorem Equiv.Perm.eq_swap_iff
++ theorem Equiv.Perm.inv_symm
++ theorem Equiv.Perm.symm_inv
+Modified Mathlib/Dynamics/Circle/RotationNumber/TranslationNumber.lean
+- theorem CircleDeg1Lift.commute_iff_commute
++ theorem CircleDeg1Lift.commute_iff_functionCommute
+
+
+
+2026-12-07 19:07:01 6ab08a0
+
+feat(SimpleGraph/Trails): define Eulerian graphs (#41524)
+Define `SimpleGraph.IsEulerian` to be `∃ (v : V) (p : G.Walk v v), p.IsEulerian`, and prove basic results.
+Also show that in a connected Eulerian graph there exists an Eulerian circuit from any vertex.
+This lets us take a circuit at a specific vertex, much like [`IsHamiltonian.exists_isHamiltonianCycle`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Hamiltonian.html#SimpleGraph.IsHamiltonian.exists_isHamiltonianCycle) in Hamiltonian graphs.
+
+ESTIMATED CHANGES
+Modified Mathlib/Combinatorics/SimpleGraph/Trails.lean
++ theorem SimpleGraph.IsEulerian.connected_iff_forall_not_isIsolated
++ theorem SimpleGraph.IsEulerian.connected_of_forall_not_isIsolated
++ theorem SimpleGraph.IsEulerian.even_degree
++ theorem SimpleGraph.IsEulerian.exists_isEulerian_of_not_isIsolated
++ theorem SimpleGraph.IsEulerian.exists_isEulerian_of_preconnected
++ structure SimpleGraph.IsEulerian
++ theorem SimpleGraph.Preconnected.isEulerian_iff_exists_isEulerian
++ theorem SimpleGraph.Walk.IsEulerian.connected_iff_forall_not_isIsolated
++/- theorem SimpleGraph.Walk.IsEulerian.even_degree_iff
++ theorem SimpleGraph.Walk.IsEulerian.isCircuit_iff
++ theorem SimpleGraph.Walk.IsEulerian.mem_support_of_preconnected
++ theorem SimpleGraph.Walk.IsEulerian.of_bot
+- theorem SimpleGraph.Walk.isEulerian_of_bot
++ theorem SimpleGraph.Walk.isEulerian_rotate
++ theorem SimpleGraph.isEulerian_and_ne_bot_iff
++ theorem SimpleGraph.isEulerian_iff
++ theorem SimpleGraph.isEulerian_iff_exists_isEulerian_of_not_isIsolated
+
+
+
+2026-12-07 18:06:32 d7869cb
+
+feat(Data/Fin/Tuple): add Fin.cons_cons_comp_swap_zero_one (#45513)
+`Fin.cons_cons_comp_swap_zero_one` shows that composing `cons x (cons y q)` with the transposition swapping 0 and 1 yields `cons y (cons x q)`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Data/Fin/Tuple/Basic.lean
++ theorem Fin.cons_cons_comp_swap_zero_one
+Modified Mathlib/Data/Fin/VecNotation.lean
+
+
+
+
+2026-12-07 16:45:55 475d1b9
+
+perf(Tactic/Inclusion): return `.singleton` interval for exact dyadic ratioanals (#47014)
+This PR changes `rat` and `natDiv` of the interval arithmetic tactic to return a `.singleton` interval instead of an `.Icc lower upper` when the input is an exact dyadic (at the `prec`-level).
+
+ESTIMATED CHANGES
+Modified Mathlib/Tactic/Inclusion/Extension/IntervalDyadicReal/Rational.lean
+
+
+
+
+2026-12-07 14:25:26 28bb8e1
+
+chore(CounterExamples/AharoniKorman): remove `set_option` (#47003)
+Remove uses of `set_option backward.isDefEq.respectTransparency false` and unused attributes.
+
+ESTIMATED CHANGES
+Modified Counterexamples/AharoniKorman.lean
+
+
+
+
+2026-12-07 14:13:46 a4896d2
+
+feat(MeasureTheory): generalize Dirac measure lemmas (#46444)
+Add generalised versions (mostly about weakening measurability hypotheses) of several lemmas about Dirac measures. 
+One thing to note: Throughout the measure theory part of the library there has been inconsistency on whether or not we should have two versions of lemmas, one which assumes `AEMeasurable` and `NullMeasurableSet` where possible and one that assumes the more convenient `Measurable` and `MeasurableSet`. My general preference has been to be in favour of duplication unless this was systematically fixed throughout the library, but I don't feel strongly about this so I am happy to replace the weaker versions instead of adding new lemmas. This does not apply to the lemmas that were generalised assuming `MeasurableSingletonClass` (since this can use typeclass inference).
+
+ESTIMATED CHANGES
+Modified Mathlib/MeasureTheory/Constructions/Dieudonne.lean
+
+Modified Mathlib/MeasureTheory/Constructions/Polish/Basic.lean
+
+Modified Mathlib/MeasureTheory/Measure/Dirac/Basic.lean
++ theorem MeasureTheory.Measure.dirac_apply
++ theorem MeasureTheory.Measure.dirac_real_apply
++/- theorem MeasureTheory.Measure.map_dirac'
++/- theorem MeasureTheory.Measure.map_dirac
++ theorem MeasureTheory.Measure.map_dirac₀
++ theorem MeasureTheory.ae_dirac_eq'
++/- theorem MeasureTheory.ae_dirac_eq
++ theorem MeasureTheory.ae_dirac_iff₀
++ theorem MeasureTheory.ae_eq_dirac₀
++ theorem MeasureTheory.aemeasurable_dirac'
++/- theorem MeasureTheory.dirac_eq_one_iff_mem
++ theorem MeasureTheory.dirac_eq_one_iff_mem₀
++/- theorem MeasureTheory.dirac_eq_zero_iff_notMem
++ theorem MeasureTheory.dirac_eq_zero_iff_notMem₀
++/- theorem MeasureTheory.mem_ae_dirac_iff
++ theorem MeasureTheory.mem_ae_dirac_iff₀
++/- theorem MeasureTheory.mutuallySingular_dirac
++ theorem MeasureTheory.mutuallySingular_dirac_iff
++ theorem MeasureTheory.mutuallySingular_dirac_of_measure_eq_zero
++ theorem MeasureTheory.nullMeasurableSet_dirac'
++ theorem MeasureTheory.nullMeasurableSet_dirac
++ theorem MeasureTheory.restrict_dirac_eq_smul
++ theorem MeasureTheory.restrict_dirac₀
+Modified Mathlib/MeasureTheory/Measure/Dirac/Def.lean
+- theorem MeasureTheory.Measure.dirac_apply
++ theorem MeasureTheory.Measure.dirac_apply₀
+- theorem MeasureTheory.Measure.dirac_real_apply
++ theorem MeasureTheory.Measure.dirac_real_apply₀
+Modified Mathlib/MeasureTheory/Measure/Typeclasses/ZeroOne.lean
++ theorem MeasureTheory.IsZeroOneMeasure.restrict_eq_smul
+Modified Mathlib/Probability/Distributions/Bernoulli.lean
++/- theorem ProbabilityTheory.map_bernoulliMeasure
+Modified Mathlib/Probability/Distributions/Binomial.lean
++/- theorem ProbabilityTheory.map_cast_binomial_eq_sum_dirac
+
+
+
+2026-12-07 13:34:16 3db82c9
+
+chore(Algebra/MonoidAlgebra/MapDomain): a few cleanups (#46937)
+A few cleanups in `MonoidAlgebra/MapDomain.lean` that I noticed while working on #46810.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/MonoidAlgebra/MapDomain.lean
+
+
+
+
+2026-12-07 13:21:44 d4d1b20
+
+feat(Algebra/MonoidAlgebra/Grading): generalize `CommSemiring` to `Semiring` (#47059)
+It was found by coincidence.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/MonoidAlgebra/Grading.lean
++/- theorem AddMonoidAlgebra.single_mem_grade
++/- theorem AddMonoidAlgebra.single_mem_gradeBy
+
+
+
+2026-12-07 11:53:23 d22dddb
+
+feat(Analysis/Polynomial): Cauchy index and changes of sign (#46456)
+This PR relates the Cauchy index of a rational function on `(a, b)` to changes of sign at the
+endpoints. The main results are:
+* `RatFunc.two_mul_cauchyIndex_inv_toRatFunc`: the Cauchy index of `1 / p` on `(a, b)` is half the
+  change of sign of `p` between `a` and `b`;
+* `RatFunc.two_mul_cauchyIndex_div_add_cauchyIndex_div`: the Cauchy indices of `q / p` and `p / q`
+  on `(a, b)` add up to half the change of sign of `p * q` between `a` and `b`.
+This is the fifth PR of a series formalising the Sturm-Tarski theorem, following #43783 
+(`List.signVariations`), #43954 (`Polynomial.sturmSeq`), #44248 (`Polynomial.signRight`)
+and #45053.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Polynomial/CauchyIndex.lean
+- theorem RatFunc.cauchyIndex_add_algebraMap
++ theorem RatFunc.cauchyIndex_add_cauchyIndex_inv
++ theorem RatFunc.cauchyIndex_add_jump_add_cauchyIndex
++ theorem RatFunc.cauchyIndex_add_toRatFunc
+- theorem RatFunc.cauchyIndex_algebraMap
+- theorem RatFunc.cauchyIndex_algebraMap_add
++ theorem RatFunc.cauchyIndex_congr_of_eval_denom_ne_zero
++ theorem RatFunc.cauchyIndex_div_add_cauchyIndex_div
++/- theorem RatFunc.cauchyIndex_div_mod
++ theorem RatFunc.cauchyIndex_div_toRatFunc
++ theorem RatFunc.cauchyIndex_eq_zero_of_forall_eval_denom_ne_zero
++ theorem RatFunc.cauchyIndex_eq_zero_of_le
++/- theorem RatFunc.cauchyIndex_neg
+- theorem RatFunc.cauchyIndex_of_le
++/- theorem RatFunc.cauchyIndex_smul
++ theorem RatFunc.cauchyIndex_toRatFunc
++ theorem RatFunc.cauchyIndex_toRatFunc_add
++/- theorem RatFunc.cauchyIndex_zero
+- theorem RatFunc.jump_add_algebraMap
++ theorem RatFunc.jump_add_jump_inv
++ theorem RatFunc.jump_add_toRatFunc
+- theorem RatFunc.jump_algebraMap
+- theorem RatFunc.jump_algebraMap_add
+- theorem RatFunc.jump_algebraMap_mul
++ theorem RatFunc.jump_div_add_jump_div
++ theorem RatFunc.jump_div_toRatFunc
++ theorem RatFunc.jump_inv_toRatFunc
++ theorem RatFunc.jump_mul
++/- theorem RatFunc.jump_neg
++/- theorem RatFunc.jump_smul
++ theorem RatFunc.jump_toRatFunc
++ theorem RatFunc.jump_toRatFunc_add
++ theorem RatFunc.jump_toRatFunc_mul
++/- theorem RatFunc.jump_zero
++ theorem RatFunc.two_mul_cauchyIndex_add_cauchyIndex_inv
++ theorem RatFunc.two_mul_cauchyIndex_div_add_cauchyIndex_div
++ theorem RatFunc.two_mul_cauchyIndex_inv_toRatFunc
+Modified Mathlib/FieldTheory/RatFunc/Basic.lean
+
+
+
+
+2026-12-07 10:24:19 e4b540f
+
+feat: applying Bernoulli measures to singletons (#45987)
+This PR was automatically created from PR #37794 by @EtienneC30 via a [review comment](https://github.com/leanprover-community/mathlib4/pull/37794#discussion_r4565268983) by @EtienneC30.
+
+ESTIMATED CHANGES
+Modified Mathlib/Probability/Distributions/Bernoulli.lean
++ theorem ProbabilityTheory.bernoulliMeasure_apply_singleton_left
++ theorem ProbabilityTheory.bernoulliMeasure_apply_singleton_right
++ theorem ProbabilityTheory.bernoulliMeasure_real_apply_singleton_left
++ theorem ProbabilityTheory.bernoulliMeasure_real_apply_singleton_right
+
+
+
+2026-12-07 10:16:21 88c6976
+
+feat: characterize infinite product measures through product of sets in a pi system (#45988)
+Provide a version of [pi_eq_generateFrom](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Constructions.html#pi_eq_generateFrom) for `infinitePi`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Probability/Independence/InfinitePi.lean
+
+Modified Mathlib/Probability/ProductMeasure.lean
++ theorem MeasureTheory.Measure.eq_infinitePi_generateFrom
++ theorem MeasureTheory.Measure.infinitePi_prod_infinitePi
+
+
+
+2026-12-07 10:16:17 f0023fb
+
+chore(MeasureTheory/ContinuousMapDense): drop `NormalSpace` assumption (#45945)
+Drop the `[NormalSpace α]` assumption from the four results on approximation in `ℒp` by compactly supported continuous functions (`MemLp.exists_hasCompactSupport_eLpNorm_sub_le` and its three variants). This theorem need `[RegularSpace α]`, which follows from `[WeaklyLocallyCompactSpace α]` and `[R1Space α]`. 
+Since `μ` is regular, it suffices to separate a compact set from the complement of an open neighbourhood, which is [`exists_continuous_one_zero_of_isCompact`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/UrysohnsLemma.html#exists_continuous_one_zero_of_isCompact) and needs no normality. The proof now uses this lemma directly instead of `exists_continuous_eLpNorm_sub_le_of_closed`.
+
+ESTIMATED CHANGES
+Modified Mathlib/MeasureTheory/Function/ContinuousMapDense.lean
++/- theorem BoundedContinuousFunction.toLp_denseRange
++/- theorem ContinuousMap.toLp_denseRange
+
+
+
+2026-12-07 10:09:21 2496be7
+
+chore: deprecate `IsSetBernoulli` (#46246)
+This is unnecessarily redundant with the `HasLaw` API.
+
+ESTIMATED CHANGES
+Modified Mathlib/Probability/Distributions/SetBernoulli.lean
++ theorem ProbabilityTheory.HasLaw.ae_subset_of_setBernoulli
+- theorem ProbabilityTheory.IsSetBernoulli.ae_subset
+
+
+
+2026-12-07 10:01:43 6d55721
+
+refactor: golf the ADE classification of `p⁻¹ + q⁻¹ + r⁻¹ > 1` (#46944)
+The existence of `grind` means this is enormously easier than it was in 2021.
+
+ESTIMATED CHANGES
+Modified Mathlib/NumberTheory/ADEInequality.lean
+
+
+
+
+2026-12-07 09:39:30 c96f28b
+
+feat(LinearAlgebra): add det and charpoly of an endomorphism preserving complementary submodules and simplify proofs (#45312)
+This PR adds the formulas for computing the determinant and the `charpoly`  of a linear map when there exist 
+two complementary sub-modules stable with respect of that map. With this new lemmas I simplify the proof of `finrank_maxGenEigenspace_zero_eq ` that do not require anymore the choice of a basis. 
+ It also adds the description of an endomorphism `f ` via the conjugation by `prodEquivOfIsCompl` as the product map of the restriction of `f` on the complementary sub-modules. 
+It also adds missing API for `.reflection` proving a simplification of the proof of `det_reflection` that do not requires the choice of a basis anymore. 
+<!-- Your PR title will become the first line of the commit message.
+In this box, the text above the `---` (if not empty) will be appended
+to the commit message, and can be used to give additional context or
+details. Please leave a blank newline before the `---`, otherwise GitHub
+will format the text above it as a title.
+For details on the "pull request lifecycle" in mathlib, please see:
+https://leanprover-community.github.io/contribute/index.html
+In particular, note that most reviewers will only notice your PR
+if it passes the continuous integration checks.
+Please ask for help on https://leanprover.zulipchat.com if needed.
+When merging, all the commits will be squashed into a single commit
+listing all co-authors.
+Co-authors in the squash commit are gathered from two sources:
+First, all authors of commits to this PR branch are included. Thus,
+one way to add co-authors is to include at least one commit authored by
+each co-author among the commits in the pull request. If necessary, you
+may create empty commits to indicate co-authorship, using commands like so:
+git commit --author="Author Name <author@email.com>" --allow-empty -m "add Author Name as coauthor"
+Second, co-authors can also be listed in lines at the very bottom of
+the commit message (that is, directly before the `---`) using the following format:
+If you are moving or deleting declarations, please include these lines
+at the bottom of the commit message (before the `---`, and also before
+any "Co-authored-by" lines) using the following format:
+Moves:
+- Vector.* -> List.Vector.*
+- ...
+Deletions:
+- Nat.bit1_add_bit1
+- ...
+Any other comments you want to keep out of the PR commit should go
+below the `---`, and placed outside this HTML comment, or else they
+will be invisible to reviewers.
+If this PR depends on other PRs, please list them below this comment,
+using the following format:
+- [ ] depends on: #abc [optional extra text]
+- [ ] depends on: #xyz [optional extra text]
+-->
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/Projection/Reflection.lean
++ theorem Submodule.mem_invtSubmodule_reflection
++ theorem Submodule.orthogonalComplement_mem_invtSubmodule_reflection
++ theorem Submodule.restrict_reflection_eq_id
++ theorem Submodule.restrict_reflection_orthogonalComplement_eq_neg_id
+Modified Mathlib/LinearAlgebra/Charpoly/ToMatrix.lean
++ theorem LinearMap.charpoly_eq_charpoly_restrict_mul_of_isCompl
+Modified Mathlib/LinearAlgebra/Determinant.lean
++ theorem LinearMap.det_eq_det_restrict_mul_of_isCompl
+Modified Mathlib/LinearAlgebra/Eigenspace/Zero.lean
+
+Modified Mathlib/LinearAlgebra/Projection.lean
++ theorem Submodule.conj_symm_prodEquivOfIsCompl_eq_prodMap_restrict
+
+
+
+2026-12-07 08:52:30 ef744b5
+
+feat(MeasureTheory): add AEMeasurable.of_measureSum (#46492)
+Adds `AEMeasurable.of_measureSum`, giving the forward implication of `aemeasurable_sum_measure_iff` without the countability hypothesis.
+
+ESTIMATED CHANGES
+Modified Mathlib/MeasureTheory/Measure/AEMeasurable.lean
++ theorem AEMeasurable.of_measureSum
+
+
+
+2026-12-07 07:15:21 22722dd
+
+feat(Combinatorics/HypergraphLike): add HypergraphLike class (#40204)
+Introduces `HypergraphLike V I E G`, an object-indexed incidence interface for developing common graph theory across different representations.
+Defines links and adjacency, incidence maps and fibers, and sets of incident vertices and edges. The basic API provides membership characterizations, fiber disjointness and union identities, and relationships between incidence data, links, and adjacency.
+Codex assisted with the initial implementation and review; the code was subsequently revised by me.
+The following is a longer write-up about what this PR is for, what this PR has, and why it is in this shape.
+## Considerations
+1. The main consideration for this PR is to create a common language different graph types can use to communicate their structure. The data in the type class is deliberately chosen to be as general as possible, accommodating hypergraphs, digraphs, simple graphs, and more.
+2. (Hyper)Graphs are used both as a setting in which vertices, edges, walks, and colorings live, and as an algebraic object that can be modified. These two viewpoints can sometimes be at odds with each other. This typeclass is an acknowledgement that these two viewpoints are different, and both need to be fully supported separately with explicit connection. `HypergraphLike` is the way to view a graph as a setting. Various different graph structures are ways to view a graph as an algebraic object.
+3. Graph theory has a lot of uses outside of graph theory. For example, group theory, topology, and more. The type class is designed to be easily applied to an arbitrary object that can be associated with a graph structure.
+## Contents
+The definition consists of:
+| Data | Meaning |
+| --- | --- |
+| `V`, `I`, `E` | Ambient types of vertex, incidence, and edge labels |
+| `V(G)`, `I(G)`, `E(G)` | The set of objects of the (hyper)graph structure |
+| `attach'`, `edgeMap'` | The vertex and edge assigned to each incidence |
+| `IsSource`, `IsTarget` | The directions in which an incidence can be traversed |
+Every incidence is a source, a target, or both. This allows directed and undirected incidences in the same object. Distinct incidences may belong to the same vertex and edge.
+`HypergraphLike` does not require the object to be a graph or hypergraph, or to be related to one. Any object can be associated with a (hyper)graph structure and use the graph theory API as such via a `HypergraphLike` instance. As a result, it is possible for an arbitrary object to be associated with a graph structure that it has nothing to do with.
+- **`Link G e u v`:** a traversal of `e` from `u` to `v`, retaining a source incidence and a distinct target incidence. Distinctness prevents entering and leaving an undirected edge through the same incidence.
+- **`IsLink` and `Adj`:** the existence of a link through a specified edge, and the existence of an edge linking two vertices.
+- **`attach` and `edgeMap`:** total extensions of the incidence maps when the corresponding types are nonempty.
+- **`edgeFiber` and `vertexFiber`:** the incidences belonging to an edge or vertex.
+- **`incVerts` and `incEdges`:** the vertices incident to an edge and the edges incident to a vertex.
+Apart from operations, graph API should be built on this type class. More specialized theories can add assumptions such as undirectedness, looplessness, or restrictions on the incidences of each edge. See PRs #43768, #43748 and more to come.
+## Design decisions
+### Why not require one concrete representation?
+Alternative approach to unify various graph structures is to have one very general hypergraph definition and put all possible API there. By extending the definition with other conditions, you can inherit all the API while describing the graph class you want.
+This is not used here because
+1. It either loses the expected extensionality or restricts which representations can use the API.
+2. The API can be inherited using the current instance method more generally (you don't need to `extend` the particular def to inherit them)
+3. These two approaches have virtually no difference in formalization cost.
+Asterisk for number 3 is that I have not tried to formalize every part of graph theory so it should be taken with a grain of salt. Nevertheless, I have not found cases where `extend` method reduces the formalization cost significantly.
+The generality of application is the strong suit of the current approach. The discussion that led to this PR started with efforts to unify different graph structures in Mathlib and future structures to be implemented. The instance method allows even more flexibility. We could talk about a group (with a chosen generating set) being `HypergraphLike` by associating it with a Cayley graph, a CW complex with its 1-skeleton graph, or a lattice with its Hasse graph, in the same manner `SimpleGraph` is `HypergraphLike`. With `extend`, these will require a separate, bespoke association with the appropriate graph structure.
+So, it suffices to argue that number 1 is true. The difficulty comes from the fact that the child structures have to contain additional data and therefore additional freedom that it really doesn't need. Consider two simple graphs `G` and `H`, each with vertex set `{u, v}` and single edge between them. In the naive approach where you define `SimpleGraph` like this:
+```lean
+structure SimpleGraph (ν ι ε : Type*) extends undirected ν ι ε, noMultiEdges ν ι ε ... where
+```
+Then, `G = H` may not hold. They could have different edge type, incidence type, edge set, incidence set, etc. That is, we have extensionality issue.
+The fix is to constrain further until simple graph structure uniquely determines the rest. Here is one possible definition:
+```lean
+structure SimpleGraph (ν : Type*) extends undirected ν (ν × ν) (Sym2 ν), noMultiEdges ν (ν × ν) (Sym2 ν) ... where
+  edgeMap'_eq (i) : edgeMap' i = Sym2.mk i.val.fst i.val.snd
+  attach'_eq (i) : attach' i = i.val.fst
+```
+Now, any `multigraph` that happens to be a simple graph cannot use `SimpleGraph` results without going through the normalization function, showing that normalization only changed the labels and showing that the normalization function preserves whatever properties, etc. Results that depend on simplicity should be available for arbitrary incidence representations satisfying simplicity, rather than only for a canonical `SimpleGraph` representation. This happens every time a canonical form is chosen to resolve extensionality issues.
+### Why per-object indexing?
+Indexing by graph type was something I have adopted from `HasAdj` PR (#35776) without critical thinking. In the discussion for `Quiver` (#45034), as soon as I wrote "HypergraphLike expects you to know the edge type before you know what graph you are working with.", I started to think why this is necessary. It is not.
+All the code I have about HypergraphLike can be migrated to per-object indexing very easily. The statements did get longer due to adding `HypergraphLike` instance to each graph object but virtually all proofs worked without any changes.
+Philosophically, it makes the role of `HypergraphLike` clearer. `HypergraphLike` is defined to have one common language between different graph structures and that common language is the label types and incidence data. Merely belonging to the same Lean type should not impose additional uniformity. Where a result needs shared labels or compatible incidence maps, it can state those requirements explicitly.
+In the cases of `Quiver`, it can be supported by `HypergraphLike` as now we supply the edge type along with the specific `Quiver` instance, not before.
+Another benefit is that you can use `HypergraphLike` even when not all elements of a type can be interpreted as a graph. This aligns with the rest of the type class hierarchy being built on `HypergraphLike`. (#43768, #43748) `G : Graph V E` could happen to be a simple graph. A subset of a plane could be graph-like.
+### Why ambient labels and support sets?
+The `id` function holds a special place in our heads. Consider `G`, K4 graph with vertex set `{1, 2, 3, 4}`, and `H`, K5 graph with vertex set `{1, 2, 3, 4, 5}`. Remove edge `s(1, 2)` from `H`. Up to isomorphism, `G` is still a subgraph of `H`. But, with respect to the `id` function, `G` is no longer a subgraph of `H`.
+Without support sets, the vertex set is the whole type, so graphs on different vertex sets live on different types. Then only embeddings can be stated, and you lose the labelled subgraph relation. That is, without some special treatment for subtypes, `HypergraphLike` will say `G` is a subgraph of `H` as there exists embedding of `G` into `H`.
+Support sets in the type class are exactly the mechanism that allows "special treatment" for subtypes.
+## Related work (Not dependency)
+- #36743
+- [HasAdj discussion](https://leanprover.zulipchat.com/#narrow/channel/252551-graph-theory/topic/HasAdj/with/575843445)
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Added Mathlib/Combinatorics/HypergraphLike/Basic.lean
++ theorem HypergraphLike.Adj.left_mem_vertexSet
++ theorem HypergraphLike.Adj.right_mem_vertexSet
++ def HypergraphLike.Adj
++ theorem HypergraphLike.IsLink.adj
++ theorem HypergraphLike.IsLink.edge_mem_edgeSet
++ theorem HypergraphLike.IsLink.left_mem_incVerts
++ theorem HypergraphLike.IsLink.left_mem_vertexSet
++ theorem HypergraphLike.IsLink.mem_incEdges_left
++ theorem HypergraphLike.IsLink.mem_incEdges_right
++ theorem HypergraphLike.IsLink.right_mem_incVerts
++ theorem HypergraphLike.IsLink.right_mem_vertexSet
++ def HypergraphLike.IsLink
++ theorem HypergraphLike.IsSource.mem_incs
++ theorem HypergraphLike.IsTarget.mem_incs
++ theorem HypergraphLike.Link.attach_source
++ theorem HypergraphLike.Link.attach_target
++ theorem HypergraphLike.Link.edgeMap_source
++ theorem HypergraphLike.Link.edgeMap_target
++ theorem HypergraphLike.Link.edge_mem_edgeSet
++ theorem HypergraphLike.Link.isLink
++ theorem HypergraphLike.Link.left_mem_vertexSet
++ theorem HypergraphLike.Link.right_mem_vertexSet
++ structure HypergraphLike.Link
++ theorem HypergraphLike.adj_iff_exists_incidence
++ theorem HypergraphLike.attach_mem_incVerts
++ theorem HypergraphLike.attach_mem_verts
++ theorem HypergraphLike.biUnion_edgeFiber
++ theorem HypergraphLike.biUnion_vertexFiber
++ def HypergraphLike.edgeFiber
++ theorem HypergraphLike.edgeFiber_eq_inter_preimage
++ theorem HypergraphLike.edgeFiber_of_notMem_edges
++ theorem HypergraphLike.edgeFiber_subset_incs
++ theorem HypergraphLike.edgeMap_mem_edges
++ theorem HypergraphLike.edgeMap_mem_incEdges
++ theorem HypergraphLike.edges_nonempty_of_incs_nonempty
++ theorem HypergraphLike.iUnion_edgeFiber
++ theorem HypergraphLike.iUnion_vertexFiber
++ def HypergraphLike.incEdges
++ theorem HypergraphLike.incEdges_eq_empty
++ theorem HypergraphLike.incEdges_eq_image
++ theorem HypergraphLike.incEdges_nonempty
++ theorem HypergraphLike.incEdges_of_notMem_verts
++ theorem HypergraphLike.incEdges_subset_edges
++ def HypergraphLike.incVerts
++ theorem HypergraphLike.incVerts_eq_empty
++ theorem HypergraphLike.incVerts_eq_image
++ theorem HypergraphLike.incVerts_nonempty
++ theorem HypergraphLike.incVerts_of_notMem_edges
++ theorem HypergraphLike.incVerts_subset_verts
++ theorem HypergraphLike.incs_eq_empty_of_edges_eq_empty
++ theorem HypergraphLike.incs_eq_empty_of_verts_eq_empty
++ theorem HypergraphLike.isLink_attach
++ theorem HypergraphLike.isLink_iff_exists_incidence
++ theorem HypergraphLike.mem_edgeFiber
++ theorem HypergraphLike.mem_edges_of_mem_edgeFiber
++ theorem HypergraphLike.mem_edges_of_mem_incVerts
++ theorem HypergraphLike.mem_incEdges
++ theorem HypergraphLike.mem_incEdges_iff_exists_incidence
++ theorem HypergraphLike.mem_incVerts_iff_exists_incidence
++ theorem HypergraphLike.mem_vertexFiber
++ theorem HypergraphLike.mem_verts_of_mem_incEdges
++ theorem HypergraphLike.mem_verts_of_mem_vertexFiber
++ theorem HypergraphLike.not_adj_of_left_notMem_verts
++ theorem HypergraphLike.not_adj_of_right_notMem_verts
++ theorem HypergraphLike.not_isLink_of_notMem_edges
++ theorem HypergraphLike.pairwise_disjoint_edgeFiber
++ theorem HypergraphLike.pairwise_disjoint_vertexFiber
++ theorem HypergraphLike.val_attach'
++ theorem HypergraphLike.val_edgeMap'
++ def HypergraphLike.vertexFiber
++ theorem HypergraphLike.vertexFiber_eq_inter_preimage
++ theorem HypergraphLike.vertexFiber_of_notMem_verts
++ theorem HypergraphLike.vertexFiber_subset_incs
++ theorem HypergraphLike.verts_nonempty_of_incs_nonempty
+
+
+
 2026-12-07 01:55:28 4db97fd
 
 feat(Analysis/SchwartzMap): missing lemmas about inverse Fourier transform (#43461)
