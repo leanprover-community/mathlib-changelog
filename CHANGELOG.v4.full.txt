@@ -1,3 +1,479 @@
+2026-12-10 03:28:06 b6cd884
+
+feat: generalize the weak representation theorem to `LinearMap.IsWeak` (#46906)
+Use the `LinearMap.IsWeak` type class more, in places where we currently assume `WeakBilin`. This strictly generalizes the existing results, because `WeakBilin.pairing` already has an `IsWeak` instance.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/LocallyConvex/WeakDual.lean
++ theorem LinearMap.IsWeak.hasBasis_nhds_zero
++ theorem LinearMap.IsWeak.locallyConvexSpace
++ theorem LinearMap.IsWeak.withSeminorms
++/- theorem LinearMap.dualEmbedding_surjective
+- theorem LinearMap.mem_span_iff_continuous_of_finite
+Modified Mathlib/Analysis/Normed/Module/WeakDual.lean
++/- def WeakDual.seminormFamily
+Modified Mathlib/Topology/Algebra/Module/IsWeak.lean
+
+
+
+
+2026-12-09 21:40:45 58222e8
+
+feat: the integrals of a vector-valued bounded continuous function converge along a converging family of finite measures (#46483)
+This is true by definition for real-valued functions, but not obvious for vector-valued functions (especially in infinite dimension). We obtain the result in full generality by approximating the function by a sum of one-dimensional functions on a set of large measure, using a partition of unity on a compact set which is reached with probability close to one.
+
+ESTIMATED CHANGES
+Modified Mathlib/MeasureTheory/Measure/FiniteMeasure.lean
++ theorem MeasureTheory.FiniteMeasure.continuous_integral
+- theorem MeasureTheory.FiniteMeasure.continuous_integral_boundedContinuousFunction
+- theorem MeasureTheory.FiniteMeasure.continuous_integral_continuousMap
++ theorem MeasureTheory.FiniteMeasure.continuous_integral_of_compactSpace
++ theorem MeasureTheory.FiniteMeasure.continuous_integral_of_continuous_of_compactSpace
++ theorem MeasureTheory.FiniteMeasure.continuous_integral_of_continuous_of_norm_le
++ theorem MeasureTheory.FiniteMeasure.tendsto_integral
++ theorem MeasureTheory.FiniteMeasure.tendsto_integral_of_aestronglyMeasurable
++ theorem MeasureTheory.FiniteMeasure.tendsto_integral_of_compactSpace
++ theorem MeasureTheory.FiniteMeasure.tendsto_integral_of_continuous_of_compactSpace
++ theorem MeasureTheory.FiniteMeasure.tendsto_integral_of_continuous_of_norm_le
+
+
+
+2026-12-09 21:32:28 5d8b585
+
+ci: install elan with elan-init.ps1 on Windows in lake_cache_publish (#47152)
+The Windows `consume` job of `lake_cache_publish.yml` fails on master ([run 48398713028](https://github.com/leanprover-community/mathlib4/actions/runs/48398713028)). On Windows, `elan-init.sh` unpacks the installer with `unzip`. The `windows-latest` runner image 20261207 has Git for Windows 2.56.1.windows.2, which does not ship `unzip` ([git-for-windows/git#6585](https://github.com/git-for-windows/git/issues/6585)).
+On Windows, the job installs elan with `elan-init.ps1` at the same elan commit. This script unpacks the installer with PowerShell. Linux and macOS use `elan-init.sh`.
+[leanprover/elan#226](https://github.com/leanprover/elan/pull/226) fixes `elan-init.sh` for Windows. When it merges, the job can return to one step with a new `ELAN_COMMIT`.
+[Run 48405435661](https://github.com/leanprover-community/mathlib4/actions/runs/48405435661) of the scratch area passes on Linux, macOS and Windows with this change.
+🤖
+
+ESTIMATED CHANGES
+Modified .github/workflows/lake_cache_publish.yml
+
+
+
+
+2026-12-09 20:18:38 7fda236
+
+ci: publish lake cache artifacts and mappings for master commits (#46284)
+This PR adds `lake_cache_publish.yml`, which publishes Lake's cache for every master commit to the bucket that `https://lakecache.mathlib.org` serves.
+- [x] depends on: #46262
+The workflow runs after each successful master build of "continuous integration", like `export_crossrefs.yml`, so a master build does not pay for it. For this trigger, only master's copy of the workflow runs, on master commits.
+- `stage` runs on a `pr` runner in the landrun sandbox of `build_template.yml` without credentials. It hydrates the build from the legacy cache and records the mappings of mathlib and of each dependency with `lake build -o` (no compilation here as everything is cached).
+- `publish` uploads the staged packages with `lake exe cache put --lake-cache`. The cache broker gives it a short-lived credential under the environment `lake-cache-upload-master`.
+- `consume` builds a downstream project that requires mathlib at the published commit, on Linux, macOS and Windows, with `MATHLIB_USE_LAKE_CACHE=1` and Lake's defaults. It first builds one module after `lake exe cache get Partial`, which writes only the mappings, and then the whole project after `lake exe cache get`. 
+- `report_failure` posts to the Zulip stream `ecosystem infrastructure` when a job fails on master.
+We also let `ci-dev/*` runs these same jobs on the branch head but against "scratch" resources: the environment `lake-cache-upload-scratch` and a "non-production" scratch bucket.
+`Cache/README.md` marks Lake's cache as experimental.
+[Run 48324820726](https://github.com/leanprover-community/mathlib4/actions/runs/48324820726) of the scratch area passes on the code of this PR.
+🤖
+
+ESTIMATED CHANGES
+Added .github/workflows/lake_cache_publish.yml
+
+Modified Cache/README.md
+
+Modified docs/workflows.md
+
+
+
+
+2026-12-09 19:34:12 0fa285c
+
+feat(Order/Lattice): generic membership lemmas under lattice operations (#44353)
+* Add generic lemmas relating membership to lattice operations assuming `IsMemLE`
+* Tag these lemmas `membership`, and update a test
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/Basic/SetLike/Basic.lean
+
+Added Mathlib/Order/Lattice/SetLike.lean
++ theorem mem_of_mem_bot
++ theorem mem_of_mem_inf_left
++ theorem mem_of_mem_inf_right
++ theorem mem_sup_left
++ theorem mem_sup_right
++ theorem mem_top_of_mem
+Modified MathlibTest/SetLike.lean
+
+
+
+
+2026-12-09 18:02:38 12684b8
+
+refactor: simplified proofs in IsCyclotomicExtension.Rat using new interval arithmetic extensions (#47141)
+This PR simplifies some proofs for certain cyclotomic extensions being PID using the new interval arithmetic extensions.
+
+ESTIMATED CHANGES
+Modified Mathlib/NumberTheory/NumberField/Cyclotomic/PID.lean
+
+
+
+
+2026-12-09 18:02:34 7e98546
+
+chore: golf, mostly using `gcongr` and `grw` (#46967)
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Analytic/Composition.lean
+
+Modified Mathlib/Analysis/Analytic/Constructions.lean
+
+Modified Mathlib/Analysis/Analytic/Inverse.lean
+
+Modified Mathlib/Analysis/Calculus/Deriv/Slope.lean
+
+Modified Mathlib/Analysis/Calculus/FDeriv/Measurable.lean
+
+Modified Mathlib/Analysis/Complex/CauchyIntegral.lean
+
+Modified Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Basic.lean
+
+Modified Mathlib/Analysis/Distribution/TemperateGrowth.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/NormPow.lean
+
+Modified Mathlib/Analysis/Normed/Algebra/GelfandMazur.lean
+
+Modified Mathlib/Analysis/Normed/Module/Dual.lean
+
+Modified Mathlib/Analysis/Normed/Module/PiTensorProduct/InjectiveSeminorm.lean
+
+Modified Mathlib/Analysis/Normed/Module/Seminorm/Basic.lean
+
+Modified Mathlib/Analysis/Normed/Operator/Banach.lean
+
+Modified Mathlib/Analysis/Normed/Ring/Basic.lean
+
+Modified Mathlib/Analysis/Normed/Unbundled/FiniteExtension.lean
+
+Modified Mathlib/Analysis/PSeries.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/FrullaniIntegral.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Gaussian/GaussianIntegral.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Log/Summable.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Pow/Asymptotics.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Pow/Real.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Extremal.lean
+
+Modified Mathlib/Analysis/SpecificLimits/Normed.lean
+
+Modified Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean
+
+Modified Mathlib/Combinatorics/Enumerative/Pentagonal/EulerFunction.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Extremal/ErdosStoneSimonovits.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Regularity/Uniform.lean
+
+Modified Mathlib/MeasureTheory/Function/Jacobian.lean
+
+Modified Mathlib/MeasureTheory/Function/LpOrder.lean
+
+Modified Mathlib/MeasureTheory/Function/UniformIntegrable.lean
+
+Modified Mathlib/MeasureTheory/Integral/Bochner/L1.lean
+
+Modified Mathlib/MeasureTheory/Integral/Bochner/VitaliCaratheodory.lean
+
+Modified Mathlib/MeasureTheory/Integral/FinMeasAdditive.lean
+
+Modified Mathlib/MeasureTheory/Integral/IntervalIntegral/MeanValue.lean
+
+Modified Mathlib/MeasureTheory/Integral/SetToL1/L1.lean
+
+Modified Mathlib/MeasureTheory/Integral/TorusIntegral.lean
+
+Modified Mathlib/MeasureTheory/Measure/AddContent.lean
+
+Modified Mathlib/MeasureTheory/Measure/Sub.lean
+
+Modified Mathlib/MeasureTheory/Measure/Tight.lean
+
+Modified Mathlib/MeasureTheory/OuterMeasure/OfAddContent.lean
+
+Modified Mathlib/NumberTheory/LSeries/SumCoeff.lean
+
+Modified Mathlib/NumberTheory/Modular.lean
+
+Modified Mathlib/NumberTheory/ModularForms/JacobiTheta/TwoVariable.lean
+
+Modified Mathlib/NumberTheory/NumberField/CanonicalEmbedding/ConvexBody.lean
+
+Modified Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean
+
+Modified Mathlib/NumberTheory/Ostrowski.lean
+
+Modified Mathlib/NumberTheory/Transcendental/Lindemann/AnalyticalPart.lean
+
+Modified Mathlib/Probability/Martingale/Basic.lean
+
+Modified Mathlib/Probability/StrongLaw.lean
+
+Modified Mathlib/RingTheory/Polynomial/Basic.lean
+
+Modified Mathlib/SetTheory/Cardinal/Arithmetic.lean
+
+Modified Mathlib/Topology/Algebra/MetricSpace/Lipschitz.lean
+
+Modified Mathlib/Topology/Algebra/Order/Field.lean
+
+Modified Mathlib/Topology/EMetricSpace/BoundedVariation.lean
+
+Modified Mathlib/Topology/MetricSpace/BundledFun.lean
+
+Modified Mathlib/Topology/MetricSpace/GromovHausdorff.lean
+
+Modified Mathlib/Topology/MetricSpace/ThickenedIndicator.lean
+
+Modified Mathlib/Topology/TietzeExtension.lean
+
+
+
+
+2026-12-09 18:02:28 27a6aff
+
+feat(Combinatorics/Hypergraph): add restriction `x ≠ y` to hypergraph vertex and edge adjacency (#42226)
+
+ESTIMATED CHANGES
+Modified Mathlib/Combinatorics/Hypergraph/Basic.lean
+
+
+
+
+2026-12-09 16:16:00 4201618
+
+chore(Analysis/Convex): restore deleted files as deprecated (#47120)
+Restore 2 files deleted in #47119 as deprecated.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Added Mathlib/Analysis/Convex/Strong.lean
+
+Added Mathlib/Analysis/Convex/Uniform.lean
+
+
+
+
+2026-12-09 15:54:28 8fd1ab5
+
+chore(DomAct): fix a very small typo (#47134)
+
+ESTIMATED CHANGES
+Modified Mathlib/GroupTheory/GroupAction/DomAct/Basic.lean
+
+
+
+
+2026-12-09 15:08:06 89cf8df
+
+chore: deprecate `LinearMap.polarSubmodule` in favor of `Submodule.orthogonalBilin` (#46936)
+`LinearMap.polarSubmodule` has almost no API, it defines a `Submodule` by taking in a term of a type with some `SetLike` instance (evil), and is defined over less general spaces than `Submodule.orthogonalBilin`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/LocallyConvex/Polar.lean
++ theorem LinearMap.polar_span
++ theorem Submodule.coe_orthogonalBilin_eq_polar
++ theorem Submodule.coe_orthogonalBilin_span_eq_polar
+
+
+
+2026-12-09 15:00:11 abc5abc
+
+refactor(Algebra/Ring): rename IsSemireal property (#44619)
+* Rename field `IsSemireal.one_add_ne_zero` to the more descriptive `IsSemireal.one_add_ne_zero_of_isSumSq`.
+* Add `IsSumSq.one_add_ne_zero` alias and make use of dot notation.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Ring/Semireal/Basic.lean
+
+Modified Mathlib/Algebra/Ring/Semireal/Defs.lean
+
+
+
+
+2026-12-09 12:30:49 a7bad5a
+
+refactor(CategoryTheory/Monoidal): make CategoryTheory.Conv a one-field structure (#47012)
+Reduces defeq abuse and removes 5 `set_option backward.isDefEq.respectTransparency.types false` overrides.
+
+ESTIMATED CHANGES
+Modified Mathlib/CategoryTheory/Monoidal/Conv.lean
+- theorem CategoryTheory.Conv.mul_eq
+- theorem CategoryTheory.Conv.one_eq
++ structure CategoryTheory.Conv
+- def CategoryTheory.Conv
+Modified Mathlib/CategoryTheory/Monoidal/Hopf_.lean
+
+
+
+
+2026-12-09 12:15:23 4132e45
+
+chore(Analysis/Calculus/FDeriv/Add): use to_fun more (#47132)
+The `to_fun` attribute allows specifying the name of the generated declaration now: use this to auto-generate more lemmas.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Calculus/FDeriv/Add.lean
+- theorem differentiableAt_fun_neg_iff
+- theorem differentiableOn_fun_neg_iff
+- theorem differentiableWithinAt_fun_neg_iff
+- theorem differentiable_fun_neg_iff
+- theorem fderivWithin_fun_add
+- theorem fderivWithin_fun_const_smul
+- theorem fderivWithin_fun_neg
+- theorem fderivWithin_fun_sub
+- theorem fderiv_fun_add
+- theorem fderiv_fun_const_smul
+- theorem fderiv_fun_neg
+- theorem fderiv_fun_sub
++/- theorem fderiv_neg
+
+
+
+2026-12-09 11:30:36 e1e85cb
+
+chore(Analysis/Polynomial/CauchyIndex): automated extraction from #47113 (#47135)
+This PR was automatically created from PR #47113 by @tomaz1502 via a [review comment](https://github.com/leanprover-community/mathlib4/pull/47113#discussion_r4855666203) by @ocfnash.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Polynomial/CauchyIndex.lean
++ theorem RatFunc.sum_sign_eval_eq_cauchyIndex
+
+
+
+2026-12-09 10:38:21 4350c91
+
+feat(Tactic/Inclusion): add div and inv support to the `dyadic_interval` tactic (#46311)
+This PR adds support for division and inversion to the `dyadic_interval` tactic. The tactic now supports all field operations.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/Tactic.lean
+
+Added Mathlib/Tactic/Inclusion/Extension/IntervalDyadicReal/Division.lean
++ def Inclusion.IntervalDyadicReal.Dyadic.cdiv
++ def Inclusion.IntervalDyadicReal.Dyadic.fdiv
++ def Inclusion.IntervalDyadicReal.div
++ def Inclusion.IntervalDyadicReal.divBound
++ theorem Inclusion.IntervalDyadicReal.div_mem
++ theorem Inclusion.IntervalDyadicReal.fdiv_le
++ def Inclusion.IntervalDyadicReal.inv
++ theorem Inclusion.IntervalDyadicReal.inv_mem
++ theorem Inclusion.IntervalDyadicReal.le_cdiv
++ theorem Inclusion.IntervalDyadicReal.le_map_divBound
++ theorem Inclusion.IntervalDyadicReal.map_divBound_le
+Modified Mathlib/Tactic/Inclusion/Extension/IntervalDyadicReal/Dyadic.lean
+
+Modified Mathlib/Tactic/Inclusion/Extension/IntervalDyadicReal/Tactic.lean
+
+Modified MathlibTest/Tactic/Inclusion/Basic.lean
+
+Modified MathlibTest/Tactic/Inclusion/Sqrt.lean
+
+
+
+
+2026-12-09 09:44:49 1877611
+
+refactor(Analysis/Calculus): generalize `add` to TVS (#47124)
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Calculus/FDeriv/Add.lean
+
+
+
+
+2026-12-09 08:39:56 174a779
+
+refactor(Analysis/Calculus): generalize `Affine` to TVS (#47126)
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Calculus/FDeriv/Affine.lean
+
+
+
+
+2026-12-09 07:33:17 d909ff0
+
+chore(Analysis/Convex): move material around (#47119)
+- split `Convex/Strong` into `Convex/Uniform/Function`,
+  `Convex/Strong/Basic`, and `Convex/Strong/InnerProductSpace`;
+- move `Convex/Uniform` to `Convex/Uniform/Space`.
+I'm going to add more material, and it wouldn't fit well in the current file structure.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Added Mathlib/Analysis/Convex/Strong/Basic.lean
++ def StrongConcaveOn
++ def StrongConvexOn
++ theorem strongConcaveOn_zero
++ theorem strongConvexOn_zero
+Added Mathlib/Analysis/Convex/Strong/InnerProductSpace.lean
++ theorem strongConcaveOn_iff_convex
++ theorem strongConvexOn_iff_convex
+Renamed Mathlib/Analysis/Convex/Strong.lean to Mathlib/Analysis/Convex/Uniform/Function.lean
+- def StrongConcaveOn
+- def StrongConvexOn
+- theorem strongConcaveOn_iff_convex
+- theorem strongConcaveOn_zero
+- theorem strongConvexOn_iff_convex
+- theorem strongConvexOn_zero
+Renamed Mathlib/Analysis/Convex/Uniform.lean to Mathlib/Analysis/Convex/Uniform/Space.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/Convex.lean
+
+
+
+
+2026-12-09 07:03:43 f66ebd6
+
+feat: `Nat.two_mul_choose_two` (#47121)
+This bit of missing API was surfaced in a [Tau Ceti review comment](https://github.com/TauCetiProject/TauCeti/pull/56334#discussion_r4851125200).
+
+ESTIMATED CHANGES
+Modified Mathlib/Data/Nat/Choose/Basic.lean
++ theorem Nat.two_mul_choose_two
+
+
+
+2026-12-09 06:30:03 403c309
+
+chore: adapt to leanprover-community/batteries#2017 (#45706)
+Adaptations for https://github.com/leanprover-community/batteries/pull/2017.
+The bot updates the Batteries dependency after successful Batteries CI.
+To contribute adaptations, open a PR against this branch from a fork of `leanprover-community/mathlib4-adaptations`, as described in the [Batteries contributor guide](https://github.com/leanprover-community/batteries#mathlib-adaptations).
+After the Batteries PR is merged, the bot restores the main dependency and marks this PR ready for review.
+
+ESTIMATED CHANGES
+Modified Mathlib/Data/Nat/Upto.lean
+
+Modified Mathlib/Data/Set/Image.lean
+
+Modified Mathlib/Data/Set/Piecewise.lean
+
+Modified Mathlib/Logic/Equiv/Set.lean
+
+Modified Mathlib/SetTheory/Lists.lean
+
+Modified lake-manifest.json
+
+
+
+
 2026-12-08 23:33:15 81afe3a
 
 feat(Cache): transfer lake's cache with `--lake-cache` (#46262)
