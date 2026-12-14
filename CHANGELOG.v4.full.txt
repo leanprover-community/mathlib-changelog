@@ -1,3 +1,196 @@
+2026-12-14 02:06:48 bcc0653
+
+chore: remove unnecessary set_option lines (#47326)
+I removed 15 unnecessary `set_option` line(s) across 13 file(s).
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Colimit/Ring.lean
+
+Modified Mathlib/AlgebraicGeometry/Modules/Sheaf.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/LinearPMap.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/l2Space.lean
+
+Modified Mathlib/Analysis/Normed/Lp/lpHolder.lean
+
+Modified Mathlib/LinearAlgebra/TensorProduct/Basic.lean
+
+Modified Mathlib/RingTheory/Frobenius.lean
+
+Modified Mathlib/RingTheory/GradedAlgebra/HomogeneousLocalization.lean
+
+Modified Mathlib/RingTheory/Ideal/Quotient/Operations.lean
+
+Modified Mathlib/RingTheory/QuasiFinite/Basic.lean
+
+Modified Mathlib/RingTheory/Smooth/NoetherianDescent.lean
+
+Modified Mathlib/Topology/Category/Profinite/Nobeling/Span.lean
+
+Modified Mathlib/Topology/Category/Profinite/Nobeling/Successor.lean
+
+
+
+
+2026-12-14 00:08:48 de120c1
+
+refactor(Analysis/Distribution): generalize density theorems (#45820)
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Calculus/BumpFunction/Basic.lean
+
+Modified Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean
++ theorem SchwartzMap.norm_fderiv_le_seminorm
++ theorem SchwartzMap.norm_sub_le_seminorm_mul_norm
+Modified Mathlib/Analysis/Distribution/SchwartzSpace/CompactSupport.lean
++/- theorem SchwartzMap.tendsto_seminorm_smulLeftCLM_comp_smul_sub
++/- theorem SchwartzMap.tendsto_smulLeftCLM_comp_smul
++ theorem SchwartzMap.tendsto_smulLeftCLM_comp_smul_sub
+
+
+
+2026-12-13 22:49:16 8c740df
+
+chore(RingTheory/Ideal/Maps): remove unused FunLike variables (#47153)
+These became obsolete with #46278.
+
+ESTIMATED CHANGES
+Modified Mathlib/RingTheory/Ideal/Maps.lean
+
+
+
+
+2026-12-13 22:12:08 66addde
+
+feat: continuous star homomorphisms between C⋆-rings are contractive (#46689)
+This shows that continuous star homomorphisms between C⋆-rings are always contractions. This may seem familiar (between C⋆-algebras, all star homomorphisms are contractions). The argument is slightly different though, and neither one can be used to immediately establish the other, but we factor out the lemma common to both arguments.
+This will be used in a follow-up PR to establish an instance of the `IsometricContinuousFunctionalCalculus` on `Unitization ℝ A`, whenever `A` has a non-unital one.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/CStarAlgebra/Basic.lean
++ theorem CStarRing.nnNorm_sq'
++ theorem CStarRing.nnNorm_sq
++ theorem CStarRing.norm_sq'
++ theorem CStarRing.norm_sq
++ theorem IsSelfAdjoint.iterate_mul_self
++ theorem IsSelfAdjoint.nnNorm_iterate_mul_self
++ theorem IsSelfAdjoint.norm_iterate_mul_self
++ theorem NonUnitalStarAlgHom.nnNorm_apply_le_of_isSelfAdjoint
+Modified Mathlib/Analysis/CStarAlgebra/Spectrum.lean
+
+Modified Mathlib/Analysis/CStarAlgebra/Unitization.lean
++ theorem NonUnitalStarAlgHom.nnNorm_apply_le_of_continuous
++ theorem NonUnitalStarAlgHom.norm_apply_le_of_continuous
+
+
+
+2026-12-13 21:35:55 374df6e
+
+feat: properties of predicates over balanced sets (#46926)
+If `s : Set 𝕜` is balanced, then `s` coincides with it's own preimage under the map `x ↦ (‖x‖ : 𝕜)`. Consequently, given any predicate `P : 𝕜 → Prop`, if `P x` holds for all `x ∈ s`, then `P ↑‖x‖` holds for all `x ∈ s`. If we restrict to antitone predicates `P : ℝ → Prop`, then `P x.re` holds for all `x ∈ s` if and only if `P ‖x‖` holds for all `x ∈ s`.
+This allows us to replace certain norm conditions with conditions on the real part, which is sometimes more convenient. In particular, we provide the following application for continuous linear functionals (which is also relatively easily proved without these lemmas):
+```lean
+lemma StrongDual.exists_lt_re_apply_of_lt_opNorm (φ : StrongDual 𝕜 E) {r : ℝ} (hr : r < ‖φ‖) :
+    ∃ x : E, ‖x‖ < 1 ∧ r < RCLike.re (φ x)
+```
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Normed/Module/RCLike/Basic.lean
++ theorem Balanced.forall_ofReal_norm
++ theorem Balanced.forall_re_iff_forall_norm
++ theorem Balanced.ofReal_norm_mem_iff
++ theorem Balanced.preimage_ofReal_norm
++ theorem StrongDual.exists_lt_re_apply_of_lt_opNorm
+
+
+
+2026-12-13 21:35:53 6d5aaf9
+
+feat(RingTheory/Henselian): add Hensel lemma for non-monic polynomials (#43082)
+In a ring `R` that is Henselian at an ideal `I`, a simple root modulo `I` lifts to a root in `R` even when the polynomial is not monic. 
+And for local ring, we prove two more equivalent description of the theorem [`HenselianLocalRing.TFAE`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Henselian.html#HenselianLocalRing.TFAE), see stacks project [04GG](https://stacks.math.columbia.edu/tag/04GG).
+
+ESTIMATED CHANGES
+Modified Mathlib/RingTheory/Henselian.lean
++ theorem HenselianLocalRing.exists_isRoot
++ theorem HenselianRing.exists_isRoot
+
+
+
+2026-12-13 21:23:01 6f04b30
+
+feat: define symmetric star rings (#47219)
+A symmetric star ring is one in which `star x * x` is quasiregular for every `x`. When the ring is unital this is equivalent to `1 + star x * x` being invertible for every `x`.
+A Banach ⋆-ℝ-algebra with a C⋆-norm is a real C⋆-algebra precisely when it is symmetric. The symmetry condition is entirely algebraic, but it is equivalent to a number of other conditions, including analytic conditions like monotonicity of the norm on nonnegative elements (i.e., `‖star x * x‖ ≤ ‖star x * x + star y * y‖`).
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/Algebra/Algebra/Spectrum/Quasispectrum.lean
++ theorem Commute.isQuasiregular_add_add_mul_iff
++ theorem MulOpposite.isQuasiregular_op_iff
++ theorem MulOpposite.isQuasiregular_unop_iff
+Added Mathlib/Algebra/Order/Star/Symmetric.lean
+
+Added Mathlib/Algebra/Star/Symmetric.lean
++ theorem IsSelfAdjoint.isQuasiregular_mul_self
++ theorem IsSelfAdjoint.isUnit_one_add_mul_self
++ theorem IsSymmetricStarRing.isUnit_two
++ theorem IsSymmetricStarRing.of_surjective
++ theorem isQuasiregular_mul_star_self
++ theorem isQuasiregular_star_mul_self_smul_star_mul_self
++ theorem isSymmetricStarRing_iff_forall_isUnit
++ theorem isUnit_one_add_mul_star_self
++ theorem isUnit_one_add_star_mul_self
++ theorem skewAdjoint.isQuasiregular_of_mem
++ theorem skewAdjoint.isUnit_one_add_of_mem
++ theorem skewAdjoint.isUnit_one_sub_of_mem
+
+
+
+2026-12-13 19:56:18 52e777f
+
+chore(RingTheory/Unramified/LocalRing): explain the backward.inferInstanceAs.wrap.data option (#44027)
+This PR adds a comment explaining why `FormallyUnramified.isField_quotient_map_maximalIdeal` needs `set_option backward.inferInstanceAs.wrap.data false`, and that the option can be removed once https://github.com/leanprover/lean4/issues/13408 (Kernel error for `inferInstanceAs` with let declarations) is fixed. A fix is proposed in https://github.com/leanprover/lean4/pull/15245.
+🤖 Prepared with Claude Code
+
+ESTIMATED CHANGES
+Modified Mathlib/RingTheory/Unramified/LocalRing.lean
+
+
+
+
+2026-12-13 18:09:16 fd1bbbf
+
+feat(RepresentationTheory): functoriality of Tate cohomology (#47028)
+This PR also adds `implicit_reducible` to `tateComplexFunctor` and `tateCohomologyFunctor`.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/Algebra/Group/Equiv/Defs.lean
++ theorem MulEquiv.symm_trans
+Modified Mathlib/Algebra/Group/Hom/Defs.lean
+
+Modified Mathlib/Algebra/Module/Submodule/Map.lean
++ theorem Submodule.mem_submoduleOf
+Modified Mathlib/RepresentationTheory/Homological/TateCohomology/Basic.lean
++ theorem Rep.tateNorm_comp_cochainsIso₀_hom
+Added Mathlib/RepresentationTheory/Homological/TateCohomology/Functoriality.lean
++ theorem TateCohomology.cochainsMap_comp
++ theorem TateCohomology.cochainsMap_congr
++ theorem TateCohomology.cochainsMap_id
++ theorem TateCohomology.map_comp
++ theorem TateCohomology.map_congr
++ theorem TateCohomology.map_id
+Modified Mathlib/RepresentationTheory/Intertwining.lean
++ theorem Representation.IntertwiningMap.mk_id
+Modified Mathlib/RepresentationTheory/Rep/Basic.lean
++/- theorem Rep.id_apply
+
+
+
 2026-12-13 01:50:38 52aa05e
 
 chore: adapt to leanprover-community/batteries#2136 (#47125)
