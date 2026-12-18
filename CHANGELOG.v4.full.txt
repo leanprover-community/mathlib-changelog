@@ -1,3 +1,1897 @@
+2026-12-18 01:59:23 59eeb89
+
+chore: bump toolchain to v4.38.0-rc1 (#47513)
+
+ESTIMATED CHANGES
+Modified Archive/Imo/Imo1962Q1.lean
+
+Modified Archive/Imo/Imo2006Q5.lean
+
+Modified Archive/RiemannStieltjes.lean
+
+Modified Counterexamples/AharoniKorman.lean
+
+Modified Mathlib/Algebra/DirectSum/Module.lean
+
+Modified Mathlib/Algebra/FreeMonoid/Basic.lean
+
+Modified Mathlib/Algebra/Group/End.lean
+
+Modified Mathlib/Algebra/Homology/Embedding/CochainComplex.lean
+
+Modified Mathlib/Algebra/Homology/SpectralObject/FirstPage.lean
+
+Modified Mathlib/Algebra/Homology/SpectralObject/HasSpectralSequence.lean
+
+Modified Mathlib/Algebra/Lie/Nilpotent.lean
+
+Modified Mathlib/Algebra/Order/BigOperators/Group/Finset.lean
+
+Modified Mathlib/AlgebraicGeometry/Morphisms/AffineAnd.lean
+
+Modified Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/RankNat.lean
+
+Modified Mathlib/Analysis/Calculus/ContDiff/Deriv.lean
+
+Modified Mathlib/Analysis/Calculus/FDeriv/Comp.lean
+
+Modified Mathlib/Analysis/Calculus/IteratedDeriv/Defs.lean
+
+Modified Mathlib/Analysis/Calculus/LocalExtr/Polynomial.lean
+
+Modified Mathlib/Analysis/Convex/Deriv.lean
+
+Modified Mathlib/Analysis/Meromorphic/TrailingCoefficient.lean
+
+Modified Mathlib/Analysis/ODE/PicardLindelof.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/ArithmeticGeometricMean.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/IntegralRepresentation.lean
+
+Modified Mathlib/Basic/ENNReal/Holder.lean
+
+Modified Mathlib/Basic/Rel.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/SequentialProduct.lean
+
+Modified Mathlib/CategoryTheory/Localization/Construction.lean
+
+Modified Mathlib/CategoryTheory/Shift/CommShiftTwo.lean
+
+Modified Mathlib/Combinatorics/Enumerative/Pentagonal/Ring.lean
+
+Modified Mathlib/Combinatorics/SetFamily/KruskalKatona.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Tutte.lean
+
+Modified Mathlib/Computability/TuringMachine/PostTuringMachine.lean
+
+Modified Mathlib/Data/Fin/Tuple/Sort.lean
+
+Modified Mathlib/Data/FinEnum.lean
+
+Modified Mathlib/Data/Fintype/Basic.lean
+
+Modified Mathlib/Data/Int/Init.lean
+
+Modified Mathlib/Data/List/Iterate.lean
+
+Modified Mathlib/Data/List/PeriodicityLemma.lean
+
+Modified Mathlib/Data/List/Shortlex.lean
+
+Modified Mathlib/Data/PFun.lean
+
+Modified Mathlib/Data/PNat/Xgcd.lean
+
+Modified Mathlib/Data/Prod/Basic.lean
+- theorem Prod.lex_iff
+Modified Mathlib/Data/Quot.lean
++/- def Trunc.{u}
+Modified Mathlib/Data/Set/Function.lean
+
+Modified Mathlib/Dynamics/BirkhoffSum/Basic.lean
+
+Modified Mathlib/Dynamics/Ergodic/MeasurePreserving.lean
+
+Modified Mathlib/FieldTheory/PerfectClosure.lean
+
+Modified Mathlib/GroupTheory/Perm/Centralizer.lean
+
+Modified Mathlib/GroupTheory/Perm/MaximalSubgroups.lean
+
+Modified Mathlib/Lean/Meta/RefinedDiscrTree/Basic.lean
+
+Modified Mathlib/LinearAlgebra/FiniteDimensional/Basic.lean
+
+Modified Mathlib/LinearAlgebra/LinearIndependent/Lemmas.lean
+
+Modified Mathlib/LinearAlgebra/RootSystem/Base.lean
+
+Modified Mathlib/Logic/Function/Iterate.lean
++/- theorem Function.iterate_succ'
++/- theorem Function.iterate_succ_apply'
++/- theorem Function.iterate_succ_apply
+- def Nat.iterate
+Modified Mathlib/MeasureTheory/Integral/IntervalAverage.lean
+
+Modified Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean
+
+Modified Mathlib/MeasureTheory/Integral/IntervalIntegral/MeanValue.lean
+
+Modified Mathlib/MeasureTheory/MeasurableSpace/Basic.lean
+
+Modified Mathlib/MeasureTheory/MeasurableSpace/Invariants.lean
+
+Modified Mathlib/MeasureTheory/Measure/QuasiMeasurePreserving.lean
+
+Modified Mathlib/Order/Filter/Tendsto.lean
+
+Modified Mathlib/Order/Interval/Lex.lean
+
+Modified Mathlib/Order/KonigLemma.lean
+
+Modified Mathlib/Order/Monotone/Defs.lean
+
+Modified Mathlib/Order/OrdContinuous.lean
+
+Modified Mathlib/Order/Prod/Lex/Basic.lean
+
+Modified Mathlib/Order/RelIso/Basic.lean
+
+Modified Mathlib/Probability/Kernel/IonescuTulcea/Traj.lean
+
+Modified Mathlib/RepresentationTheory/Coinduced.lean
+
+Modified Mathlib/RepresentationTheory/Homological/FiniteCyclic.lean
+
+Modified Mathlib/RingTheory/Polynomial/Resultant/Basic.lean
+
+Modified Mathlib/RingTheory/Polynomial/UniversalFactorizationRing.lean
+
+Modified Mathlib/RingTheory/Valuation/ValuativeRel/Basic.lean
+
+Modified Mathlib/RingTheory/WittVector/Domain.lean
+
+Modified Mathlib/SetTheory/Ordinal/Arithmetic.lean
+
+Modified Mathlib/SetTheory/Ordinal/Rank.lean
+
+Modified Mathlib/Tactic/Core.lean
+
+Modified Mathlib/Tactic/DeriveCountable.lean
+
+Modified Mathlib/Tactic/DeriveEncodable.lean
+
+Modified Mathlib/Tactic/GRewrite/Core.lean
+
+Modified Mathlib/Tactic/Linter/Style.lean
+
+Modified Mathlib/Tactic/Widget/Conv.lean
+
+Modified Mathlib/Topology/CWComplex/Classical/Basic.lean
+
+Modified Mathlib/Topology/CWComplex/Classical/Subcomplex.lean
+
+Modified Mathlib/Topology/Continuous.lean
+
+Modified Mathlib/Topology/ContinuousOn.lean
+
+Modified Mathlib/Topology/EMetricSpace/Lipschitz.lean
+
+Modified Mathlib/Util/Export.lean
+
+Modified MathlibTest/Algebra/Polynomial.lean
+
+Modified MathlibTest/DeriveToExpr.lean
+
+Modified MathlibTest/Linter/DeprecatedSyntax.lean
+
+Modified MathlibTest/Linter/Style.lean
+
+Modified MathlibTest/Linter/TextBased.lean
+
+Modified MathlibTest/Tactic/Inclusion/Basic.lean
+
+Modified MathlibTest/Tactic/Inclusion/NativeLinter.lean
+
+Modified MathlibTest/Widget/Conv.lean
+
+Modified lake-manifest.json
+
+Modified lean-toolchain
+
+
+
+
+2026-12-17 23:49:51 6766d27
+
+chore: deprecate `(E)NNReal.bot_eq_zero` (#46304)
+In favor of `bot_eq_zero` in the root namespace. We also golf a few proofs along the way.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Asymptotics/TVS.lean
+
+Modified Mathlib/Analysis/Normed/Lp/PiLp.lean
+
+Modified Mathlib/Basic/ENNReal/Basic.lean
+- theorem ENNReal.bot_eq_zero
+Modified Mathlib/Basic/NNReal/Defs.lean
+- theorem NNReal.bot_eq_zero
+Modified Mathlib/MeasureTheory/Group/FundamentalDomain.lean
+
+Modified Mathlib/MeasureTheory/Measure/SeparableMeasure.lean
+
+Modified Mathlib/Order/Filter/ENNReal.lean
+
+Modified Mathlib/Order/LiminfLimsup.lean
++/- theorem Filter.limsup_const_bot
++ theorem Filter.limsup_const_zero
+Modified Mathlib/Probability/Moments/Basic.lean
+
+Modified Mathlib/Topology/MetricSpace/HolderNorm.lean
++/- theorem eHolderNorm_of_isEmpty
+
+
+
+2026-12-17 21:09:10 a957979
+
+chore(Verso): migrate the citations in 321 more files to the `cite` role and enable Verso there (#47242)
+This PR switches 321 more files to Verso docstrings, as #47231 did for 400, converting their 725 bibliography citations to the `cite` role with the label conventions of #47241:
+- `[T][K]` becomes `{cite "K"}[T]`;
+- a bare `[K]` in running text becomes `{cite "K"}[Mac Lane–Moerdijk 1992]`, and the file's `## References` list gets an entry for `K` if it lacked one;
+- reference-list entries read `{cite "K"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_]`, with locators after the link.
+Other docstring changes are those Verso needs to render as Markdown did (`_x_` emphasis, escaped brackets, `url` and `library_note` roles, `` $`…` `` math). Also: `Rademacher.lean` cited Mattila's book under the key `Federer1996` and now uses `mattila1995`, and the `banasiak` bib entry gains the initial J.
+- [x] Changed docstrings elaborate without warnings and render in doc-gen as before, apart from citations, reference lists and note references.
+- [x] `lake build --wfail Mathlib Archive Counterexamples Wanted` and `lake exe lint-style`
+Not covered: 65 files (123 citations) needing other changes for Verso, including `Mathlib/Algebra/Jordan/Basic.lean`.
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+ESTIMATED CHANGES
+Modified Archive/MiuLanguage/Basic.lean
+
+Modified Counterexamples/DiscreteTopologyNonDiscreteUniformity.lean
+
+Modified Counterexamples/Phillips.lean
+
+Modified Mathlib/Algebra/Algebra/Operations.lean
+
+Modified Mathlib/Algebra/ContinuedFractions/Computation/Approximations.lean
+
+Modified Mathlib/Algebra/EuclideanDomain/Defs.lean
+
+Modified Mathlib/Algebra/Group/Ideal.lean
+
+Modified Mathlib/Algebra/Homology/LocalCohomology.lean
+
+Modified Mathlib/Algebra/Homology/SpectralObject/Basic.lean
+
+Modified Mathlib/Algebra/Homology/SpectralObject/Cycles.lean
+
+Modified Mathlib/Algebra/Homology/SpectralObject/Differentials.lean
+
+Modified Mathlib/Algebra/Homology/SpectralObject/EpiMono.lean
+
+Modified Mathlib/Algebra/Homology/SpectralObject/Page.lean
+
+Modified Mathlib/Algebra/Lie/Basic.lean
+
+Modified Mathlib/Algebra/Lie/CartanExists.lean
+
+Modified Mathlib/Algebra/Lie/Engel.lean
+
+Modified Mathlib/Algebra/Lie/Free.lean
+
+Modified Mathlib/Algebra/Lie/Rank.lean
+
+Modified Mathlib/Algebra/Lie/Semisimple/Defs.lean
+
+Modified Mathlib/Algebra/Lie/Weights/Chain.lean
+
+Modified Mathlib/Algebra/LieRinehartAlgebra/Defs.lean
+
+Modified Mathlib/Algebra/LieRinehartAlgebra/Quotient.lean
+
+Modified Mathlib/Algebra/LieRinehartAlgebra/StrictIdeal.lean
+
+Modified Mathlib/Algebra/Module/LinearMap/Polynomial.lean
+
+Modified Mathlib/Algebra/MvPolynomial/SchwartzZippel.lean
+
+Modified Mathlib/Algebra/NonAssoc/LieAdmissible/Defs.lean
+
+Modified Mathlib/Algebra/NonAssoc/PreLie/Basic.lean
+
+Modified Mathlib/Algebra/Order/Group/Ideal.lean
+
+Modified Mathlib/Algebra/Order/Group/Lattice.lean
+
+Modified Mathlib/Algebra/Order/Kleene.lean
+
+Modified Mathlib/Algebra/Order/Quantale.lean
+
+Modified Mathlib/Algebra/Order/Star/Basic.lean
+
+Modified Mathlib/Algebra/Quandle.lean
+
+Modified Mathlib/Algebra/Quaternion.lean
+
+Modified Mathlib/Algebra/SkewPolynomial/Basic.lean
+
+Modified Mathlib/Algebra/Vertex/VertexOperator.lean
+
+Modified Mathlib/AlgebraicGeometry/EllipticCurve/ModelsWithJ.lean
+
+Modified Mathlib/AlgebraicGeometry/EllipticCurve/NormalForms.lean
+
+Modified Mathlib/AlgebraicGeometry/EllipticCurve/VariableChange.lean
+
+Modified Mathlib/AlgebraicGeometry/Modules/Tilde.lean
+
+Modified Mathlib/AlgebraicGeometry/Pullbacks.lean
+
+Modified Mathlib/AlgebraicTopology/DoldKan/Equivalence.lean
+
+Modified Mathlib/AlgebraicTopology/DoldKan/Homotopies.lean
+
+Modified Mathlib/AlgebraicTopology/ModelCategory/BrownLemma.lean
+
+Modified Mathlib/AlgebraicTopology/Quasicategory/StrictBicategory.lean
+
+Modified Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Basic.lean
+
+Modified Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Inner/PushoutProduct.lean
+
+Modified Mathlib/AlgebraicTopology/SimplicialSet/Nerve.lean
+
+Modified Mathlib/Analysis/CStarAlgebra/Fuglede.lean
+
+Modified Mathlib/Analysis/CStarAlgebra/Module/Defs.lean
+
+Modified Mathlib/Analysis/Calculus/ContDiffHolder/Pointwise.lean
+
+Modified Mathlib/Analysis/Calculus/Rademacher.lean
+
+Modified Mathlib/Analysis/Complex/CanonicalDecomposition.lean
+
+Modified Mathlib/Analysis/Complex/ValueDistribution/Cartan.lean
+
+Modified Mathlib/Analysis/Complex/ValueDistribution/CharacteristicFunction.lean
+
+Modified Mathlib/Analysis/Complex/ValueDistribution/Deficiency/Basic.lean
+
+Modified Mathlib/Analysis/Complex/ValueDistribution/FirstMainTheorem.lean
+
+Modified Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Asymptotic.lean
+
+Modified Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Basic.lean
+
+Modified Mathlib/Analysis/Complex/ValueDistribution/LogDerivLemma.lean
+
+Modified Mathlib/Analysis/Complex/ValueDistribution/Proximity/Basic.lean
+
+Modified Mathlib/Analysis/Complex/ValueDistribution/Proximity/IntegralPresentation.lean
+
+Modified Mathlib/Analysis/Complex/ValueDistribution/SecondMainTheorem.lean
+
+Modified Mathlib/Analysis/Distribution/Distribution.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/Defs.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/NormDet.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/OfNorm.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/SingularValues.lean
+
+Modified Mathlib/Analysis/Matrix/Order.lean
+
+Modified Mathlib/Analysis/Normed/Affine/MazurUlam.lean
+
+Modified Mathlib/Analysis/Normed/Group/Completeness.lean
+
+Modified Mathlib/Analysis/Normed/Module/Bases.lean
+
+Modified Mathlib/Analysis/Normed/Module/MStructure.lean
+
+Modified Mathlib/Analysis/Normed/Operator/Fredholm/Basic.lean
+
+Modified Mathlib/Analysis/Normed/Operator/Perturbation/StrictByFinite.lean
+
+Modified Mathlib/Analysis/Normed/Unbundled/FiniteExtension.lean
+
+Modified Mathlib/Analysis/Normed/Unbundled/SpectralNorm.lean
+
+Modified Mathlib/Analysis/ODE/DiscreteGronwall.lean
+
+Modified Mathlib/Analysis/ODE/Gronwall.lean
+
+Modified Mathlib/Analysis/Polynomial/CauchyIndex.lean
+
+Modified Mathlib/Analysis/Polynomial/Sturm.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/IntegralRepresentation.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Order.lean
+
+Modified Mathlib/CategoryTheory/Abelian/Basic.lean
+
+Modified Mathlib/CategoryTheory/Abelian/OrthogonalClosed.lean
+
+Modified Mathlib/CategoryTheory/Abelian/Transfer.lean
+
+Modified Mathlib/CategoryTheory/Adhesive/Over.lean
+
+Modified Mathlib/CategoryTheory/Bicategory/Coherence.lean
+
+Modified Mathlib/CategoryTheory/Bicategory/Grothendieck.lean
+
+Modified Mathlib/CategoryTheory/CopyDiscardCategory/Basic.lean
+
+Modified Mathlib/CategoryTheory/EffectiveEpi/Basic.lean
+
+Modified Mathlib/CategoryTheory/Elements.lean
+
+Modified Mathlib/CategoryTheory/Enriched/Basic.lean
+
+Modified Mathlib/CategoryTheory/EquivalenceRelation.lean
+
+Modified Mathlib/CategoryTheory/FiberedCategory/Grothendieck.lean
+
+Modified Mathlib/CategoryTheory/Functor/Flat.lean
+
+Modified Mathlib/CategoryTheory/Functor/KanExtension/RestrictedYoneda.lean
+
+Modified Mathlib/CategoryTheory/Galois/Basic.lean
+
+Modified Mathlib/CategoryTheory/Galois/Decomposition.lean
+
+Modified Mathlib/CategoryTheory/Galois/Prorepresentability.lean
+
+Modified Mathlib/CategoryTheory/Generator/StrongGenerator.lean
+
+Modified Mathlib/CategoryTheory/Limits/ColimitLimit.lean
+
+Modified Mathlib/CategoryTheory/Limits/FilteredColimitCommutesProduct.lean
+
+Modified Mathlib/CategoryTheory/Limits/Indization/Category.lean
+
+Modified Mathlib/CategoryTheory/Limits/Indization/ParallelPair.lean
+
+Modified Mathlib/CategoryTheory/Limits/Presheaf.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/Equalizers.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/Pullback/PullbackObjObj.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/ZeroMorphisms.lean
+
+Modified Mathlib/CategoryTheory/MarkovCategory/Basic.lean
+
+Modified Mathlib/CategoryTheory/MarkovCategory/Positive.lean
+
+Modified Mathlib/CategoryTheory/Monoidal/Action/Basic.lean
+
+Modified Mathlib/CategoryTheory/Monoidal/Braided/Reflection.lean
+
+Modified Mathlib/CategoryTheory/Monoidal/Free/Coherence.lean
+
+Modified Mathlib/CategoryTheory/MorphismProperty/LocalEpi.lean
+
+Modified Mathlib/CategoryTheory/ObjectProperty/IsClosedUnderCardinalFilteredColimits.lean
+
+Modified Mathlib/CategoryTheory/ObjectProperty/OrthogonalLimits.lean
+
+Modified Mathlib/CategoryTheory/Presentable/Basic.lean
+
+Modified Mathlib/CategoryTheory/Presentable/CardinalDirectedPoset.lean
+
+Modified Mathlib/CategoryTheory/Presentable/CardinalFilteredPresentation.lean
+
+Modified Mathlib/CategoryTheory/Presentable/CardinalPure.lean
+
+Modified Mathlib/CategoryTheory/Presentable/Comma.lean
+
+Modified Mathlib/CategoryTheory/Presentable/Directed.lean
+
+Modified Mathlib/CategoryTheory/Presentable/IsCardinalFiltered.lean
+
+Modified Mathlib/CategoryTheory/Presentable/LocallyPresentable.lean
+
+Modified Mathlib/CategoryTheory/Presentable/SharplyLT/Basic.lean
+
+Modified Mathlib/CategoryTheory/Presentable/SharplyLT/Lemmas.lean
+
+Modified Mathlib/CategoryTheory/Presentable/SolutionSetCondition.lean
+
+Modified Mathlib/CategoryTheory/Presentable/StrongGenerator.lean
+
+Modified Mathlib/CategoryTheory/Presentable/Uniformization.lean
+
+Modified Mathlib/CategoryTheory/RegularCategory/Basic.lean
+
+Modified Mathlib/CategoryTheory/RestrictedYoneda.lean
+
+Modified Mathlib/CategoryTheory/Sites/Closed.lean
+
+Modified Mathlib/CategoryTheory/Sites/Coherent/Basic.lean
+
+Modified Mathlib/CategoryTheory/Sites/CoverLifting.lean
+
+Modified Mathlib/CategoryTheory/Sites/CoverPreserving.lean
+
+Modified Mathlib/CategoryTheory/Sites/Coverage.lean
+
+Modified Mathlib/CategoryTheory/Sites/DenseSubsite/Basic.lean
+
+Modified Mathlib/CategoryTheory/Sites/DenseSubsite/InducedTopology.lean
+
+Modified Mathlib/CategoryTheory/Sites/DenseSubsite/SheafEquiv.lean
+
+Modified Mathlib/CategoryTheory/Sites/Descent/IsPrestack.lean
+
+Modified Mathlib/CategoryTheory/Sites/EqualizerSheafCondition.lean
+
+Modified Mathlib/CategoryTheory/Sites/Grothendieck.lean
+
+Modified Mathlib/CategoryTheory/Sites/IsSheafFor.lean
+
+Modified Mathlib/CategoryTheory/Sites/LocallyFullyFaithful.lean
+
+Modified Mathlib/CategoryTheory/Sites/Pretopology.lean
+
+Modified Mathlib/CategoryTheory/Sites/Sheaf.lean
+
+Modified Mathlib/CategoryTheory/Sites/SheafOfTypes.lean
+
+Modified Mathlib/CategoryTheory/Sites/Spaces.lean
+
+Modified Mathlib/CategoryTheory/Subobject/Classifier/Defs.lean
+
+Modified Mathlib/CategoryTheory/Subobject/Presheaf.lean
+
+Modified Mathlib/CategoryTheory/Triangulated/Generators.lean
+
+Modified Mathlib/CategoryTheory/Triangulated/SpectralObject.lean
+
+Modified Mathlib/Combinatorics/Compactness.lean
+
+Modified Mathlib/Combinatorics/Enumerative/IncidenceAlgebra.lean
+
+Modified Mathlib/Combinatorics/Hall/Basic.lean
+
+Modified Mathlib/Combinatorics/Matroid/Basic.lean
+
+Modified Mathlib/Combinatorics/Matroid/Map.lean
+
+Modified Mathlib/Combinatorics/Nullstellensatz.lean
+
+Modified Mathlib/Combinatorics/Schnirelmann.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/Paths.lean
+
+Modified Mathlib/Combinatorics/SimpleGraph/UnitDistance/Basic.lean
+
+Modified Mathlib/Combinatorics/Tiling/Tile.lean
+
+Modified Mathlib/Computability/AkraBazzi/AkraBazzi.lean
+
+Modified Mathlib/Computability/Halting.lean
+
+Modified Mathlib/Computability/Partrec.lean
+
+Modified Mathlib/Computability/PartrecCode.lean
+
+Modified Mathlib/Computability/Primrec/Basic.lean
+
+Modified Mathlib/Computability/Primrec/List.lean
+
+Modified Mathlib/Computability/TuringDegree.lean
+
+Modified Mathlib/Condensed/Basic.lean
+
+Modified Mathlib/Data/List/Fold.lean
+
+Modified Mathlib/Data/QPF/Univariate/Basic.lean
+
+Modified Mathlib/Dynamics/Circle/RotationNumber/TranslationNumber.lean
+
+Modified Mathlib/FieldTheory/Extension.lean
+
+Modified Mathlib/FieldTheory/Galois/NormalBasis.lean
+
+Modified Mathlib/FieldTheory/Isaacs.lean
+
+Modified Mathlib/FieldTheory/KummerExtension.lean
+
+Modified Mathlib/FieldTheory/RatFunc/Luroth.lean
+
+Modified Mathlib/Geometry/Convex/Cone/Basic.lean
+
+Modified Mathlib/Geometry/Convex/Polytope/Basic.lean
+
+Modified Mathlib/Geometry/Manifold/Immersion.lean
+
+Modified Mathlib/Geometry/RingedSpace/LocallyRingedSpace/HasColimits.lean
+
+Modified Mathlib/GroupTheory/CoprodI.lean
+
+Modified Mathlib/GroupTheory/Coxeter/Basic.lean
+
+Modified Mathlib/GroupTheory/Coxeter/Length.lean
+
+Modified Mathlib/GroupTheory/Coxeter/Matrix.lean
+
+Modified Mathlib/GroupTheory/OreLocalization/Basic.lean
+
+Modified Mathlib/GroupTheory/Subsemigroup/Center.lean
+
+Modified Mathlib/LinearAlgebra/AffineSpace/Homogenization.lean
+
+Modified Mathlib/LinearAlgebra/CliffordAlgebra/Contraction.lean
+
+Modified Mathlib/LinearAlgebra/CliffordAlgebra/SpinGroup.lean
+
+Modified Mathlib/LinearAlgebra/Dimension/Localization.lean
+
+Modified Mathlib/LinearAlgebra/Eigenspace/Basic.lean
+
+Modified Mathlib/LinearAlgebra/Eigenspace/Triangularizable.lean
+
+Modified Mathlib/LinearAlgebra/InvariantBasisNumber.lean
+
+Modified Mathlib/LinearAlgebra/LinearIndependent/Basic.lean
+
+Modified Mathlib/LinearAlgebra/Matrix/Cartan/Basic.lean
+
+Modified Mathlib/LinearAlgebra/Matrix/Cartan/Bonds.lean
+
+Modified Mathlib/LinearAlgebra/Matrix/InvariantBasisNumber.lean
+
+Modified Mathlib/LinearAlgebra/Matrix/Nonsingular.lean
+
+Modified Mathlib/LinearAlgebra/QuadraticForm/Basic.lean
+
+Modified Mathlib/LinearAlgebra/QuadraticForm/Dual.lean
+
+Modified Mathlib/LinearAlgebra/TensorProduct/Graded/External.lean
+
+Modified Mathlib/LinearAlgebra/TensorProduct/Graded/Internal.lean
+
+Modified Mathlib/LinearAlgebra/TensorProduct/Vanishing.lean
+
+Modified Mathlib/Logic/Godel/GodelBetaFunction.lean
+
+Modified Mathlib/MeasureTheory/Covering/BesicovitchVectorSpace.lean
+
+Modified Mathlib/MeasureTheory/Function/BorelGrowth.lean
+
+Modified Mathlib/MeasureTheory/Function/ConditionalExpectation/CondJensen.lean
+
+Modified Mathlib/MeasureTheory/Function/Intersectivity.lean
+
+Modified Mathlib/MeasureTheory/Function/StronglyMeasurable/AEStronglyMeasurable.lean
+
+Modified Mathlib/MeasureTheory/Function/StronglyMeasurable/Basic.lean
+
+Modified Mathlib/MeasureTheory/Function/StronglyMeasurable/Lemmas.lean
+
+Modified Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.lean
+
+Modified Mathlib/MeasureTheory/Integral/IntervalIntegral/MeanValue.lean
+
+Modified Mathlib/MeasureTheory/Measure/Content.lean
+
+Modified Mathlib/MeasureTheory/Measure/Haar/Basic.lean
+
+Modified Mathlib/MeasureTheory/Measure/ProbabilityMeasure.lean
+
+Modified Mathlib/MeasureTheory/Measure/Regular.lean
+
+Modified Mathlib/MeasureTheory/Measure/WithDensity.lean
+
+Modified Mathlib/ModelTheory/Arithmetic/Presburger/Definability.lean
+
+Modified Mathlib/ModelTheory/Arithmetic/Presburger/Semilinear/Basic.lean
+
+Modified Mathlib/ModelTheory/Arithmetic/Presburger/Semilinear/Defs.lean
+
+Modified Mathlib/NumberTheory/Bertrand.lean
+
+Modified Mathlib/NumberTheory/DiophantineApproximation/Hurwitz.lean
+
+Modified Mathlib/NumberTheory/FLT/Basic.lean
+
+Modified Mathlib/NumberTheory/HeckeRing/Defs.lean
+
+Modified Mathlib/NumberTheory/MaricaSchoenheim.lean
+
+Modified Mathlib/NumberTheory/Modular.lean
+
+Modified Mathlib/NumberTheory/ModularForms/DedekindEta.lean
+
+Modified Mathlib/NumberTheory/ModularForms/Discriminant.lean
+
+Modified Mathlib/NumberTheory/NumberField/ClassNumber.lean
+
+Modified Mathlib/NumberTheory/NumberField/Cyclotomic/Three.lean
+
+Modified Mathlib/NumberTheory/NumberField/InfiniteAdeleRing.lean
+
+Modified Mathlib/NumberTheory/Padics/Hensel.lean
+
+Modified Mathlib/NumberTheory/Padics/MahlerBasis.lean
+
+Modified Mathlib/NumberTheory/Padics/PadicIntegers.lean
+
+Modified Mathlib/NumberTheory/Padics/PadicNorm.lean
+
+Modified Mathlib/NumberTheory/Padics/PadicNumbers.lean
+
+Modified Mathlib/NumberTheory/Padics/PadicVal/Basic.lean
+
+Modified Mathlib/NumberTheory/Pell.lean
+
+Modified Mathlib/NumberTheory/SumPrimeReciprocals.lean
+
+Modified Mathlib/NumberTheory/Transcendental/Lindemann/Basic.lean
+
+Modified Mathlib/Order/BooleanAlgebra/Basic.lean
+
+Modified Mathlib/Order/BourbakiWitt.lean
+
+Modified Mathlib/Order/Grade.lean
+
+Modified Mathlib/Order/Northcott.lean
+
+Modified Mathlib/Order/OmegaCompletePartialOrder.lean
+
+Modified Mathlib/Order/PrimeSeparator.lean
+
+Modified Mathlib/Order/SemiconjSup.lean
+
+Modified Mathlib/Order/Types/Arithmetic.lean
+
+Modified Mathlib/Order/Types/Defs.lean
+
+Modified Mathlib/Probability/Decision/Risk/RiskIncrease.lean
+
+Modified Mathlib/Probability/Kernel/Category/Stoch.lean
+
+Modified Mathlib/Probability/Kernel/Disintegration/Density.lean
+
+Modified Mathlib/Probability/Kernel/IonescuTulcea/Traj.lean
+
+Modified Mathlib/RingTheory/Binomial.lean
+
+Modified Mathlib/RingTheory/Derivation/Basic.lean
+
+Modified Mathlib/RingTheory/DividedPowerAlgebra/Init.lean
+
+Modified Mathlib/RingTheory/DividedPowers/Basic.lean
+
+Modified Mathlib/RingTheory/DividedPowers/DPMorphism.lean
+
+Modified Mathlib/RingTheory/DividedPowers/RatAlgebra.lean
+
+Modified Mathlib/RingTheory/DividedPowers/SubDPIdeal.lean
+
+Modified Mathlib/RingTheory/FiniteType.lean
+
+Modified Mathlib/RingTheory/Flat/Basic.lean
+
+Modified Mathlib/RingTheory/Flat/Tensor.lean
+
+Modified Mathlib/RingTheory/FormalGroup/Basic.lean
+
+Modified Mathlib/RingTheory/HopfAlgebra/Basic.lean
+
+Modified Mathlib/RingTheory/HopkinsLevitzki.lean
+
+Modified Mathlib/RingTheory/Ideal/Oka.lean
+
+Modified Mathlib/RingTheory/Jacobson/Radical.lean
+
+Modified Mathlib/RingTheory/Noetherian/Basic.lean
+
+Modified Mathlib/RingTheory/Noetherian/Defs.lean
+
+Modified Mathlib/RingTheory/Noetherian/OfPrime.lean
+
+Modified Mathlib/RingTheory/Noetherian/Orzech.lean
+
+Modified Mathlib/RingTheory/Norm/Transitivity.lean
+
+Modified Mathlib/RingTheory/OreLocalization/Basic.lean
+
+Modified Mathlib/RingTheory/OrzechProperty.lean
+
+Modified Mathlib/RingTheory/Perfection.lean
+
+Modified Mathlib/RingTheory/Perfectoid/BDeRham.lean
+
+Modified Mathlib/RingTheory/Perfectoid/FontaineTheta.lean
+
+Modified Mathlib/RingTheory/PicardGroup.lean
+
+Modified Mathlib/RingTheory/Polynomial/Chebyshev.lean
+
+Modified Mathlib/RingTheory/Polynomial/Morse.lean
+
+Modified Mathlib/RingTheory/PowerSeries/WeierstrassPreparation.lean
+
+Modified Mathlib/RingTheory/Spectrum/Prime/Basic.lean
+
+Modified Mathlib/RingTheory/TensorProduct/Basic.lean
+
+Modified Mathlib/RingTheory/TensorProduct/Maps.lean
+
+Modified Mathlib/RingTheory/UniqueFactorizationDomain/ClassGroup.lean
+
+Modified Mathlib/RingTheory/Valuation/Basic.lean
+
+Modified Mathlib/RingTheory/Valuation/Discrete/Basic.lean
+
+Modified Mathlib/RingTheory/Valuation/Extension.lean
+
+Modified Mathlib/RingTheory/WittVector/Domain.lean
+
+Modified Mathlib/RingTheory/WittVector/FrobeniusFractionField.lean
+
+Modified Mathlib/RingTheory/WittVector/Identities.lean
+
+Modified Mathlib/RingTheory/WittVector/Isocrystal.lean
+
+Modified Mathlib/SetTheory/Ordinal/FixedPointApproximants.lean
+
+Modified Mathlib/Tactic/ComputeAsymptotics/Multiseries/Corecursion.lean
+
+Modified Mathlib/Tactic/Hessenberg/Charpoly.lean
+
+Modified Mathlib/Topology/Algebra/IsUniformGroup/Basic.lean
+
+Modified Mathlib/Topology/Algebra/LinearTopology.lean
+
+Modified Mathlib/Topology/Basic.lean
+
+Modified Mathlib/Topology/Bornology/Basic.lean
+
+Modified Mathlib/Topology/CWComplex/Abstract/Basic.lean
+
+Modified Mathlib/Topology/Category/CompHaus/Projective.lean
+
+Modified Mathlib/Topology/Category/Profinite/Nobeling/Basic.lean
+
+Modified Mathlib/Topology/Category/Profinite/Nobeling/Successor.lean
+
+Modified Mathlib/Topology/Category/TopCat/Limits/Konig.lean
+
+Modified Mathlib/Topology/ClopenBox.lean
+
+Modified Mathlib/Topology/Compactness/CompactlyCoherentSpace.lean
+
+Modified Mathlib/Topology/Convenient/Category.lean
+
+Modified Mathlib/Topology/Convenient/ContinuousMapGeneratedBy.lean
+
+Modified Mathlib/Topology/Convenient/GeneratedBy.lean
+
+Modified Mathlib/Topology/Convenient/HomSpace.lean
+
+Modified Mathlib/Topology/EMetricSpace/PairReduction.lean
+
+Modified Mathlib/Topology/ExtremallyDisconnected.lean
+
+Modified Mathlib/Topology/Homotopy/HSpaces.lean
+
+Modified Mathlib/Topology/Homotopy/Lifting.lean
+
+Modified Mathlib/Topology/Homotopy/LocallyContractible.lean
+
+Modified Mathlib/Topology/MetricSpace/Snowflaking.lean
+
+Modified Mathlib/Topology/Order/HullKernel.lean
+
+Modified Mathlib/Topology/Order/Lattice.lean
+
+Modified Mathlib/Topology/Order/LowerUpperTopology.lean
+
+Modified Mathlib/Topology/Semicontinuity/Lindelof.lean
+
+Modified Mathlib/Topology/Separation/Basic.lean
+
+Modified Mathlib/Topology/Separation/CompletelyRegular.lean
+
+Modified Mathlib/Topology/Separation/Hausdorff.lean
+
+Modified Mathlib/Topology/Separation/NotNormal.lean
+
+Modified Mathlib/Topology/Separation/Regular.lean
+
+Modified Mathlib/Topology/Separation/SeparatedNhds.lean
+
+Modified Mathlib/Topology/Sets/VietorisTopology.lean
+
+Modified Mathlib/Topology/UniformSpace/Basic.lean
+
+Modified Mathlib/Topology/UniformSpace/Defs.lean
+
+Modified Mathlib/Topology/UniformSpace/Ultra/Basic.lean
+
+Modified docs/references.bib
+
+
+
+
+2026-12-17 20:18:28 ec1deb3
+
+chore(Geometry/Convex): rename `{Pointed,Proper,Convex}Cone.positive` to `{Pointed,Proper,Convex}Cone.nonneg` (#47104)
+Renames
+- `{Pointed,Proper,Convex}Cone.positive` to `{Pointed,Proper,Convex}Cone.nonneg`
+- `ConvexCone.strictlyPositive` to `ConvexCone.positive`
+for "more correct" and more consistent terminology (see also `AddSubmonoid.nonneg`, `RingCone.nonneg`, `Subsemiring.nonneg`).
+Also more consistent with #47105.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Convex/Cone/Basic.lean
++ theorem ProperCone.mem_nonneg
+- theorem ProperCone.mem_positive
++ def ProperCone.nonneg
+- def ProperCone.positive
++ theorem ProperCone.toPointedCone_nonneg
+- theorem ProperCone.toPointedCone_positive
+Modified Mathlib/Analysis/Convex/Cone/Dual.lean
+
+Modified Mathlib/Analysis/Convex/Cone/InnerDual.lean
+
+Modified Mathlib/Geometry/Convex/Cone/Basic.lean
++ theorem ConvexCone.blunt_positive
+- theorem ConvexCone.blunt_strictlyPositive
++ theorem ConvexCone.coe_nonneg
++/- theorem ConvexCone.coe_positive
+- theorem ConvexCone.coe_strictlyPositive
++ theorem ConvexCone.mem_nonneg
++/- theorem ConvexCone.mem_positive
+- theorem ConvexCone.mem_strictlyPositive
++ def ConvexCone.nonneg
++ theorem ConvexCone.pointed_nonneg
+- theorem ConvexCone.pointed_positive
++ theorem ConvexCone.positive_le_nonneg
++ theorem ConvexCone.salient_nonneg
++/- theorem ConvexCone.salient_positive
+- theorem ConvexCone.salient_strictlyPositive
+- def ConvexCone.strictlyPositive
+- theorem ConvexCone.strictlyPositive_le_positive
+Modified Mathlib/Geometry/Convex/Cone/Dual.lean
++/- theorem PointedCone.dual_singleton
+Modified Mathlib/Geometry/Convex/Cone/Pointed.lean
++ theorem PointedCone.mem_nonneg
+- theorem PointedCone.mem_positive
++ def PointedCone.nonneg
+- def PointedCone.positive
++ theorem PointedCone.toConvexCone_nonneg
+- theorem PointedCone.toConvexCone_positive
+Modified docs/overview.yaml
+
+
+
+
+2026-12-17 18:44:38 a86aded
+
+feat(Analysis/LocallyConvex/Polar): Bipolar theorem (#26345)
+The bipolar theorem states that if the bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜` forms a compatible dual system and `E` is locally convex, then the polar of the polar of a set `s` is equal to the closed absolutely convex hull of `s`.
+The argument here follows Conway, Chapter V. 1.8.
+This PR continues the work from #20843 (original PR).
+Co-authored by: Jireh Loreaux <loreaujy@gmail.com>
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Added Mathlib/Analysis/LocallyConvex/Bipolar.lean
++ theorem LinearMap.closureOperator_polar_gc
++ theorem LinearMap.flip_polar_polar
++ theorem LinearMap.flip_polar_polar_eq_closedAbsConvexHull_insert_zero
+Modified Mathlib/Analysis/LocallyConvex/Polar.lean
++ theorem LinearMap.closureOperator_polar_gc_empty_of_separatingLeft
++ theorem LinearMap.inv_smul_mem_polar_iff
++ theorem LinearMap.polar_insert_zero
++ theorem LinearMap.polar_smul
++ theorem LinearMap.smul_mem_polar_iff
+Modified Mathlib/Analysis/Normed/Module/Dual.lean
+
+
+
+
+2026-12-17 18:27:30 818433c
+
+feat(UniformSpace): add `TendstoLocallyUniformlyOn.tendstoUniformlyOn` (#47475)
+Add a convenience lemma
+From a proof of Hurwitz's theorem #47360
+
+ESTIMATED CHANGES
+Modified Mathlib/Topology/UniformSpace/CompactConvergence.lean
+
+Modified Mathlib/Topology/UniformSpace/Dini.lean
+
+Modified Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean
++ theorem TendstoLocallyUniformly.tendstoUniformlyOn
++ theorem TendstoLocallyUniformlyOn.tendstoUniformlyOn
+
+
+
+2026-12-17 18:27:27 4989fbd
+
+feat(Analysis/Complex): add `logDeriv` lemmas (#47474)
+Also add lemmas about uniform convergence and `⊥` filter
+to discharge the trivial case.
+From a proof of Hurwitz's theorem in #47360
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Complex/CauchyIntegral.lean
++ theorem DifferentiableOn.logDeriv
+Modified Mathlib/Analysis/Complex/LocallyUniformLimit.lean
+
+Modified Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean
+
+Modified Mathlib/Topology/UniformSpace/UniformConvergence.lean
++ theorem TendstoUniformlyOnFilter.bot_left
++ theorem TendstoUniformlyOnFilter.bot_right
++/- theorem tendstoUniformlyOn_empty
+
+
+
+2026-12-17 18:27:24 c0f3a6a
+
+feat(UniformSpace): add more `gcongr` attrs and lemmas (#47473)
+- monotonicity of (local) uniform convergence on set, filter, or the whole space;
+- monotonicity of `s ∈ f` in `f`, not only in `s`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Order/Filter/Defs.lean
++ theorem Filter.mem_of_superset_of_le
+Modified Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean
++ theorem TendstoLocallyUniformly.mono
++ theorem TendstoLocallyUniformlyOn.mono'
+Modified Mathlib/Topology/UniformSpace/UniformConvergence.lean
++ theorem TendstoUnfiormly.mono
++ theorem TendstoUniformlyOn.filter_mono
++ theorem TendstoUniformlyOn.mono'
++ theorem TendstoUniformlyOnFilter.mono
+
+
+
+2026-12-17 18:27:20 0e33ae8
+
+refactor(LinearAlgebra/Prod): use `Submodule.fst` and `Submodule.snd` (#46006)
+We've introduced these definitions some time ago, but went on using
+`range inl` or `ker fst`. This PR makes them `simp`-normal forms.
+Motivated by #33611 which is needed for Sard-Moreira's theorem.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Module/FinitePresentation.lean
+
+Modified Mathlib/LinearAlgebra/Prod.lean
++/- theorem LinearMap.ker_fst
++/- theorem LinearMap.ker_snd
++/- theorem LinearMap.range_inl
++/- theorem LinearMap.range_inr
++/- theorem LinearMap.sup_range_inl_inr
++ theorem Submodule.codisjoint_fst_snd
++/- theorem Submodule.comap_fst
++/- theorem Submodule.comap_snd
++ theorem Submodule.disjoint_fst_snd
++/- def Submodule.fst
++/- theorem Submodule.fst_inf_snd
++/- theorem Submodule.fst_map_fst
++/- theorem Submodule.fst_map_snd
++/- theorem Submodule.fst_sup_snd
++/- theorem Submodule.isCompl_fst_snd
++ theorem Submodule.mem_fst
++ theorem Submodule.mem_snd
++/- theorem Submodule.prod_map_fst
++/- theorem Submodule.prod_map_snd
++/- theorem Submodule.range_fst
++/- theorem Submodule.range_snd
++/- def Submodule.snd
++/- theorem Submodule.snd_map_fst
++/- theorem Submodule.snd_map_snd
+Modified Mathlib/RingTheory/SimpleModule/Basic.lean
+
+
+
+
+2026-12-17 18:12:41 1c81120
+
+feat(Normed/Ring): add `dist_mul_left₀` and `dist_mul_right₀` (#47462)
+From Hurwitz's theorem #47360
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Normed/Ring/Basic.lean
++ theorem dist_mul_left₀
++ theorem dist_mul_right₀
+
+
+
+2026-12-17 16:56:38 97a6d1b
+
+fix(Tactic/Linarith): attribute `linarith?` suggestions to the correct hypotheses (#42588)
+`runLinarith` returned indices into the post-preprocessing fact list, but `linarithUsedHyps` applies them to the pre-preprocessing hypothesis list, so `linarith?` could suggest the wrong hypotheses or fail outright. Fixed this by tagging each fact with the indices of the original hypotheses it was derived from (`TaggedProof`), threaded through all preprocessors.
+
+ESTIMATED CHANGES
+Modified Mathlib/Tactic/Linarith/Datatypes.lean
++/- def Mathlib.Tactic.Linarith.Branch
++ structure Mathlib.Tactic.Linarith.TaggedProof
+Modified Mathlib/Tactic/Linarith/Frontend.lean
++ def Mathlib.Tactic.Linarith.partitionByType
+- def Mathlib.Tactic.Linarith.partitionByTypeIdx
++ def Mathlib.Tactic.Linarith.proveFalseByLinarithTagged
+Modified Mathlib/Tactic/Linarith/NNRealPreprocessor.lean
+
+Modified Mathlib/Tactic/Linarith/Preprocessing.lean
++/- def Mathlib.Tactic.Linarith.preprocess
+Modified MathlibTest/Tactic/Linarith/Basic.lean
+
+Modified MathlibTest/Tactic/Linarith/NNReal.lean
+
+
+
+
+2026-12-17 16:18:01 2d69416
+
+feat(LinearAlgebra/Matrix/Cartan/Classification): leaf steps for B, C, D (#45799)
+* `IsFiniteCartan.hasDynkinType_addLeaf_B`, `IsFiniteCartan.hasDynkinType_addLeaf_C`: if
+  attaching a leaf to `Bₙ` (resp. `Cₙ`) gives a finite Cartan matrix, the result has Dynkin
+  type. The `C` case follows from the `B` case by transposition.
+* `IsFiniteCartan.hasDynkinType_addLeaf_D`: the same for an indecomposable `Dₙ`.
+
+ESTIMATED CHANGES
+Modified Mathlib/LinearAlgebra/Matrix/Cartan/Classification.lean
++ theorem Matrix.IsFiniteCartan.hasDynkinType_addLeaf_B
++ theorem Matrix.IsFiniteCartan.hasDynkinType_addLeaf_C
++ theorem Matrix.IsFiniteCartan.hasDynkinType_addLeaf_D
+
+
+
+2026-12-17 15:41:24 dc77a61
+
+feat(Tactic): add a polynomial irreducibility tactic based on Rabin's test (#47324)
+This PR adds a tactic for proving polynomial irreducibility based on Rabin's test and leaves space for further certificates.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/Algebra/Polynomial/CoeffList.lean
++ theorem Polynomial.coeff_ofCoeffList_length_sub_one
++ theorem Polynomial.leadingCoeff_ofCoeffList
++ theorem Polynomial.natDegree_ofCoeffList
++ theorem Polynomial.natDegree_ofCoeffList_le
+Modified Mathlib/Data/ZMod/Basic.lean
++ theorem ZMod.natCast_natMod
+Modified Mathlib/RingTheory/Ideal/Quotient/Operations.lean
++ theorem Ideal.Quotient.isUnit_mk_span_singleton_iff
++ theorem Ideal.map_mk_eq_top_iff
+Modified Mathlib/Tactic.lean
+
+Added Mathlib/Tactic/Polynomial/CoeffList.lean
++ def Mathlib.Tactic.Polynomial.coeffAddSmul
++ def Mathlib.Tactic.Polynomial.coeffGcd
++ def Mathlib.Tactic.Polynomial.coeffLead
++ def Mathlib.Tactic.Polynomial.coeffMul
++ def Mathlib.Tactic.Polynomial.divMod
++ def Mathlib.Tactic.Polynomial.divModFp
++ def Mathlib.Tactic.Polynomial.divModWith
+Added Mathlib/Tactic/Polynomial/Parser.lean
++ def Mathlib.Tactic.Polynomial.ratOf
+Added Mathlib/Tactic/PolynomialIrred.lean
++ inductive Mathlib.Tactic.PolynomialIrred.Cert
++ structure Mathlib.Tactic.PolynomialIrred.Config
++ theorem Mathlib.Tactic.PolynomialIrred.irreducible_of_length_eq_two
++ theorem Mathlib.Tactic.PolynomialIrred.irreducible_of_length_le_one
++ def Mathlib.Tactic.PolynomialIrred.proveIrreducible
++ def Mathlib.Tactic.PolynomialIrred.rabinSearchBound
+Added Mathlib/Tactic/PolynomialIrred/PolyMod.lean
++ def Mathlib.Tactic.PolynomialIrred.CoeffListLit.ofList
++ structure Mathlib.Tactic.PolynomialIrred.CoeffListLit
++ def Mathlib.Tactic.PolynomialIrred.certifyMul
++ def Mathlib.Tactic.PolynomialIrred.evalMul
++ def Mathlib.Tactic.PolynomialIrred.invMod
++ theorem Mathlib.Tactic.PolynomialIrred.ofDigitsRec_eq_ofDigits
++ theorem Mathlib.Tactic.PolynomialIrred.polyMod_X
++ theorem Mathlib.Tactic.PolynomialIrred.polyMod_mul_polyMod_of_mulModCheck
+Added Mathlib/Tactic/PolynomialIrred/Rabin.lean
++ theorem Mathlib.Tactic.PolynomialIrred.RabinInvariant.add_one
++ theorem Mathlib.Tactic.PolynomialIrred.RabinInvariant.irreducible
++ theorem Mathlib.Tactic.PolynomialIrred.RabinInvariant.irreducible_ofCoeffListZMod
++ theorem Mathlib.Tactic.PolynomialIrred.RabinInvariant.zero
++ structure Mathlib.Tactic.PolynomialIrred.RabinInvariant
++ def Mathlib.Tactic.PolynomialIrred.RabinState.init
++ def Mathlib.Tactic.PolynomialIrred.RabinState.next?
++ structure Mathlib.Tactic.PolynomialIrred.RabinState
++ theorem Mathlib.Tactic.PolynomialIrred.isCoprime_X_pow_sub_X_of_mul_eq
++ def Mathlib.Tactic.PolynomialIrred.proveIsCoprime?
++ def Mathlib.Tactic.PolynomialIrred.proveRabin
+Modified Mathlib/Tactic/RealRootCount/SturmCertificate.lean
+- def Mathlib.Tactic.RealRootCount.coeffAddSmul
+- def Mathlib.Tactic.RealRootCount.coeffLead
+- def Mathlib.Tactic.RealRootCount.coeffMul
+- def Mathlib.Tactic.RealRootCount.divMod
+- def Mathlib.Tactic.RealRootCount.trim
+Added MathlibTest/Tactic/PolynomialIrred.lean
+
+
+
+
+2026-12-17 14:15:41 44f637c
+
+feat(Topology/Algebra/Group/Quotient): bundle the quotient map as a continuous monoid hom (#47488)
+For a normal subgroup `N` of a group `G` with a topology, add `QuotientTopGroup.mk N : G →ₜ* G ⧸ N`, the quotient map as a continuous monoid homomorphism. The simp lemma `QuotientTopGroup.coe_mk` says that its underlying monoid homomorphism is `QuotientGroup.mk' N`. Both have additive versions, in the namespace `QuotientTopAddGroup`.
+This is needed to define inflation maps in continuous cohomology (#41545).
+
+ESTIMATED CHANGES
+Modified Mathlib/Topology/Algebra/Group/Quotient.lean
++ theorem QuotientTopGroup.coe_mk
++ def QuotientTopGroup.mk
+
+
+
+2026-12-17 13:52:32 195dfe0
+
+chore(verso): enable Verso in the last 8 files (#47431)
+These are the last files not covered by an open PR.
+I kept them last as there are two problems here, both of which could/should be fixed upstream. See comments below.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Calculus/Darboux.lean
+
+Modified Mathlib/Analysis/Calculus/LocalExtr/Basic.lean
+
+Modified Mathlib/Data/Nat/Sqrt.lean
+
+Modified Mathlib/LinearAlgebra/Matrix/GeneralLinearGroup/FinTwo.lean
+
+Modified Mathlib/MeasureTheory/Group/Action.lean
+
+Modified Mathlib/Order/BooleanAlgebra/Defs.lean
+
+Modified Mathlib/RingTheory/DiscreteValuationRing/TFAE.lean
+
+Modified Mathlib/Topology/Order/LeftRightNhds.lean
+
+
+
+
+2026-12-17 13:52:28 44a4580
+
+feat(NumberTheory/NumberField/Discriminant): prove Stickelberger's theorem (#46181)
+We prove Stickelberger's theorem: the discriminant of a number field is congruent to `0` or `1` modulo `4`. 
+Along the way, the instance `IsFractionRing (𝓞 K) K` is generalized from number fields to algebraic extensions of `ℚ`.
+
+ESTIMATED CHANGES
+Modified Mathlib/LinearAlgebra/Matrix/Permanent.lean
++ theorem Matrix.map_permanent
++ theorem Matrix.two_dvd_det_sub_permanent
+Modified Mathlib/NumberTheory/NumberField/Basic.lean
+
+Modified Mathlib/NumberTheory/NumberField/Cyclotomic/PID.lean
+
+Modified Mathlib/NumberTheory/NumberField/Discriminant/Basic.lean
++ theorem NumberField.discr_emod_four_eq_zero_or_one
++ theorem NumberField.discr_eq_det_embeddingsMatrixReindex_pow_two
+Modified Mathlib/RingTheory/IntegralClosure/IntegrallyClosed.lean
++ theorem IsIntegrallyClosed.algebraMap_dvd_iff
+Modified Mathlib/RingTheory/Polynomial/RationalRoot.lean
++ theorem Int.cast_dvd_cast_iff
+Modified Mathlib/RingTheory/Trace/Basic.lean
++ theorem Algebra.embeddingsMatrixReindex_apply
+
+
+
+2026-12-17 13:19:42 3a6829b
+
+chore(verso): migrate 15 files containing lists (#47416)
+See comments below for some clarifications. I did this PR (w/ Opus) carefully but have lower confidence that everything is correct than in my other verso PRs, so better to be more careful here...
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Homology/ShortComplex/SnakeLemma.lean
+
+Modified Mathlib/Algebra/Module/FinitePresentation.lean
+
+Modified Mathlib/AlgebraicGeometry/Gluing.lean
+
+Modified Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Note.lean
+
+Modified Mathlib/CategoryTheory/GlueData.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/SplitEqualizer.lean
+
+Modified Mathlib/CategoryTheory/NatIso.lean
+
+Modified Mathlib/Computability/TuringMachine/Config.lean
+
+Modified Mathlib/FieldTheory/Finite/Basic.lean
+
+Modified Mathlib/MeasureTheory/Integral/Bochner/Basic.lean
+
+Modified Mathlib/RingTheory/IsTensorProduct.lean
+
+Modified Mathlib/Tactic/ComputeDegree.lean
+
+Modified Mathlib/Tactic/FunProp.lean
+
+Modified Mathlib/Tactic/Linarith/Verification.lean
+
+Modified Mathlib/Topology/Gluing.lean
+
+
+
+
+2026-12-17 13:09:12 d1c498f
+
+chore(GroupTheory/*): use `IsAddFG` and `IsMulFG` in various files (#45777)
+This PR goes through various files and replaces the eight old finiteness predicates (e.g., `Group.FG`, `AddSubmonoid.FG`, etc...) with the two new finiteness predicates `IsAddFG` and `IsMulFG`. This will help prepare the way for the eventual deprecation of the old finiteness predicates.
+
+ESTIMATED CHANGES
+Modified Mathlib/GroupTheory/Commutator/Finite.lean
+
+Modified Mathlib/GroupTheory/Descent.lean
+
+Modified Mathlib/GroupTheory/FinitelyPresentedGroup.lean
++/- theorem Subgroup.IsFinitelyNormallyGenerated.of_FG
+Modified Mathlib/GroupTheory/Generators.lean
++/- theorem Group.Generators.fg
+Modified Mathlib/GroupTheory/Rank.lean
++/- theorem Group.rank_congr
++/- theorem Group.rank_eq_zero_iff
++/- theorem Group.rank_le
++/- theorem Group.rank_le_of_surjective
++/- theorem Group.rank_pos
++/- theorem Group.rank_range_le
++/- theorem Group.rank_spec
++/- theorem Subgroup.rank_congr
+Modified Mathlib/GroupTheory/Schreier.lean
++/- theorem Subgroup.rank_le_index_mul_rank
+Modified Mathlib/GroupTheory/Torsion.lean
++/- theorem CommGroup.freeRank_congr
++/- theorem CommGroup.freeRank_def
++/- theorem CommGroup.freeRank_eq_zero
++/- theorem CommGroup.freeRank_eq_zero_iff
++/- theorem CommGroup.freeRank_ge_of_surjective
+
+
+
+2026-12-17 12:37:39 adedb88
+
+feat(ValuativeTopology): valuative topology of Z_p (#43285)
+Let `K` be a field with assumption `[ValuativeRel K] [TopologicalSpace K] [IsValuativeTopology K]`. Let `R` be its ring of integers and the topology of `R` is induced by `K`, then there is a valuative topology over `R` . This can be used to deduce the valuative topology of `Z_p`.
+
+ESTIMATED CHANGES
+Modified Mathlib/NumberTheory/Padics/PadicNumbers.lean
++ theorem Padic.mulValuation_le_one_iff_norm_le_one
+Modified Mathlib/NumberTheory/Padics/ValuativeRel.lean
++ theorem Padic.integers
++ theorem Padic.valuation_le_one_iff_norm_le_one
++ theorem Padic.vle_one_iff_norm_le_one
+Modified Mathlib/Topology/Algebra/ValuativeRel/ValuativeTopology.lean
++ theorem IsValuativeTopology.of_integers
+
+
+
+2026-12-17 12:29:21 254bfe7
+
+feat: dsupport lemmas for smul on classical distributions (#42535)
+Added classical lemmas about the support of g*T for T a classical distribution and g a regular function.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Distribution/Support.lean
++ theorem Distribution.IsVanishingOn.dsupport_subset
++ theorem Distribution.IsVanishingOn.smulLeftCLM
++ theorem Distribution.dsupport_smulLeftCLM_subset_left
++ theorem Distribution.dsupport_smulLeftCLM_subset_right
+Modified Mathlib/Analysis/Distribution/TestFunction.lean
++ theorem TestFunction.tsupport_smulLeftCLM_subset_left
++ theorem TestFunction.tsupport_smulLeftCLM_subset_right
+
+
+
+2026-12-17 11:05:56 e445949
+
+feat(LinearAlgebra/FreeModule/Finite/Basic): drop `Module.Free` assumption from `Module.Finite.matrix` (#47478)
+`inferInstanceAs (Module.Finite R (ι₁ → ι₂ → M))` already works without this
+
+ESTIMATED CHANGES
+Modified Mathlib/LinearAlgebra/FreeModule/Finite/Basic.lean
+
+
+
+
+2026-12-17 10:19:25 9176bef
+
+feat(Analysis/Meromorphic): the field of meromorphic functions on a preconnected set (#46392)
+Construct the ring of meromorphic functions on a set `U`, and show that it is a field if `U` is preconnected and has at least two points.
+Functions meromorphic on `U` form a subalgebra `MeromorphicOn.subalgebra 𝕜 𝕜' U` of `𝕜 → 𝕜'`, which is never a field. The ring `MeromorphicOn.functionRing 𝕜 𝕜' U` is its image in the algebra of germs along `Filter.codiscreteWithin U`, so that functions agreeing outside a discrete set are identified. The pointwise inverse gives `Inv` and `Div` instances without hypotheses on `U`. The `Field` instance is available under `Fact (IsPreconnected U)` and `Fact U.Nontrivial`. Instances
+for `U = univ` will follow in a later PR. The key input is `MeromorphicOn.mul_inv_eventuallyEq`.
+Two prerequisites are included:
+- `Mathlib/Order/Filter/Germ/Algebra.lean` (new): if `A` is an `R`-algebra, then `Germ l A` is an `R`-algebra, and `Filter.Germ.coeAlgHom` is the algebra homomorphism sending a function to its germ.
+- `Mathlib/Topology/DiscreteSubset.lean`, `Mathlib/Topology/Perfect.lean`: criteria for `codiscreteWithin S` to be nontrivial (`codiscreteWithin_neBot_iff`, and versions for accumulation points, preperfect sets and preconnected sets).
+Relation to other PRs: #39826 constructs the same field as a quotient type with a `FunLike` instance via normal forms; it is a draft and marked `please-adopt`. The present PR is an independent, smaller construction as a subalgebra of an existing algebra, so that the ring structure is inherited and not rebuilt. Order, divisor and normal-form representative of elements of the function ring will follow in a later PR, which depends on #45423. See [#mathlib4 > Elliptic functions / Field of meromorphic functions](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Elliptic.20functions.20.2F.20Field.20of.20meromorphic.20functions/with/597403007) for a discussion.
+This material is used in [Project VD](https://github.com/kebekus/ProjectVD), formalizing Value Distribution Theory for meromorphic functions on the complex plane. Claude Code was used to create this PR.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Added Mathlib/Analysis/Meromorphic/FunctionField.lean
++ theorem MeromorphicOn.FunctionRing.coe_div
++ theorem MeromorphicOn.FunctionRing.coe_inv
++ theorem MeromorphicOn.FunctionRing.coe_zpow
++ theorem MeromorphicOn.FunctionRing.isDomain
++ theorem MeromorphicOn.FunctionRing.isField
++ theorem MeromorphicOn.FunctionRing.nontrivial
++ theorem MeromorphicOn.coe_mem_functionRing
++ def MeromorphicOn.functionRing
++ theorem MeromorphicOn.mem_functionRing_iff
++ theorem MeromorphicOn.mem_subalgebra_iff
++ def MeromorphicOn.subalgebra
++ def MeromorphicOn.toFunctionRingAlgHom
++ theorem MeromorphicOn.toFunctionRingAlgHom_surjective
+Added Mathlib/Order/Filter/Germ/Algebra.lean
++ theorem Filter.Germ.algebraMap_apply
++ def Filter.Germ.coeAlgHom
++ theorem Filter.Germ.coe_coeAlgHom
+
+
+
+2026-12-17 10:02:17 7574539
+
+feat(CategoryTheory/Concrete): generic `⇓` notation for `FooCat.ofHom` (#46813)
+Following a suggestion of Andrew on [Zulip](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Remove.20.60Spec.28.29.60.20notation/near/544291147).
+Generated by Claude Opus based off the existing implementation for `↧` from #41810.
+Assisted-by: Claude Opus 5.5
+
+ESTIMATED CHANGES
+Modified Mathlib/CategoryTheory/ConcreteCategory/Notation.lean
++ def CategoryTheory.OfNotation.delabLastExplicitArg
++/- def CategoryTheory.delabOf
++ def CategoryTheory.delabOfHom
+Modified MathlibTest/CategoryTheory/ConcreteCategory/Notation.lean
+
+
+
+
+2026-12-17 09:41:30 ba92575
+
+feat: more basic lemmas for `IsConst` (#47460)
+Used in the CGT repo.
+
+ESTIMATED CHANGES
+Modified Mathlib/Logic/Function/Const.lean
++ theorem Function.exists_apply_ne_of_not_isConst
++ theorem Function.exists_apply_ne_of_not_isConstOn
++ theorem Function.isConstOn_pair
+
+
+
+2026-12-17 09:03:53 435c53e
+
+chore(Topology/Perfect): automated extraction from #46392 (#47407)
+This PR was automatically created from PR #46392 by @kebekus via a [review comment](https://github.com/leanprover-community/mathlib4/pull/46392#discussion_r4931445184) by @jcommelin.
+
+ESTIMATED CHANGES
+Modified Mathlib/Topology/Perfect.lean
++ theorem IsPreconnected.codiscreteWithin_neBot
++ theorem Preperfect.codiscreteWithin_neBot
+
+
+
+2026-12-17 06:29:47 125ee43
+
+feat(RingTheory/RootsOfUnity): generalize IsPrimitiveRoot.isIntegral and minpoly_dvd_cyclotomic (#47310)
+Generalize `IsPrimitiveRoot.isIntegral` to any base ring and `IsPrimitiveRoot.minpoly_dvd_cyclotomic` to any integrally closed base domain. As a consequence, `Polynomial.cyclotomic_eq_minpoly` now holds for domains instead of fields.
+Claude Code was used as a coding assistant and for the housekeeping around this PR. 🤖
+
+ESTIMATED CHANGES
+Modified Mathlib/NumberTheory/Cyclotomic/Basic.lean
+
+Modified Mathlib/NumberTheory/Cyclotomic/CyclotomicCharacter.lean
+
+Modified Mathlib/RingTheory/Polynomial/Cyclotomic/Roots.lean
++/- theorem IsPrimitiveRoot.minpoly_dvd_cyclotomic
++/- theorem Polynomial.cyclotomic_eq_minpoly
+Modified Mathlib/RingTheory/RootsOfUnity/Minpoly.lean
++/- theorem IsPrimitiveRoot.isIntegral
++/- theorem IsPrimitiveRoot.is_roots_of_minpoly
+
+
+
+2026-12-17 06:11:55 f8b5d3f
+
+feat(RingTheory/Algebraic): the fraction ring of `R` is algebraic over `R` (#47449)
+This PR adds an instance saying that a fraction ring of a ring `R` is algebraic over `R`. Also deletes some instances in Mathlib that became redundant. 
+This PR was prepared by Claude Code and carefully reviewed by me afterwards. 🤖
+
+ESTIMATED CHANGES
+Modified Mathlib/RingTheory/Algebraic/Basic.lean
+
+Modified Mathlib/RingTheory/DedekindDomain/IntegralClosure.lean
+
+Modified Mathlib/RingTheory/LocalRing/ResidueField/Instances.lean
+
+
+
+
+2026-12-17 05:03:40 5c0dbd6
+
+chore(verso): more citation and urls (40 files) (#47411)
+This PR migrates almost all remaining files that contain URLs or citations. In partcular, we add new bib entries for the first time in the migration when they were missing.
+These were all done carefully, ste by ste w/ Opus. I dont think there should be anything too controversial gaain, i held these off.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Group/Pi/Basic.lean
+
+Modified Mathlib/Algebra/Module/LocalizedModule/Basic.lean
+
+Modified Mathlib/AlgebraicGeometry/EllipticCurve/Affine/Formula.lean
+
+Modified Mathlib/Analysis/Complex/Isometry.lean
+
+Modified Mathlib/Analysis/PSeries.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Extremal.lean
+
+Modified Mathlib/CategoryTheory/Dialectica/Basic.lean
+
+Modified Mathlib/CategoryTheory/Inserter/Accessible.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/End.lean
+
+Modified Mathlib/CategoryTheory/Localization/DerivabilityStructure/Product.lean
+
+Modified Mathlib/CategoryTheory/Monoidal/Cartesian/Comon_.lean
+
+Modified Mathlib/CategoryTheory/Monoidal/Closed/Functor.lean
+
+Modified Mathlib/CategoryTheory/Monoidal/Internal/Types/Basic.lean
+
+Modified Mathlib/CategoryTheory/Monoidal/OfHasFiniteProducts.lean
+
+Modified Mathlib/CategoryTheory/Monoidal/Transport.lean
+
+Modified Mathlib/Combinatorics/SetFamily/AhlswedeZhang.lean
+
+Modified Mathlib/Combinatorics/Young/SemistandardTableau.lean
+
+Modified Mathlib/Combinatorics/Young/YoungDiagram.lean
+
+Modified Mathlib/Data/Finsupp/MonomialOrder.lean
+
+Modified Mathlib/Data/Finsupp/MonomialOrder/DegLex.lean
+
+Modified Mathlib/Data/Ordmap/Ordnode.lean
+
+Modified Mathlib/Geometry/Manifold/PoincareConjecture.lean
+
+Modified Mathlib/Geometry/RingedSpace/PresheafedSpace/Gluing.lean
+
+Modified Mathlib/GroupTheory/Focal.lean
+
+Modified Mathlib/Order/CompleteBooleanAlgebra.lean
+
+Modified Mathlib/Order/Completion.lean
+
+Modified Mathlib/Order/Prod/Lex/Basic.lean
+
+Modified Mathlib/RepresentationTheory/Homological/ContCohomology/Sha.lean
+
+Modified Mathlib/RingTheory/WittVector/Compare.lean
+
+Modified Mathlib/Tactic/Abel.lean
+
+Modified Mathlib/Tactic/CrossRefAttribute.lean
+
+Modified Mathlib/Tactic/GCongr/Core.lean
+
+Modified Mathlib/Tactic/Inclusion/Extension/IntervalDyadicReal/Series.lean
+
+Modified Mathlib/Tactic/Linter/TextBased.lean
+
+Modified Mathlib/Tactic/Linter/UnusedInstancesInType.lean
+
+Modified Mathlib/Tactic/Module.lean
+
+Modified Mathlib/Tactic/Polyrith.lean
+
+Modified Mathlib/Tactic/TacticAnalysis/Declarations.lean
+
+Modified Mathlib/Topology/UniformSpace/UniformConvergenceTopology.lean
+
+Modified docs/references.bib
+
+
+
+
+2026-12-17 04:13:45 2190f24
+
+chore(verso): enable Verso in 30 files with small blockers (#47426)
+Miscellaneous small changes, such as fixing small formatting typos that confused Verso.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean
+
+Modified Mathlib/Algebra/CharP/MixedCharZero.lean
+
+Modified Mathlib/Algebra/Homology/ShortComplex/Homology.lean
+
+Modified Mathlib/AlgebraicTopology/SimplicialObject/Split.lean
+
+Modified Mathlib/AlgebraicTopology/SimplicialSet/FundamentalGroupoid/Homotopy.lean
+
+Modified Mathlib/Analysis/Normed/Group/ControlledClosure.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Trigonometric/SeriesBounds.lean
+
+Modified Mathlib/CategoryTheory/Idempotents/Basic.lean
+
+Modified Mathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/BicartesianSq.lean
+
+Modified Mathlib/Data/Matrix/ColumnRowPartitioned.lean
+
+Modified Mathlib/Data/Set/Pointwise/Support.lean
+
+Modified Mathlib/Geometry/Convex/ConvexSpace/Defs.lean
+
+Modified Mathlib/Geometry/Manifold/Notation.lean
+
+Modified Mathlib/Geometry/Manifold/Sheaf/Smooth.lean
+
+Modified Mathlib/GroupTheory/Nilpotent.lean
+
+Modified Mathlib/LinearAlgebra/Matrix/Cartan/AddLeaf.lean
+
+Modified Mathlib/LinearAlgebra/Matrix/Cartan/Classification.lean
+
+Modified Mathlib/NumberTheory/RatFunc/Ostrowski.lean
+
+Modified Mathlib/NumberTheory/Zsqrtd/Basic.lean
+
+Modified Mathlib/Probability/ProbabilityMassFunction/Constructions.lean
+
+Modified Mathlib/SetTheory/Ordinal/Basic.lean
+
+Modified Mathlib/Tactic/Contrapose.lean
+
+Modified Mathlib/Tactic/Eqns.lean
+
+Modified Mathlib/Tactic/FinCases.lean
+
+Modified Mathlib/Tactic/Inclusion/Extension/IntervalInt/Basic.lean
+
+Modified Mathlib/Tactic/Linter/FlexibleLinter.lean
+
+Modified Mathlib/Tactic/Linter/Whitespace.lean
+
+Modified Mathlib/Tactic/Polynomial/Core.lean
+
+Modified Mathlib/Tactic/TFAE.lean
+
+Modified Mathlib/Topology/Sheaves/KPresheaf.lean
+
+
+
+
+2026-12-17 03:40:49 a04ee16
+
+chore(Verso): migrate 100 more files (#47390)
+More or less all files without "new categories". I.e. all conversions were already done at least once in an earlier PR by me...
+Should not contain anything too controversial, I double checked everything.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Algebra/Spectrum/Quasispectrum.lean
+
+Modified Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean
+
+Modified Mathlib/Algebra/ContinuedFractions/Determinant.lean
+
+Modified Mathlib/Algebra/Group/UniqueProds/Basic.lean
+
+Modified Mathlib/Algebra/Homology/SpectralSequence/ComplexShape.lean
+
+Modified Mathlib/Algebra/Lie/SemiDirect.lean
+
+Modified Mathlib/Algebra/MonoidAlgebra/Degree.lean
+
+Modified Mathlib/Algebra/Order/Ring/Ordering/Defs.lean
+
+Modified Mathlib/Algebra/Order/Ring/StandardPart.lean
+
+Modified Mathlib/Algebra/Order/Star/Symmetric.lean
+
+Modified Mathlib/Algebra/Polynomial/EraseLead.lean
+
+Modified Mathlib/Algebra/Star/CHSH.lean
+
+Modified Mathlib/Algebra/Star/Symmetric.lean
+
+Modified Mathlib/AlgebraicGeometry/AffineTransitionLimit.lean
+
+Modified Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Scheme.lean
+
+Modified Mathlib/AlgebraicTopology/Quasicategory/TwoTruncated.lean
+
+Modified Mathlib/Analysis/Calculus/UniformLimitsDeriv.lean
+
+Modified Mathlib/Analysis/Complex/Basic.lean
+
+Modified Mathlib/Analysis/Complex/ValueDistribution/CharacteristicFunction.lean
+
+Modified Mathlib/Analysis/Complex/ValueDistribution/Proximity/IntegralPresentation.lean
+
+Modified Mathlib/Analysis/Convex/Cone/Dual.lean
+
+Modified Mathlib/Analysis/Convex/SpecificFunctions/Pow.lean
+
+Modified Mathlib/Analysis/Convex/Uniform/Space.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/Positive.lean
+
+Modified Mathlib/Analysis/Normed/Algebra/GelfandMazur.lean
+
+Modified Mathlib/Analysis/Normed/Operator/Mul.lean
+
+Modified Mathlib/Analysis/Normed/Operator/NormedSpace.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/BinaryEntropy.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Log/PosLog.lean
+
+Modified Mathlib/Basic/TwoPointing.lean
+
+Modified Mathlib/CategoryTheory/Category/PartialFun.lean
+
+Modified Mathlib/CategoryTheory/Category/TwoP.lean
+
+Modified Mathlib/CategoryTheory/Filtered/Small.lean
+
+Modified Mathlib/CategoryTheory/Functor/TypeValuedFlat.lean
+
+Modified Mathlib/CategoryTheory/Limits/Creates.lean
+
+Modified Mathlib/CategoryTheory/Limits/SmallComplete.lean
+
+Modified Mathlib/CategoryTheory/Preadditive/Projective/Internal.lean
+
+Modified Mathlib/CategoryTheory/Presentable/OrthogonalReflection.lean
+
+Modified Mathlib/Combinatorics/HypergraphLike/Basic.lean
+
+Modified Mathlib/Combinatorics/Matroid/IndepAxioms.lean
+
+Modified Mathlib/Condensed/Light/Basic.lean
+
+Modified Mathlib/Control/Fold.lean
+
+Modified Mathlib/Data/Multiset/ZeroCons.lean
+
+Modified Mathlib/Data/Nat/Choose/Vandermonde.lean
+
+Modified Mathlib/Data/QPF/Multivariate/Basic.lean
+
+Modified Mathlib/Data/QPF/Multivariate/Constructions/Cofix.lean
+
+Modified Mathlib/Data/QPF/Multivariate/Constructions/Fix.lean
+
+Modified Mathlib/FieldTheory/PurelyInseparable/Basic.lean
+
+Modified Mathlib/Geometry/Convex/Segment.lean
+
+Modified Mathlib/Geometry/Euclidean/BritishFlag.lean
+
+Modified Mathlib/Geometry/Euclidean/EulerQuadrilateral.lean
+
+Modified Mathlib/Geometry/Euclidean/Incenter/Basic.lean
+
+Modified Mathlib/GroupTheory/GroupAction/Period.lean
+
+Modified Mathlib/GroupTheory/Sylow.lean
+
+Modified Mathlib/Lean/Meta/Simp.lean
+
+Modified Mathlib/LinearAlgebra/Matrix/Adjugate.lean
+
+Modified Mathlib/LinearAlgebra/Matrix/Gershgorin.lean
+
+Modified Mathlib/LinearAlgebra/Orientation.lean
+
+Modified Mathlib/LinearAlgebra/Transvection/Generation.lean
+
+Modified Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.lean
+
+Modified Mathlib/MeasureTheory/Group/Prod.lean
+
+Modified Mathlib/MeasureTheory/Integral/IntervalIntegral/TrapezoidalRule.lean
+
+Modified Mathlib/NumberTheory/Height/MvPolynomial.lean
+
+Modified Mathlib/NumberTheory/NumberField/CanonicalEmbedding/NormLeOne.lean
+
+Modified Mathlib/Order/Category/Lat.lean
+
+Modified Mathlib/Order/Closure.lean
+
+Modified Mathlib/Probability/Moments/SubGaussian.lean
+
+Modified Mathlib/Probability/Process/Predictable.lean
+
+Modified Mathlib/RingTheory/AdicCompletion/Basic.lean
+
+Modified Mathlib/RingTheory/Adjoin/Singleton.lean
+
+Modified Mathlib/RingTheory/AdjoinRoot.lean
+
+Modified Mathlib/RingTheory/Ideal/Norm/AbsNorm.lean
+
+Modified Mathlib/RingTheory/Jacobson/Ring.lean
+
+Modified Mathlib/RingTheory/LittleWedderburn.lean
+
+Modified Mathlib/RingTheory/Nilpotent/GeometricallyReduced.lean
+
+Modified Mathlib/RingTheory/NoetherNormalization.lean
+
+Modified Mathlib/RingTheory/Polynomial/RationalRoot.lean
+
+Modified Mathlib/RingTheory/Smooth/Quotient.lean
+
+Modified Mathlib/RingTheory/WittVector/IsPoly.lean
+
+Modified Mathlib/Tactic/CategoryTheory/Coherence/Basic.lean
+
+Modified Mathlib/Tactic/ITauto.lean
+
+Modified Mathlib/Tactic/Linter/UnusedTactic.lean
+
+Modified Mathlib/Tactic/MinImports.lean
+
+Modified Mathlib/Tactic/Monotonicity/Attr.lean
+
+Modified Mathlib/Tactic/NthRewrite.lean
+
+Modified Mathlib/Tactic/Polynomial/Basic.lean
+
+Modified Mathlib/Tactic/Simproc/ExistsAndEq.lean
+
+Modified Mathlib/Tactic/Translate/Core.lean
+
+Modified Mathlib/Tactic/Variable.lean
+
+Modified Mathlib/Tactic/Widget/StringDiagram.lean
+
+Modified Mathlib/Topology/Algebra/InfiniteSum/DiscreteConvolution.lean
+
+Modified Mathlib/Topology/Algebra/Module/IsCompatibleDual.lean
+
+Modified Mathlib/Topology/Algebra/Valued/ValuedField.lean
+
+Modified Mathlib/Topology/Defs/Induced.lean
+
+Modified Mathlib/Topology/Instances/CantorSet.lean
+
+Modified Mathlib/Topology/MetricSpace/Dilation.lean
+
+Modified Mathlib/Topology/MetricSpace/Kuratowski.lean
+
+Modified Mathlib/Topology/Sheaves/KSheaf.lean
+
+Modified Mathlib/Topology/UniformSpace/Equicontinuity.lean
+
+Modified Mathlib/Topology/UniformSpace/UniformConvergenceTopology.lean
+
+
+
+
 2026-12-17 02:56:05 d5740e5
 
 chore(verso): migrate all files containing markdown math (133) (#47342)
