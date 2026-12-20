@@ -1,3 +1,402 @@
+2026-12-20 00:17:40 cea72d4
+
+chore(scripts): update nolints.json (#47586)
+I am happy to remove some nolints for you!
+
+ESTIMATED CHANGES
+Modified scripts/nolints.json
+
+
+
+
+2026-12-19 18:15:23 5318d0d
+
+feat(AlgebraicGeometry/Restrict): add `Scheme.Opens.isoOfLE_inv_ι_preimage` (#47149)
+Add `Scheme.Opens.isoOfLE_inv_ι_preimage`, a slightly stronger version of `Scheme.Opens.isoOfLE_inv_ι`. The latter gets deprecated and is no longer simp (as simp can prove it now).
+
+ESTIMATED CHANGES
+Modified Mathlib/AlgebraicGeometry/Restrict.lean
++ theorem AlgebraicGeometry.Scheme.Opens.isoOfLE_inv_ι_preimage
+
+
+
+2026-12-19 18:02:57 a326d83
+
+feat(LinearAlgebra/Matrix): add BlockTriangularFrom API (#47282)
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Added Mathlib/LinearAlgebra/Matrix/BlockTriangularFrom.lean
++ theorem Matrix.BlockTriangular.mul_blockTriangularFrom
++ theorem Matrix.BlockTriangularFrom.add_iff_left
++ theorem Matrix.BlockTriangularFrom.add_iff_right
++ theorem Matrix.BlockTriangularFrom.blockTriangular
++ theorem Matrix.BlockTriangularFrom.det_eq_zero
++ theorem Matrix.BlockTriangularFrom.diag_eq_zero
++ theorem Matrix.BlockTriangularFrom.eq_zero_of_card_le
++ theorem Matrix.BlockTriangularFrom.eq_zero_of_range_subset
++ theorem Matrix.BlockTriangularFrom.lie
++ theorem Matrix.BlockTriangularFrom.mul_blockTriangular
++ theorem Matrix.BlockTriangularFrom.mul_strictBlockTriangular
++ theorem Matrix.BlockTriangularFrom.of_le
++ theorem Matrix.BlockTriangularFrom.strictBlockTriangular
++ theorem Matrix.BlockTriangularFrom.sub_iff_left
++ theorem Matrix.BlockTriangularFrom.sub_iff_right
++ theorem Matrix.BlockTriangularFrom.toSquareBlock_eq_zero
++ theorem Matrix.BlockTriangularFrom.trace_eq_zero
++ def Matrix.BlockTriangularFrom
++ theorem Matrix.IsLowerTriangular.lie
++ theorem Matrix.IsLowerTriangularFrom.eq_zero
++ theorem Matrix.IsUpperTriangular.lie
++ theorem Matrix.IsUpperTriangularFrom.eq_zero
++ theorem Matrix.StrictBlockTriangular.mul_blockTriangularFrom
++ theorem Matrix.blockTriangularFrom_diagonal
++ theorem Matrix.blockTriangularFrom_neg_iff
++ theorem Matrix.blockTriangularFrom_one_iff
++ theorem Matrix.blockTriangularFrom_reindex_iff
++ theorem Matrix.blockTriangularFrom_smul_iff
++ theorem Matrix.blockTriangularFrom_smul_iff_of_isSMulRegular
++ theorem Matrix.blockTriangularFrom_zero_iff
++ theorem Matrix.isLowerTriangularFrom_one_iff
++ theorem Matrix.isLowerTriangularFrom_zero_iff
++ theorem Matrix.isUpperTriangularFrom_one_iff
++ theorem Matrix.isUpperTriangularFrom_transpose_iff
++ theorem Matrix.isUpperTriangularFrom_zero_iff
+
+
+
+2026-12-19 15:48:02 094c6c4
+
+fix(CliffordAlgebra): fix a few defeq abuse (#47330)
+`inr_mul_inr` itself has type `inr m₁ * inr m₂ = 0`, so the term `⟨inrHom R _, fun m => inr_mul_inr _ m m⟩` gives a term of type `{ f // ∀ (m : M), f m * f m = 0 }`. Meanwhile `CliffordAlgebra.lift 0` expect a term of type `{ f // ∀ (m : M), f m * f m = (algebraMap R A) 0 }`. The two predicates for subtypes are defeq, but they are not defeq at the transparency level the subtype expects.
+So instead of dealing with that, the fix opens the `by` block to let `CliffordAlgebra.lift` fully decide what predicate this should be, and then it happens that `simp` can close that goal
+
+ESTIMATED CHANGES
+Modified Mathlib/LinearAlgebra/CliffordAlgebra/Equivs.lean
+
+
+
+
+2026-12-19 14:15:18 faa0b22
+
+chore: protect `apply` lemmas for `LinearPMap` (#47568)
+This is to avoid clashes with lemmas about `IsApply` classes which are in the root namespace.
+
+ESTIMATED CHANGES
+Modified Mathlib/LinearAlgebra/LinearPMap.lean
+- theorem LinearPMap.add_apply
+- theorem LinearPMap.neg_apply
+- theorem LinearPMap.smul_apply
+- theorem LinearPMap.sub_apply
+- theorem LinearPMap.vadd_apply
+- theorem LinearPMap.zero_apply
+Modified Mathlib/LinearAlgebra/Resolvent.lean
+
+
+
+
+2026-12-19 14:15:15 414e34d
+
+chore(verso): remove remaining `doc.verso.module false` (#47550)
+By following established conventions. Maybe some of he code lean blocks could be lean blocks after some tinkering, this is left for a future change.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Central/Defs.lean
+
+Modified Mathlib/Algebra/Group/Invertible/Defs.lean
+
+Modified Mathlib/Algebra/Jordan/Basic.lean
+
+Modified Mathlib/Algebra/Ring/Pointwise/Finset.lean
+
+Modified Mathlib/Analysis/Calculus/FDeriv/Basic.lean
+
+Modified Mathlib/Analysis/Real/Pi/Bounds.lean
+
+Modified Mathlib/CategoryTheory/Category/Basic.lean
+
+Modified Mathlib/Data/Int/Log.lean
+
+Modified Mathlib/Data/Multiset/Sym.lean
+
+Modified Mathlib/Data/Nat/Pairing.lean
+
+Modified Mathlib/LinearAlgebra/Matrix/Vec.lean
+
+Modified Mathlib/Logic/Equiv/Functor.lean
+
+Modified Mathlib/Order/Filter/Prod.lean
+
+Modified Mathlib/RingTheory/RingInvo.lean
+
+Modified Mathlib/Tactic/CategoryTheory/CategoryStar.lean
+
+Modified Mathlib/Tactic/DeriveCountable.lean
+
+Modified Mathlib/Tactic/DeriveEncodable.lean
+
+Modified Mathlib/Tactic/ExtendDoc.lean
+
+Modified Mathlib/Topology/Algebra/Module/IsWeak.lean
+
+Modified Mathlib/Topology/Category/CompHausLike/Basic.lean
+
+
+
+
+2026-12-19 14:15:12 f6922b5
+
+chore(verso): replace Markdown math in docstrings (#47549)
+Fix some markdown math that was overlooked in migration PRs.
+Made with Opus
+
+ESTIMATED CHANGES
+Modified Archive/Imo/Imo1962Q1.lean
+
+Modified Archive/Imo/Imo1964Q1.lean
+
+Modified Archive/Imo/Imo2001Q3.lean
+
+Modified Archive/Imo/Imo2024Q5.lean
+
+Modified Mathlib/Algebra/Category/ModuleCat/EnoughInjectives.lean
+
+Modified Mathlib/Algebra/Category/ModuleCat/Injective.lean
+
+Modified Mathlib/Algebra/Order/Module/HahnEmbedding.lean
+
+Modified Mathlib/Algebra/QuadraticAlgebra/Defs.lean
+
+Modified Mathlib/AlgebraicGeometry/Spec.lean
+
+Modified Mathlib/Analysis/Calculus/Implicit.lean
+
+Modified Mathlib/Analysis/Calculus/ImplicitContDiff.lean
+
+Modified Mathlib/Analysis/Complex/Polynomial/GaussLucas.lean
+
+Modified Mathlib/Analysis/Convex/Body.lean
+
+Modified Mathlib/Analysis/Fourier/LpSpace.lean
+
+Modified Mathlib/Analysis/Normed/Algebra/UnitizationL1.lean
+
+Modified Mathlib/Analysis/Normed/Lp/LpEquiv.lean
+
+Modified Mathlib/Basic/Sign/Defs.lean
+
+Modified Mathlib/Combinatorics/Additive/CauchyDavenport.lean
+
+Modified Mathlib/Data/Nat/NthRoot/Defs.lean
+
+Modified Mathlib/Geometry/Manifold/IntegralCurve/Basic.lean
+
+Modified Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean
+
+Modified Mathlib/Geometry/Manifold/PartitionOfUnity.lean
+
+Modified Mathlib/GroupTheory/Order/Min.lean
+
+Modified Mathlib/LinearAlgebra/CliffordAlgebra/Basic.lean
+
+Modified Mathlib/LinearAlgebra/CrossProduct.lean
+
+Modified Mathlib/LinearAlgebra/FreeProduct/Basic.lean
+
+Modified Mathlib/LinearAlgebra/RootSystem/GeckConstruction/Basic.lean
+
+Modified Mathlib/MeasureTheory/Measure/SeparableMeasure.lean
+
+Modified Mathlib/NumberTheory/FLT/Four.lean
+
+Modified Mathlib/RingTheory/Finiteness/Finsupp.lean
+
+Modified Mathlib/RingTheory/Perfectoid/Untilt.lean
+
+Modified Mathlib/RingTheory/PiTensorProduct.lean
+
+Modified Mathlib/Topology/Algebra/Nonarchimedean/AdicTopology.lean
+
+Modified Mathlib/Topology/MetricSpace/Sequences.lean
+
+Modified Mathlib/Topology/UniformSpace/CompactConvergence.lean
+
+
+
+
+2026-12-19 14:15:09 63c7587
+
+refactor: use `IsApply` classes for `Monoid.End` (#46868)
+In order to be able to use `FunLike.compMonoid`, move it to `Algebra.Group.PowIterate`.
+Add an `Add (AddMonoid.End M)` instance to fix a defeq abuse in the proof of [WithLp.idemFst_add_idemSnd](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Normed/Lp/ProdLp.html#WithLp.idemFst_add_idemSnd).
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Group/FunLike.lean
+
+Modified Mathlib/Algebra/Group/Hom/Basic.lean
+
+Modified Mathlib/Algebra/Group/Hom/Defs.lean
+
+Modified Mathlib/Algebra/Group/PowIterate.lean
+
+Modified Mathlib/Analysis/Normed/Lp/ProdLp.lean
+
+
+
+
+2026-12-19 13:13:57 2a6f9fb
+
+chore(verso): fix misc mistakes from verso migration (#47559)
+This PR fixes a few small things that were overlooked during (some PRs of) the verso migration.
+See comments below for details.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/HierarchyDesign.lean
+
+Modified Mathlib/Algebra/Order/Group/Cone.lean
+
+Modified Mathlib/Algebra/Order/Ring/Cone.lean
+
+Modified Mathlib/Analysis/Normed/Ring/Basic.lean
+
+Modified Mathlib/Geometry/Convex/Cone/Basic.lean
+
+Modified Mathlib/LinearAlgebra/DirectSum/TensorProduct.lean
+
+Modified Mathlib/RingTheory/DiscreteValuationRing/TFAE.lean
+
+Modified Mathlib/Topology/Order/LeftRightNhds.lean
+
+
+
+
+2026-12-19 12:39:08 3b556f8
+
+chore: bump toolchain to v4.38.0-rc2 (#47570)
+
+ESTIMATED CHANGES
+Modified lake-manifest.json
+
+Modified lean-toolchain
+
+
+
+
+2026-12-19 09:04:55 38b052b
+
+chore(FieldTheory/Normal/Basic): remove redundant algebraic hypothesis (#47565)
+Normal extensions are algebraic, so there is no need to assume that a specific element is algebraic.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Normed/Unbundled/SpectralNorm.lean
+
+Modified Mathlib/FieldTheory/Normal/Basic.lean
++/- theorem minpoly.exists_algEquiv_of_root'
++/- theorem minpoly.exists_algEquiv_of_root
+
+
+
+2026-12-19 07:08:29 2cf3a86
+
+chore: move Gelfand formula declarations out of the `spectrum` namespace, and prefer `‖·‖ₑ` (#47501)
+A recent refactor of the `Mathlib/Analysis/Normed/Algebra/Spectrum` file switched from `(‖a‖₊ : ℝ≥0∞)` to `‖a‖ₑ` because the latter didn't exist when the file was written, but it is the more appropriate quantity here.
+In addition, many declarations were moved out of the `spectrum` namespace because it was a bit redundant. This PR enacts both of these changes for the `GelfandFormula` file.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean
+
+Modified Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Order.lean
+
+Modified Mathlib/Analysis/CStarAlgebra/Spectrum.lean
+
+Modified Mathlib/Analysis/CStarAlgebra/Unitary/Connected.lean
+
+Modified Mathlib/Analysis/Normed/Algebra/GelfandFormula.lean
++ theorem Complex.nonempty_spectrum
++ theorem algebraMap_eq_of_mem_spectrum
++ theorem differentiableOn_inverse_one_sub_smul
++ theorem exists_eNorm_spectrum_eq_spectralRadius
++ theorem hasDerivAt_resolvent_const_left
++ theorem hasDerivAt_resolvent_const_right
++ theorem hasFDerivAt_resolvent
++ theorem limsup_pow_eNorm_pow_one_div_le_spectralRadius
++ theorem pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius
++ theorem pow_norm_pow_one_div_tendsto_nhds_spectralRadius
++ theorem spectralRadius_eq_gelfandRadius
++ theorem spectralRadius_lt_of_forall_mem_spectrum_lt
+- theorem spectrum.algebraMap_eq_of_mem
+- theorem spectrum.differentiableOn_inverse_one_sub_smul
+- theorem spectrum.exists_eNorm_eq_spectralRadius
+- theorem spectrum.hasDerivAt_resolvent_const_left
+- theorem spectrum.hasDerivAt_resolvent_const_right
+- theorem spectrum.hasFDerivAt_resolvent
++/- theorem spectrum.limsup_pow_nnNorm_pow_one_div_le_spectralRadius
++/- theorem spectrum.map_polynomial_aeval
++/- theorem spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius
+- theorem spectrum.pow_norm_pow_one_div_tendsto_nhds_spectralRadius
+- theorem spectrum.spectralRadius_eq_gelfandRadius
+- theorem spectrum.spectralRadius_lt_of_forall_lt
+
+
+
+2026-12-19 07:00:33 3113594
+
+feat: continuous `𝕜`-linear maps are a symmetric star ring (#47505)
+This is the condition necessary to ensure that `E →L[𝕜] E` is a C⋆-algebra over `𝕜` (with `RCLike 𝕜`). Currently, the `CStarAlgebra` class extends `NormedAlgebra ℂ A`, but there is a plan in the works to instead take `NormedAlgebra 𝕜 A` as a parameter, so that we can have `CStarAlgebra 𝕜 A` instead.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/InnerProductSpace/Positive.lean
+
+
+
+
+2026-12-19 06:47:37 16c2a48
+
+feat: `AlgEquiv.toNonUnitalAlgHom` (#47500)
+Now that `AlgEquiv` doesn't assume the underlying algebras are unital, we can reinterpret any `AlgEquiv` as a `NonUnitalAlgHom`.
+I'm not adding this as a coercion right now because we still have `NonUnitalAlgHomClass.toNonUnitalAlgHom`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Algebra/Equiv.lean
++ theorem AlgEquiv.coe_toNonUnitalAlgHom
++ def AlgEquiv.toNonUnitalAlgHom
++ theorem AlgEquiv.toNonUnitalAlgHom_eq_ofClass
++ theorem AlgEquiv.toNonUnitalAlgHom_inj
++ theorem AlgEquiv.toNonUnitalAlgHom_injective
++ theorem AlgEquiv.toNonUnitalAlgHom_refl
++ theorem AlgEquiv.toNonUnitalAlgHom_toAlgHom
++ theorem AlgEquiv.toNonUnitalAlgHom_trans
+
+
+
+2026-12-19 04:05:39 b9bef84
+
+refactor(Combinatorics/Partition): eliminate T2Space requirement from generating function (#43220)
+Previously, the key lemma in this file had the shape `HasProd (fun i ↦ 1 + ∑' j, f (i + 1) (j + 1) • X ^ ((i + 1) * (j + 1))) (genFun f)`, which has a nested infinite sum inside the infinite prod. As a result, all related lemma needed T2Space when it doesn't have to. The new formulation extract the inner sum into a power series definition `genFunTerm` that works in general topological space, eliminating `T2Space` for the `HasProd`/`HasSum` lemma.
+The old formula is kept under the name `hasProd_genFun'`. This is still used in the downstream file `Glaisher.lean`. To reduce the code change size, the refactor in `Glaisher.lean` is deferred to a future PR
+
+ESTIMATED CHANGES
+Modified Mathlib/Combinatorics/Enumerative/Partition/Basic.lean
+
+Modified Mathlib/Combinatorics/Enumerative/Partition/GenFun.lean
++ theorem Nat.Partition.coeff_genFunTerm
++ theorem Nat.Partition.coeff_genFunTerm_eq_zero_of_not_dvd
++ theorem Nat.Partition.coeff_genFunTerm_self
++ theorem Nat.Partition.constantCoeff_genFunTerm
++ theorem Nat.Partition.dvd_of_coeff_genFunTerm_ne_zero
++ def Nat.Partition.genFun
++ def Nat.Partition.genFunTerm
++ theorem Nat.Partition.genFunTerm_eq_tsum
++ theorem Nat.Partition.hasProd_genFun'
++ theorem Nat.Partition.hasSum_genFunTerm
+- theorem Nat.Partition.multipliable_genFun
++ theorem Nat.Partition.multipliable_one_add_genFunTerm
+Modified Mathlib/Combinatorics/Enumerative/Partition/Glaisher.lean
+
+
+
+
 2026-12-19 03:24:56 0c3788f
 
 feat(Algebra): add `zpow_eq_zero'` (#47539)
