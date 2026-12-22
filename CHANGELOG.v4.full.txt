@@ -1,3 +1,1091 @@
+2026-12-22 02:41:56 e7d43ba
+
+feat(Data/Fintype/EquivFin): infinite types are Dedekind-infinite (#43753)
+The converses of these are already in mathlib
+
+ESTIMATED CHANGES
+Modified Mathlib/Data/Fintype/EquivFin.lean
++ theorem Infinite.exists_equiv_set_ne_univ
++ theorem Infinite.exists_injective_not_surjective
++ theorem Infinite.exists_injective_not_surjective_iff
++ theorem Infinite.exists_surjective_not_injective
++ theorem Infinite.exists_surjective_not_injective_iff
+
+
+
+2026-12-22 02:18:27 99176ec
+
+refactor(Data/Fin/Tuple/Basic): use reflexivity for tuple identities (#47578)
+
+ESTIMATED CHANGES
+Modified Mathlib/Data/Fin/Tuple/Basic.lean
+
+
+
+
+2026-12-22 01:53:32 9803bb2
+
+chore(WithConv): tag `simp` to `ofConv_toConv` (#47574)
+In this PR, we tag `simp` to `WithConv.ofConv_toConv`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/WithConv.lean
++/- theorem WithConv.ofConv_toConv
+
+
+
+2026-12-22 01:53:28 38e17f8
+
+refactor(Data/Set/Operations): make `Set.MapsTo` `implicit_reducible` (#47573)
+This PR makes `MapsTo` `implicit_reducible` to remove the defeq abuse using the `LinearMap.restrict`.
+This is an alternative to #46385.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/DirectSum/LinearMap.lean
+
+Modified Mathlib/Algebra/Module/LinearMap/Index.lean
+
+Modified Mathlib/Algebra/Module/Submodule/Ker.lean
+
+Modified Mathlib/Algebra/Module/Submodule/LinearMap.lean
+
+Modified Mathlib/Algebra/Module/Submodule/Map.lean
+
+Modified Mathlib/Data/Set/Operations.lean
+
+Modified Mathlib/Data/Set/Restrict.lean
+
+Modified Mathlib/LinearAlgebra/Eigenspace/Basic.lean
+
+Modified Mathlib/LinearAlgebra/Eigenspace/Semisimple.lean
+
+Modified Mathlib/LinearAlgebra/Semisimple.lean
+
+Modified Mathlib/RingTheory/Nilpotent/Lemmas.lean
+
+
+
+
+2026-12-22 01:53:25 c2b4cc8
+
+feat: simp lemmas to unfold `⊥` and `⊤` for `SignType` (#47459)
+Used in the CGT repo.
+
+ESTIMATED CHANGES
+Modified Mathlib/Basic/Sign/Defs.lean
++ theorem SignType.bot_eq_neg_one
++ theorem SignType.top_eq_one
+
+
+
+2026-12-22 01:12:37 cf67731
+
+chore(Data/Set/Function): add alias for `mem_invtSubmodule_iff_mapsTo` and for `mapsTo_iff_subset_preimage` (#47585)
+This PR adds the two alias and apply them in Mathlib, fixing also an existing typo and delete a duplication has is the `.mp` direction of the lemma below. (it does not need deprecation as the name is in the alias).
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Module/Submodule/Invariant.lean
+
+Modified Mathlib/Analysis/Analytic/Composition.lean
+
+Modified Mathlib/Analysis/Calculus/ContDiff/Comp.lean
+
+Modified Mathlib/CategoryTheory/CofilteredSystem.lean
+
+Modified Mathlib/Data/Set/Finite/Basic.lean
+
+Modified Mathlib/Data/Set/Function.lean
+- theorem Set.MapsTo.image_subset
+- theorem Set.MapsTo.subset_preimage
+Modified Mathlib/Geometry/Manifold/VectorBundle/Tangent.lean
+
+Modified Mathlib/GroupTheory/GroupAction/Defs.lean
+
+Modified Mathlib/Order/CompleteSublattice.lean
+
+Modified Mathlib/Topology/CompactOpen.lean
+
+Modified Mathlib/Topology/Connected/Basic.lean
+
+Modified Mathlib/Topology/Maps/Basic.lean
+
+Modified Mathlib/Topology/PartialHomeomorph/Basic.lean
+
+
+
+
+2026-12-22 01:12:33 936ec16
+
+perf(Analysis/SpecialFunctions): avoid expensive unification in `agmSequences_fst_lt_agm_of_pos_of_ne` (#47581)
+Because of changes to `Nat.iterate` (particularly the defeq chosen by https://github.com/leanprover/lean4/pull/16725), this proof now has an expensive unification of `(agmSequences x y ?a).1` with `sqrt (x * y)`. Making an argument explicit decreases elaboration from 9,435 to 550 heartbeats.
+AI disclosure: I used Astra 6.3 to automate benchmarking a few alternatives, then applied this one-line change myself.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/SpecialFunctions/ArithmeticGeometricMean.lean
+
+
+
+
+2026-12-22 01:12:30 a154db3
+
+feat: add various `range_id` theorems (#47490)
+This PR adds `range_id` simplification lemmas for various algebraic objects.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Algebra/NonUnitalSubalgebra.lean
++ theorem NonUnitalAlgHom.range_eq_top
++ theorem NonUnitalAlgHom.range_id
+- theorem NonUnitalAlgebra.range_eq_top
+- theorem NonUnitalAlgebra.range_id
+Modified Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean
++ theorem AlgHom.range_id
+- theorem Algebra.range_id
+Modified Mathlib/Algebra/Group/Subgroup/Ker.lean
++ theorem MonoidHom.range_id
+Modified Mathlib/Algebra/Group/Submonoid/Operations.lean
++/- theorem MonoidHom.mrange_id
+Modified Mathlib/Algebra/Lie/Subalgebra.lean
++ theorem LieHom.range_id
+Modified Mathlib/Algebra/Lie/Submodule.lean
++ theorem LieModuleHom.range_id
+Modified Mathlib/Algebra/Ring/Subring/Basic.lean
++ theorem RingHom.range_id
+Modified Mathlib/Algebra/Star/NonUnitalSubalgebra.lean
++ theorem NonUnitalStarAlgHom.range_eq_top
++ theorem NonUnitalStarAlgHom.range_id
+- theorem NonUnitalStarAlgebra.range_eq_top
+- theorem NonUnitalStarAlgebra.range_id
+Modified Mathlib/Algebra/Star/Subalgebra.lean
++ theorem StarAlgHom.range_id
+Modified Mathlib/Analysis/Normed/Group/Hom.lean
++ theorem NormedAddGroupHom.range_id
+Modified Mathlib/RingTheory/NonUnitalSubring/Basic.lean
++ theorem NonUnitalRingHom.range_id
+
+
+
+2026-12-22 01:12:26 45edb15
+
+feat(ModularForms/JacobiTheta): `jacobiTheta₂` under `τ ↦ τ + 1` (#46546)
+In this PR, we prove that `jacobiTheta₂ z (τ + 1) = jacobiTheta₂ (z + 1 / 2) τ`.
+
+ESTIMATED CHANGES
+Modified Mathlib/NumberTheory/ModularForms/JacobiTheta/OneVariable.lean
+
+Modified Mathlib/NumberTheory/ModularForms/JacobiTheta/TwoVariable.lean
++ theorem jacobiTheta₂'_add_one_right
+- theorem jacobiTheta₂'_add_right
++ theorem jacobiTheta₂'_add_two_right
++ theorem jacobiTheta₂_add_one_right
+- theorem jacobiTheta₂_add_right
++ theorem jacobiTheta₂_add_two_right
++ theorem jacobiTheta₂_term_add_one_right
+
+
+
+2026-12-22 01:12:23 9030e61
+
+feat(RingTheory/MvPolynomial/Symmetric): basic API lemmas for Multiset.esymm (#42874)
+Add basic lemmas for the elementary symmetric functions `Multiset.esymm`: `esymm_cons`, `esymm_zero`, `esymm_one`, `esymm_card`, `esymm_eq_zero_of_card_lt`, `two_mul_esymm_two`, and `esymm_map_inv` (with a private auxiliary). Also drop the redundant `@[simp]` on `esymm_pair_one`, which is now provable by `simp` from `esymm_one`.
+
+ESTIMATED CHANGES
+Modified Mathlib/RingTheory/MvPolynomial/Symmetric/Defs.lean
++ theorem Multiset.esymm_card
++ theorem Multiset.esymm_cons
++ theorem Multiset.esymm_map_inv
++ theorem Multiset.esymm_one
++/- theorem Multiset.esymm_pair_one
++ theorem Multiset.two_mul_esymm_two
++ theorem Multiset.two_mul_esymm_two_add_sum_map_sq
+
+
+
+2026-12-22 00:53:17 8d71e5b
+
+doc(Geometry/Convex/Cone): document intent to change definition of ConvexCone (#47067)
+Zulip thread: https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Design.20for.20positive.20cones/with/566565948
+
+ESTIMATED CHANGES
+Modified Mathlib/Geometry/Convex/Cone/Basic.lean
+
+Modified Mathlib/Geometry/Convex/Cone/Pointed.lean
+
+
+
+
+2026-12-22 00:53:11 52df22e
+
+feat(MeasureTheory/ContinuousMapDense): density of `C_c` in `Lp` (#45995)
+In this pr, we add `MeasureTheory.Lp.dense_hasCompactSupport_continuous`: in a locally compact space with a
+  regular measure, compactly supported continuous functions are dense in `Lp` when `p < ∞`.
+
+ESTIMATED CHANGES
+Modified Mathlib/MeasureTheory/Function/ContinuousMapDense.lean
++ theorem MeasureTheory.Lp.dense_hasCompactSupport_continuous
+
+
+
+2026-12-22 00:53:08 0babc17
+
+feat(Combinatorics/SimpleGraph/Girth): add lemmas about the length of a walk being equal to the girth (#37579)
+
+ESTIMATED CHANGES
+Modified Mathlib/Combinatorics/SimpleGraph/Girth.lean
++ theorem SimpleGraph.Walk.IsCircuit.isCycle_of_length_le_girth
++ theorem SimpleGraph.Walk.IsCycle.of_length_eq_egirth
++ theorem SimpleGraph.Walk.IsCycle.of_length_le_egirth
++ theorem SimpleGraph.Walk.IsTrail.isCycle_of_length_eq_girth
+
+
+
+2026-12-21 23:25:08 06c7422
+
+feat(Algebra/BigOperators/Intervals): telescoping products/sums over all of `Fin` (#47610)
+This PR adds telescoping products/sums taken over all of `Fin n` (we previously only had telescoping products over `Iic`s and `Icc`s in `Fin n`).
+I also modified the docstrings of the two pre-existing lemmas to make this clearer.
+This is from [sphere packing #532](https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean/pull/532).
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/BigOperators/Intervals.lean
++ theorem Fin.prod_univ_div
+
+
+
+2026-12-21 23:25:04 43e66e2
+
+chore: delete deprecated modules to June 2026 (#47601)
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Deleted Mathlib/Algebra/AddTorsor/Basic.lean
+
+Deleted Mathlib/Algebra/AddTorsor/Defs.lean
+
+Deleted Mathlib/Algebra/Order/GroupWithZero/Unbundled/Basic.lean
+
+Deleted Mathlib/Algebra/Order/GroupWithZero/Unbundled/Defs.lean
+
+Deleted Mathlib/Algebra/Order/GroupWithZero/Unbundled/OrderIso.lean
+
+Deleted Mathlib/Combinatorics/SimpleGraph/Coloring/VertexColoring.lean
+
+Deleted Mathlib/Data/Finite/Card.lean
+
+Deleted Mathlib/Data/Fintype/Units.lean
+
+Deleted Mathlib/Data/Matrix/Action.lean
+
+Deleted Mathlib/Data/Matrix/Bilinear.lean
+
+Deleted Mathlib/Data/Matrix/Cartan.lean
+
+Deleted Mathlib/Data/Matrix/DualNumber.lean
+
+Deleted Mathlib/Data/Matrix/Invertible.lean
+
+Deleted Mathlib/Data/Nat/Lattice.lean
+
+Deleted Mathlib/Data/Rat/Cardinal.lean
+
+Deleted Mathlib/Data/Set/Accumulate.lean
+
+Deleted Mathlib/Data/Set/Dissipate.lean
+
+Deleted Mathlib/LinearAlgebra/PiTensorProduct.lean
+
+Deleted Mathlib/RingTheory/ClassGroup.lean
+
+Deleted Mathlib/Topology/Algebra/Group/AddTorsor.lean
+
+Deleted Mathlib/Topology/Algebra/ProperAction/AddTorsor.lean
+
+Deleted Mathlib/Topology/Connected/LocPathConnected.lean
+
+
+
+
+2026-12-21 23:25:00 4767c5c
+
+feat: lemmas about set inverse and `Subsingleton`/`Nontrivial` (#47432)
+Used in the CGT repo.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Group/Pointwise/Set/Basic.lean
+- theorem Set.Nonempty.inv
++ theorem Set.nontrivial_inv
++ theorem Set.subsingleton_inv
+Modified Mathlib/Data/Set/Image.lean
+- theorem Bijective.nontrivial_preimage_iff
++ theorem Function.Bijective.nontrivial_preimage_iff
+
+
+
+2026-12-21 23:24:56 61fcd79
+
+chore(Data/Set/Lattice): `Sort*` polymorphism (#41304)
+Generalize some theorems from `Type*` to `Sort*`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Data/Set/Lattice/Bounded.lean
++/- theorem Set.iInter_subtype
++/- theorem Set.iUnion_insert_eq_range_union_iUnion
++/- theorem Set.iUnion_range_eq_iUnion
++/- theorem Set.iUnion_range_eq_sUnion
++ theorem Set.iUnion_singleton_eq_range'
++/- theorem Set.iUnion_singleton_eq_range
++/- theorem Set.iUnion_subtype
++/- theorem Set.iUnion_univ_pi
++/- theorem Set.pi_iUnion_eq_iInter_pi
+Modified Mathlib/Data/Set/Lattice/Indexed.lean
++/- theorem Set.iInter_iInter_eq_left
++/- theorem Set.iInter_iInter_eq_or_left
++/- theorem Set.iInter_iInter_eq_right
++/- theorem Set.iInter_psigma'
++/- theorem Set.iInter_psigma
++/- theorem Set.iUnion_iUnion_eq_left
++/- theorem Set.iUnion_iUnion_eq_or_left
++/- theorem Set.iUnion_iUnion_eq_right
++/- theorem Set.iUnion_psigma'
++/- theorem Set.iUnion_psigma
+
+
+
+2026-12-21 22:59:09 7181a04
+
+chore(Topology/Algebra/Group/Neighborhood): weaken `ContinuousMul` to `ContinuousConstSMul` (#47527)
+
+ESTIMATED CHANGES
+Modified Mathlib/Topology/Algebra/Group/Neighborhood.lean
+
+
+
+
+2026-12-21 21:53:38 5907f32
+
+chore(CategoryTheory/MorphismProperty): make `Over.map`, `Over.pullback` `implicit_reducible` (#47624)
+and remove some `set_option`s. Similarly for `Under`.
+From Pi1.
+
+ESTIMATED CHANGES
+Modified Mathlib/AlgebraicGeometry/ColimitsOver.lean
+
+Modified Mathlib/CategoryTheory/MorphismProperty/OverAdjunction.lean
+
+
+
+
+2026-12-21 21:53:34 70751a6
+
+feat: closed subset of a complete set is complete (#47571)
+Closed subset of a complete set is complete. It is a variant of [`IsClosed.isComplete`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/UniformSpace/Cauchy.html#IsClosed.isComplete).
+
+ESTIMATED CHANGES
+Modified Mathlib/Topology/UniformSpace/Cauchy.lean
++ theorem IsComplete.of_isClosed_subset
+
+
+
+2026-12-21 21:53:30 1a26561
+
+feat(Analysis/SpecialFunctions/Gamma/Digamma): the real digamma function, its asymptotics, and Gauss' series (#43556)
+This extends the digamma file with the real digamma function, its logarithmic
+asymptotics, and Gauss' series for `ψ`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Complex/RealDeriv.lean
++ theorem logDeriv_comp_ofReal
++ theorem logDeriv_ofReal_comp
+Modified Mathlib/Analysis/SpecialFunctions/Gamma/BohrMollerup.lean
+
+Modified Mathlib/Analysis/SpecialFunctions/Gamma/Deriv.lean
++ theorem Real.continuousAt_Gamma
++ theorem Real.not_continuousAt_Gamma_neg_nat
++ theorem Real.not_continuousAt_Gamma_zero
++ theorem Real.not_differentiableAt_Gamma_neg_nat
++ theorem Real.not_differentiableAt_Gamma_zero
+Modified Mathlib/Analysis/SpecialFunctions/Gamma/Digamma.lean
++ theorem Complex.differentiableOn_Gamma
++ theorem Complex.differentiableOn_digamma
++/- theorem Complex.digamma_apply_add_nat
++ theorem Complex.digamma_eq_gaussSeries
++ theorem Complex.digamma_eq_re
++ theorem Complex.digamma_ofReal
++ def Complex.gammaAnalyticSet
++ theorem Complex.hasSum_gaussSeries
++ theorem Complex.isOpen_gammaAnalyticSet
++ theorem Complex.isPreconnected_gammaAnalyticSet
++ theorem Complex.mem_gammaAnalyticSet
++ theorem Complex.mem_gammaAnalyticSet_add_one
++ theorem Complex.ofReal_mem_gammaAnalyticSet
++ theorem Complex.summableLocallyUniformlyOn_gaussSeries
++ theorem Complex.summable_gaussSeries
++ theorem Real.abs_digamma_sub_log_le
++ theorem Real.differentiableAt_log_Gamma
++ theorem Real.digamma_apply_add_nat
++ theorem Real.digamma_apply_add_one
++ theorem Real.digamma_def
++ theorem Real.digamma_eq_deriv_log_Gamma
++ theorem Real.digamma_eq_gaussSeries
++ theorem Real.digamma_le_log
++ theorem Real.digamma_nat_add_one
++ theorem Real.digamma_one
++ theorem Real.digamma_one_half
++ theorem Real.digamma_one_sub
++ theorem Real.digamma_two_mul
++ theorem Real.digamma_zero
++ theorem Real.hasSum_gaussSeries
++ theorem Real.log_le_digamma_add_one
++ theorem Real.monotoneOn_deriv_log_Gamma
++ theorem Real.monotoneOn_digamma
++ theorem Real.summable_gaussSeries
++ theorem Real.tendsto_digamma_comp_add_sub_digamma
++ theorem Real.tendsto_digamma_sub_log
+Modified Mathlib/Data/Nat/Cast/Order/Ring.lean
++ theorem ne_neg_natCast_of_pos
+
+
+
+2026-12-21 20:58:58 1def395
+
+ci: disable the master cache snapshot (#47633)
+#40678 introduced the master snapshot to avoid repeated reads from the paid Azure cache. CI now uses Cloudflare R2, so the original cost no longer applies. Moreover, new runners are geographically far from GitHub and pay an unreasonable time tax for this operation.
+Let's disable this with a variable for now in case we want to turn it back on.
+
+ESTIMATED CHANGES
+Modified .github/actions/get-cache/action.yml
+
+Modified .github/actions/setup-build-env/action.yml
+
+Modified .github/workflows/build_template.yml
+
+Modified .github/workflows/lake_cache_publish.yml
+
+
+
+
+2026-12-21 20:58:55 ca50c7c
+
+chore: use `to_dual` for `IsCofinal` theorems (#46348)
+
+ESTIMATED CHANGES
+Modified Mathlib/Order/Bounds/Basic.lean
++ theorem IsCofinal.isCofinalFor
++ theorem IsCofinalFor.isCofinal_right
+Modified Mathlib/Order/Bounds/Image.lean
+- theorem IsCofinal.image
++ theorem IsCofinal.image_of_antitone
++ theorem IsCofinal.image_of_monotone
+Modified Mathlib/Order/Bounds/Lattice.lean
+
+Modified Mathlib/Order/Bounds/OrderIso.lean
++ theorem OrderIso.isCofinal_image
++ theorem OrderIso.isCofinal_preimage
+- theorem OrderIso.map_isCofinal
+- theorem OrderIso.map_isCofinal_iff
+Modified Mathlib/Order/Hom/Set.lean
++ theorem OrderIso.image_symm_eq_preimage
+Modified Mathlib/Order/WellFounded.lean
++ theorem WellFounded.isCofinal_setOfPred_imp_lt
+- theorem isCofinal_setOfPred_imp_lt
+Modified Mathlib/SetTheory/Cardinal/Cofinality/Basic.lean
+
+Modified Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean
+
+Modified Mathlib/SetTheory/Ordinal/FundamentalSequence.lean
+
+
+
+
+2026-12-21 20:14:45 2818cc6
+
+chore(Data): turn `NNRat` into an `abbrev` (#47281)
+There is no semantic difference between `NNRat` and `Nonneg Rat`. Now that `Nonneg` is a one-field structure, there is also little performance impact into making it an `abbrev`.
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/Algebra/Order/Archimedean/Basic.lean
+
+Modified Mathlib/Algebra/Order/Field/Rat.lean
+
+Modified Mathlib/Algebra/Order/Nonneg/Basic.lean
++ theorem Nonneg.mk_zero
+Modified Mathlib/Algebra/Order/Nonneg/Module.lean
+
+Modified Mathlib/Algebra/Order/Ring/NNRat.lean
+
+Modified Mathlib/Algebra/Order/Star/Rat.lean
+
+Modified Mathlib/Combinatorics/SetFamily/LYM.lean
+
+Modified Mathlib/Data/Finset/Density.lean
+
+Modified Mathlib/Data/NNRat/Defs.lean
++/- theorem NNRat.coe_mk
+- theorem NNRat.mk_natCast
+- theorem NNRat.mk_zero
+- theorem NNRat.nonpos_iff_eq_zero
+- theorem NNRat.«exists»
+- theorem NNRat.«forall»
+Modified Mathlib/Data/NNRat/Floor.lean
+
+Modified Mathlib/Data/Rat/Init.lean
+- def NNRat
+Modified Mathlib/RingTheory/Binomial.lean
+
+Added Mathlib/Topology/Algebra/Order/Nonneg.lean
+
+Modified Mathlib/Topology/Instances/Rat.lean
+
+
+
+
+2026-12-21 20:00:36 9c112bf
+
+feat(Analysis): translations preserve harmonicity (#44145)
+also proves that translations preserves `C^n` regularity.
+
+ESTIMATED CHANGES
+Modified Mathlib/Analysis/Calculus/ContDiff/Operations.lean
++ theorem contDiffAt_comp_add_const_iff
++ theorem contDiffAt_comp_const_add_iff
++ theorem contDiffOn_comp_add_const_iff
++ theorem contDiffOn_comp_const_add_iff
++ theorem contDiffWithinAt_comp_add_const_iff
++ theorem contDiffWithinAt_comp_const_add_iff
++ theorem contDiff_comp_add_const_iff
++ theorem contDiff_comp_const_add_iff
+Modified Mathlib/Analysis/InnerProductSpace/Harmonic/Basic.lean
++ theorem InnerProductSpace.harmonicAt_comp_add_const_iff
++ theorem InnerProductSpace.harmonicAt_comp_const_add_iff
++ theorem InnerProductSpace.harmonicOnNhd_comp_add_const_iff
++ theorem InnerProductSpace.harmonicOnNhd_comp_const_add_iff
+Modified Mathlib/Analysis/InnerProductSpace/Laplacian.lean
++ theorem InnerProductSpace.laplacian_comp_add_const
++ theorem InnerProductSpace.laplacian_comp_const_add
+
+
+
+2026-12-21 19:16:21 2865713
+
+refactor: use `IsApply` classes for `LieDerivation` (#47636)
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Lie/AdjointAction/Derivation.lean
+
+Modified Mathlib/Algebra/Lie/Derivation/Basic.lean
+- theorem LieDerivation.add_apply
+- theorem LieDerivation.neg_apply
+- theorem LieDerivation.smul_apply
+- theorem LieDerivation.sub_apply
+- theorem LieDerivation.zero_apply
+
+
+
+2026-12-21 13:13:33 c10f854
+
+refactor: use `IsApply` classes for `MulHom` (#47553)
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Group/Hom/Basic.lean
+- theorem MulHom.mul_apply
+Modified Mathlib/Algebra/Group/Hom/Defs.lean
+
+
+
+
+2026-12-21 12:41:46 b77e4ef
+
+feat(LinearAlgebra/Matrix/Cartan): classification of finite Cartan matrices (#45800)
+This PR proves `Matrix.IsFiniteCartan.hasDynkinType`: every nonempty indecomposable finite Cartan
+matrix is, after relabelling, one of `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`.
+This PR also removes the corresponding `theorem_wanted` from
+`Wanted/LinearAlgebra/Matrix/Cartan/Basic.lean`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Combinatorics/SimpleGraph/Connectivity/Connected.lean
++ theorem SimpleGraph.reachable_fromRel_eq_reflTransGen
+Modified Mathlib/LinearAlgebra/Matrix/Cartan/Classification.lean
+- theorem Matrix.IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_F₄
+- theorem Matrix.IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_G₂
++ theorem Matrix.IsFiniteCartan.hasDynkinType
+- theorem Matrix.IsFiniteCartan.hasDynkinType_addLeaf_A
+- theorem Matrix.IsFiniteCartan.hasDynkinType_addLeaf_B
+- theorem Matrix.IsFiniteCartan.hasDynkinType_addLeaf_C
+- theorem Matrix.IsFiniteCartan.hasDynkinType_addLeaf_D
++ theorem Matrix.IsGeneralizedCartan.dynkinGraph_adj
++ theorem Matrix.IsGeneralizedCartan.isIndecomposable_iff_connected
++ def Matrix.dynkinGraph
++ theorem Matrix.dynkinGraph_adj
++ theorem Matrix.dynkinGraph_submatrix
+Modified Wanted/LinearAlgebra/Matrix/Cartan/Basic.lean
+
+
+
+
+2026-12-21 12:29:30 5892f77
+
+chore: protect `_apply` lemmas for `DirectSum` (#47623)
+This is to avoid clashes with `IsApply` lemmas in the root namespace. The best thing to do would be to use `IsApply` classes for `DirectSum` but this is hard right now because of the defeq abuse with `DFinsupp`.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/DirectSum/Basic.lean
+- theorem DirectSum.add_apply
+- theorem DirectSum.sub_apply
+- theorem DirectSum.sum_apply
+- theorem DirectSum.zero_apply
+Modified Mathlib/Algebra/DirectSum/Idempotents.lean
+
+Modified Mathlib/Algebra/DirectSum/Module.lean
+- theorem DirectSum.smul_apply
+Modified Mathlib/Algebra/Lie/DirectSum.lean
+
+
+
+
+2026-12-21 11:58:03 1941f98
+
+chore: change `erw` to `rw` when it works (#47619)
+Its good to do those once in a while.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Category/Grp/Colimits.lean
+
+Modified Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Scheme.lean
+
+Modified Mathlib/AlgebraicTopology/SimplicialSet/StdSimplex.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean
+
+Modified Mathlib/Analysis/Normed/Algebra/TrivSqZeroExt.lean
+
+Modified Mathlib/CategoryTheory/Adjunction/Lifting/Left.lean
+
+Modified Mathlib/CategoryTheory/Galois/Prorepresentability.lean
+
+Modified Mathlib/CategoryTheory/Limits/Indization/LocallySmall.lean
+
+Modified Mathlib/CategoryTheory/Monoidal/Closed/Ideal.lean
+
+Modified Mathlib/CategoryTheory/Shift/Localization.lean
+
+Modified Mathlib/CategoryTheory/Shift/Opposite.lean
+
+Modified Mathlib/CategoryTheory/Sites/Limits.lean
+
+Modified Mathlib/CategoryTheory/Sites/PreservesSheafification.lean
+
+Modified Mathlib/Condensed/Discrete/LocallyConstant.lean
+
+Modified Mathlib/Geometry/RingedSpace/SheafedSpace.lean
+
+Modified Mathlib/ModelTheory/Fraisse.lean
+
+Modified Mathlib/NumberTheory/KummerDedekind.lean
+
+Modified Mathlib/RingTheory/Etale/Weakly.lean
+
+Modified Mathlib/RingTheory/Unramified/LocalStructure.lean
+
+
+
+
+2026-12-21 10:48:51 1ad8cb3
+
+chore(Analysis/Normed/Lp/lpSpace): split file (#47593)
+
+ESTIMATED CHANGES
+Modified Mathlib.lean
+
+Modified Mathlib/Analysis/CStarAlgebra/lpSpace.lean
+
+Modified Mathlib/Analysis/InnerProductSpace/l2Space.lean
+
+Added Mathlib/Analysis/Normed/Lp/LittleLp/Basic.lean
++ theorem LipschitzOnWith.coordinate
++ theorem LipschitzWith.coordinate
++ theorem LipschitzWith.uniformly_bounded
++ theorem Memℓp.star_iff
++ theorem Memℓp.star_mem
++ theorem lp.coeFn_star
++ theorem lp.coe_linearMapOfLE_apply
++ theorem lp.coe_lpSubmodule
++ theorem lp.eq_zero_iff_coeFn_eq_zero
++ def lp.evalCLM
++ def lp.evalₗ
++ theorem lp.hasSum_norm
++ def lp.inclusionLinearMap
++ theorem lp.inclusionLinearMap_comp_inclusionLinearMap
++ theorem lp.inclusion_smul
++ theorem lp.isLUB_norm
++ theorem lp.lipschitzWith_one_eval
++ theorem lp.mem_lp_const_smul
++ theorem lp.monotone_range_coeLinearMap
++ theorem lp.norm_apply_le_norm
++ theorem lp.norm_const_smul
++ theorem lp.norm_const_smul_le
++ theorem lp.norm_eq_card_dsupport
++ theorem lp.norm_eq_ciSup
++ theorem lp.norm_eq_tsum_rpow
++ theorem lp.norm_eq_zero_iff
++ theorem lp.norm_le_of_forall_le'
++ theorem lp.norm_le_of_forall_le
++ theorem lp.norm_le_of_forall_sum_le
++ theorem lp.norm_le_of_tsum_le
++ theorem lp.norm_mono
++ theorem lp.norm_neg
++ theorem lp.norm_nonneg'
++ theorem lp.norm_rpow_eq_tsum
++ theorem lp.norm_toNorm
++ theorem lp.norm_tsum_le
++ theorem lp.norm_zero
++ theorem lp.range_coeLinearMap_mono
++ theorem lp.sum_rpow_le_norm_rpow
++ theorem lp.toAddMonoidHom_inclusionLinearMap
++ def lp.toNorm
++ def lpSubmodule
+Added Mathlib/Analysis/Normed/Lp/LittleLp/Complete.lean
++ theorem lp.memℓp_of_tendsto
++ theorem lp.norm_apply_le_of_tendsto
++ theorem lp.norm_le_of_tendsto
++ theorem lp.sum_rpow_le_of_tendsto
++ theorem lp.tendsto_lp_of_tendsto_pi
++ theorem lp.uniformContinuous_coe
+Added Mathlib/Analysis/Normed/Lp/LittleLp/Defs.lean
++ theorem Memℓp.add
++ theorem Memℓp.all
++ theorem Memℓp.conj_iff
++ theorem Memℓp.const_mul
++ theorem Memℓp.const_smul
++ theorem Memℓp.finsetSum
++ theorem Memℓp.im
++ theorem Memℓp.mono'
++ theorem Memℓp.mono
++ theorem Memℓp.neg_iff
++ theorem Memℓp.nsmul
++ theorem Memℓp.ofReal_iff
++ theorem Memℓp.of_exponent_ge
++ theorem Memℓp.re
++ theorem Memℓp.sub
++ theorem Memℓp.summable_of_one
++ theorem Memℓp.zsmul
++ def Memℓp
++ def lp.Simps.coe
++ def lp.coeFnAddMonoidHom
++ theorem lp.coeFnAddMonoidHom_apply
++ theorem lp.coeFn_sum
++ theorem lp.coeFn_zero
++ theorem lp.coe_inclusion
++ theorem lp.coe_mk
++ theorem lp.eq_zero'
++ theorem lp.ext
++ def lp.inclusion
++ def lp.inclusionAddMonoidHom
++ theorem lp.inclusionAddMonoidHom_comp_inclusionAddMonoidHom
++ theorem lp.inclusion_add
++ theorem lp.inclusion_apply
++ theorem lp.inclusion_inclusion
++ theorem lp.inclusion_injective
++ theorem lp.inclusion_neg
++ theorem lp.inclusion_self
++ theorem lp.inclusion_sub
++ theorem lp.inclusion_zero
++ theorem lp.mem_range_coe
++ theorem lp.monotone_range_coe
++ theorem lp.range_coe_mono
++ theorem lp.toFun_eq_coe
++ structure lp
++ theorem memℓp_gen'
++ theorem memℓp_gen
++ theorem memℓp_gen_iff''
++ theorem memℓp_gen_iff'
++ theorem memℓp_gen_iff
++ theorem memℓp_infty_iff
++ theorem memℓp_norm_iff
++ theorem memℓp_zero_iff
++ theorem zero_mem_ℓp'
++ theorem zero_memℓp
+Added Mathlib/Analysis/Normed/Lp/LittleLp/Infty.lean
++ theorem Memℓp.infty_mul
++ theorem Memℓp.infty_pow
++ theorem algebraMap_memℓp_infty
++ theorem intCast_memℓp_infty
++ theorem lp.coe_algebraMap
++ def lpInftySubalgebra
++ def lpInftySubring
++ theorem natCast_memℓp_infty
++ theorem one_memℓp_infty
+Added Mathlib/Analysis/Normed/Lp/LittleLp/Single.lean
++ theorem lp.ext_continuousAddMonoidHom
++ theorem lp.ext_continuousLinearMap
++ theorem lp.isometry_single
++ def lp.lsingle
++ def lp.singleAddMonoidHom
++ def lp.singleContinuousAddMonoidHom
++ theorem lp.singleContinuousAddMonoidHom_apply
++ def lp.singleContinuousLinearMap
++ theorem lp.singleContinuousLinearMap_apply
++ theorem lp.zeroBasis_apply
+Modified Mathlib/Analysis/Normed/Lp/LpEquiv.lean
+
+Modified Mathlib/Analysis/Normed/Lp/lpHolder.lean
+
+Modified Mathlib/Analysis/Normed/Lp/lpSpace.lean
+- theorem LipschitzOnWith.coordinate
+- theorem LipschitzWith.coordinate
+- theorem LipschitzWith.uniformly_bounded
+- theorem Memℓp.add
+- theorem Memℓp.all
+- theorem Memℓp.conj_iff
+- theorem Memℓp.const_mul
+- theorem Memℓp.const_smul
+- theorem Memℓp.finsetSum
+- theorem Memℓp.im
+- theorem Memℓp.infty_mul
+- theorem Memℓp.infty_pow
+- theorem Memℓp.mono'
+- theorem Memℓp.mono
+- theorem Memℓp.neg_iff
+- theorem Memℓp.nsmul
+- theorem Memℓp.ofReal_iff
+- theorem Memℓp.of_exponent_ge
+- theorem Memℓp.re
+- theorem Memℓp.star_iff
+- theorem Memℓp.star_mem
+- theorem Memℓp.sub
+- theorem Memℓp.summable_of_one
+- theorem Memℓp.zsmul
+- def Memℓp
+- theorem algebraMap_memℓp_infty
+- theorem intCast_memℓp_infty
+- def lp.Simps.coe
+- def lp.coeFnAddMonoidHom
+- theorem lp.coeFnAddMonoidHom_apply
+- theorem lp.coeFn_star
+- theorem lp.coeFn_sum
+- theorem lp.coeFn_zero
+- theorem lp.coe_algebraMap
+- theorem lp.coe_inclusion
+- theorem lp.coe_linearMapOfLE_apply
+- theorem lp.coe_lpSubmodule
+- theorem lp.coe_mk
+- theorem lp.eq_zero'
+- theorem lp.eq_zero_iff_coeFn_eq_zero
+- def lp.evalCLM
+- def lp.evalₗ
+- theorem lp.ext
+- theorem lp.ext_continuousAddMonoidHom
+- theorem lp.ext_continuousLinearMap
+- theorem lp.hasSum_norm
+- def lp.inclusion
+- def lp.inclusionAddMonoidHom
+- theorem lp.inclusionAddMonoidHom_comp_inclusionAddMonoidHom
+- def lp.inclusionLinearMap
+- theorem lp.inclusionLinearMap_comp_inclusionLinearMap
+- theorem lp.inclusion_add
+- theorem lp.inclusion_apply
+- theorem lp.inclusion_inclusion
+- theorem lp.inclusion_injective
+- theorem lp.inclusion_neg
+- theorem lp.inclusion_self
+- theorem lp.inclusion_smul
+- theorem lp.inclusion_sub
+- theorem lp.inclusion_zero
+- theorem lp.isLUB_norm
+- theorem lp.isometry_single
+- theorem lp.lipschitzWith_one_eval
+- def lp.lsingle
+- theorem lp.mem_lp_const_smul
+- theorem lp.mem_range_coe
+- theorem lp.memℓp_of_tendsto
+- theorem lp.monotone_range_coe
+- theorem lp.monotone_range_coeLinearMap
+- theorem lp.norm_apply_le_norm
+- theorem lp.norm_apply_le_of_tendsto
+- theorem lp.norm_const_smul
+- theorem lp.norm_const_smul_le
+- theorem lp.norm_eq_card_dsupport
+- theorem lp.norm_eq_ciSup
+- theorem lp.norm_eq_tsum_rpow
+- theorem lp.norm_eq_zero_iff
+- theorem lp.norm_le_of_forall_le'
+- theorem lp.norm_le_of_forall_le
+- theorem lp.norm_le_of_forall_sum_le
+- theorem lp.norm_le_of_tendsto
+- theorem lp.norm_le_of_tsum_le
+- theorem lp.norm_mono
+- theorem lp.norm_neg
+- theorem lp.norm_nonneg'
+- theorem lp.norm_rpow_eq_tsum
+- theorem lp.norm_toNorm
+- theorem lp.norm_tsum_le
+- theorem lp.norm_zero
+- theorem lp.range_coeLinearMap_mono
+- theorem lp.range_coe_mono
+- def lp.singleAddMonoidHom
+- def lp.singleContinuousAddMonoidHom
+- theorem lp.singleContinuousAddMonoidHom_apply
+- def lp.singleContinuousLinearMap
+- theorem lp.singleContinuousLinearMap_apply
+- theorem lp.sum_rpow_le_norm_rpow
+- theorem lp.sum_rpow_le_of_tendsto
+- theorem lp.tendsto_lp_of_tendsto_pi
+- theorem lp.toAddMonoidHom_inclusionLinearMap
+- theorem lp.toFun_eq_coe
+- def lp.toNorm
+- theorem lp.uniformContinuous_coe
+- theorem lp.zeroBasis_apply
+- structure lp
+- def lpInftySubalgebra
+- def lpInftySubring
+- def lpSubmodule
+- theorem memℓp_gen'
+- theorem memℓp_gen
+- theorem memℓp_gen_iff''
+- theorem memℓp_gen_iff'
+- theorem memℓp_gen_iff
+- theorem memℓp_infty_iff
+- theorem memℓp_norm_iff
+- theorem memℓp_zero_iff
+- theorem natCast_memℓp_infty
+- theorem one_memℓp_infty
+- theorem zero_mem_ℓp'
+- theorem zero_memℓp
+Modified Mathlib/Topology/MetricSpace/Kuratowski.lean
+
+
+
+
+2026-12-21 07:44:26 d268656
+
+chore(Algebra): uninstance `RingHomClass F R S → LinearMapClass F ℚ R S` (#47572)
+This instance was problematic, because the scalar argument in `LinearMapClass` is an out-param. This causes many issues, see eg the following MWE (due to Jireh):
+```lean
+module
+public import Mathlib
+variable {F R S : Type*} [DivisionRing R] [DivisionRing S] [CharZero R] [CharZero S]
+  [FunLike F R S]
+section RingHomClass
+variable [RingHomClass F R S]
+#synth LinearMapClass F ℚ≥0 R S -- works
+#synth LinearMapClass F ℚ R S -- fails
+end RingHomClass
+section AlgHomClass
+variable {𝕜 : Type*} [CommRing 𝕜] [Algebra 𝕜 R] [Algebra 𝕜 S]
+variable [AlgHomClass F 𝕜 R S]
+#synth LinearMapClass F ℚ≥0 R S -- works
+#synth LinearMapClass F ℚ R S -- fails
+#synth LinearMapClass F 𝕜 R S -- fails
+end AlgHomClass
+```
+We do the same change for `LinearEquivClass` and `ℚ≥0`. Also add the `LinearEquivClass F ℚ≥0` one, which was missing.
+
+ESTIMATED CHANGES
+Modified Mathlib/Algebra/Algebra/Rat.lean
++ theorem LinearEquivClass.nnRat_of_ringEquivClass
++ theorem LinearEquivClass.rat_of_ringEquivClass
++ theorem LinearMapClass.nnRat_of_ringHomClass
++ theorem LinearMapClass.rat_of_ringHomClass
+Modified Mathlib/Algebra/BigOperators/Expect.lean
+
+Modified Mathlib/Analysis/RCLike/Basic.lean
+
+Modified Mathlib/Basic/Complex/BigOperators.lean
+
+Modified Mathlib/Basic/NNReal/Basic.lean
+
+Modified Mathlib/NumberTheory/NumberField/Basic.lean
+
+
+
+
+2026-12-21 07:26:17 a2decd5
+
+refactor(Order/Cofinal): deprecate file (#46347)
+We scatter the theorems about cofinal sets throughout the library, instead of having them all on a single place. This matches what is done for similar order predicates about bounded sets -- `IsCofinal` is basically a predicate about a lack of bounds.
+
+ESTIMATED CHANGES
+Modified Mathlib/Order/Bounds/Basic.lean
++ theorem BddAbove.of_not_isCofinal
++ theorem IsCofinal.inter_of_isUpperSet_left
++ theorem IsCofinal.inter_of_isUpperSet_right
++ theorem IsCofinal.mem_of_isMax
++ theorem IsCofinal.mono
++ theorem IsCofinal.noMaxOrder
++ theorem IsCofinal.nonempty
++ theorem IsCofinal.of_isEmpty
++ theorem IsCofinal.of_not_bddAbove
++ theorem IsCofinal.singleton_top
++ theorem IsCofinal.top_mem
++ theorem IsCofinal.univ
++ theorem IsUpperSet.isCofinal
++ theorem isCofinal_empty_iff
++ theorem isCofinal_iff_top_mem
++ theorem isCofinal_singleton_iff
++ theorem not_bddAbove_iff_isCofinal
++ theorem not_isCofinal_Iio
++ theorem not_isCofinal_iff
++ theorem not_isCofinal_iff_bddAbove
+Modified Mathlib/Order/Bounds/Image.lean
++ theorem GaloisConnection.isCofinal_range
++ theorem GaloisConnection.map_isCofinal
++ theorem IsCofinal.image
++ theorem IsCofinal.trans
+Modified Mathlib/Order/Bounds/Lattice.lean
++ theorem isCofinal_iff_iUnion_Iic_eq_univ
++ theorem isCofinal_iff_iUnion_Iio_eq_univ
+Modified Mathlib/Order/Bounds/OrderIso.lean
++ theorem OrderIso.map_isCofinal
++ theorem OrderIso.map_isCofinal_iff
+Modified Mathlib/Order/Cofinal.lean
+- theorem BddAbove.of_not_isCofinal
+- theorem GaloisConnection.isCofinal_range
+- theorem GaloisConnection.map_isCofinal
+- theorem IsCofinal.image
+- theorem IsCofinal.inter_of_isUpperSet_left
+- theorem IsCofinal.inter_of_isUpperSet_right
+- theorem IsCofinal.mem_of_isMax
+- theorem IsCofinal.mono
+- theorem IsCofinal.noMaxOrder
+- theorem IsCofinal.nonempty
+- theorem IsCofinal.of_isEmpty
+- theorem IsCofinal.of_not_bddAbove
+- theorem IsCofinal.singleton_top
+- theorem IsCofinal.top_mem
+- theorem IsCofinal.trans
+- theorem IsCofinal.univ
+- theorem IsUpperSet.isCofinal
+- theorem OrderIso.map_isCofinal
+- theorem OrderIso.map_isCofinal_iff
+- theorem isCofinal_empty_iff
+- theorem isCofinal_iff_iUnion_Iic_eq_univ
+- theorem isCofinal_iff_iUnion_Iio_eq_univ
+- theorem isCofinal_iff_top_mem
+- theorem isCofinal_range_of_strictMono
+- theorem isCofinal_setOfPred_imp_lt
+- theorem isCofinal_singleton_iff
+- theorem not_bddAbove_iff_isCofinal
+- theorem not_isCofinal_Iio
+- theorem not_isCofinal_iff
+- theorem not_isCofinal_iff_bddAbove
+Modified Mathlib/Order/Ideal.lean
+
+Modified Mathlib/Order/WellFounded.lean
++ theorem isCofinal_setOfPred_imp_lt
+Modified Mathlib/SetTheory/Cardinal/Cofinality/Basic.lean
+
+Modified Mathlib/SetTheory/Cardinal/Cofinality/Enum.lean
+
+Modified Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean
+
+Modified Mathlib/SetTheory/Ordinal/FundamentalSequence.lean
+
+Modified Mathlib/SetTheory/Ordinal/Principal.lean
+
+
+
+
 2026-12-21 00:31:03 d39fa88
 
 chore: remove unnecessary set_option lines (#47614)
